@@ -6,69 +6,32 @@
 <title>号码组合筛选工作台</title>
 <style>
 :root{
-  --bg:#f5f7fb;
-  --panel:#ffffff;
-  --border:#e3e8f1;
-  --border-2:#eef2f8;
-  --text:#202632;
-  --muted:#7b849a;
-  --primary:#3f6df5;
-  --primary-2:#ecf1ff;
-  --primary-3:#dbe5ff;
-  --ok:#0f9d68;
-  --ok-2:#e8f7f0;
-  --danger:#df4d4d;
-  --danger-2:#fdecec;
-  --warn:#b9791a;
-  --warn-2:#fdf5e6;
+  --bg:#f5f7fb; --panel:#ffffff; --border:#e3e8f1; --border-2:#eef2f8;
+  --text:#202632; --muted:#7b849a; --primary:#3f6df5; --primary-2:#ecf1ff; --primary-3:#dbe5ff;
+  --ok:#0f9d68; --ok-2:#e8f7f0; --danger:#df4d4d; --danger-2:#fdecec;
+  --warn:#b9791a; --warn-2:#fdf5e6;
   --shadow:0 1px 2px rgba(28,40,72,.05), 0 8px 24px rgba(28,40,72,.05);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{
-  background:
-    radial-gradient(1200px 320px at 50% -140px, #e9efff 0%, rgba(233,239,255,0) 70%),
-    var(--bg);
-  color:var(--text);
-  font:14px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
+body{background:radial-gradient(1200px 320px at 50% -140px,#e9efff 0%,rgba(233,239,255,0) 70%),var(--bg);
+  color:var(--text);font:14px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1200px;margin:0 auto;padding:22px 16px 80px}
 h1,h2,h3,h4{margin:0;font-weight:650}
-h1{font-size:20px;letter-spacing:.3px}
-h2{font-size:15px}
-h3{font-size:14px}
-p{margin:0}
+h1{font-size:20px;letter-spacing:.3px} h2{font-size:15px} h3{font-size:14px} p{margin:0}
 .hint{color:var(--muted);font-size:12.5px;line-height:1.7}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-
-/* ---------- 顶部 ---------- */
-.top{
-  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
-  background:linear-gradient(180deg,#ffffff 0%,#fbfcff 100%);
-  border:1px solid var(--border);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow);
-}
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(180deg,#fff 0%,#fbfcff 100%);border:1px solid var(--border);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow)}
 .brand{display:flex;align-items:center;gap:12px;min-width:210px}
-.logo{
-  width:38px;height:38px;border-radius:11px;flex:none;
-  background:linear-gradient(140deg,#5b86ff,#3f6df5 60%,#2f57d8);
-  display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;
-  box-shadow:0 6px 16px rgba(63,109,245,.28);
-}
+.logo{width:38px;height:38px;border-radius:11px;flex:none;background:linear-gradient(140deg,#5b86ff,#3f6df5 60%,#2f57d8);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 16px rgba(63,109,245,.28)}
 .brand small{display:block;color:var(--muted);font-size:11.5px;font-weight:400;letter-spacing:.6px}
 .stats{display:flex;gap:10px;flex-wrap:wrap;flex:1}
-.stat{
-  background:#fff;border:1px solid var(--border);border-radius:11px;padding:7px 13px;min-width:126px;
-}
+.stat{background:#fff;border:1px solid var(--border);border-radius:11px;padding:7px 13px;min-width:126px}
 .stat .k{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.4px;white-space:nowrap}
 .stat .v{display:block;font-size:16px;font-weight:700;letter-spacing:.4px;white-space:nowrap}
-.stat.acc .v{color:var(--primary)}
-.stat.ok .v{color:var(--ok)}
+.stat.acc .v{color:var(--primary)} .stat.ok .v{color:var(--ok)}
 .topbtns{display:flex;gap:8px}
-button{
-  font:inherit;cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--text);
-  padding:8px 14px;border-radius:10px;transition:.15s;white-space:nowrap;
-}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--text);padding:8px 14px;border-radius:10px;transition:.15s;white-space:nowrap}
 button:hover{border-color:#c9d5ee;background:#fafbff}
 button:active{transform:translateY(1px)}
 button:disabled{opacity:.45;cursor:not-allowed;transform:none}
@@ -79,122 +42,67 @@ button.soft:hover{background:#e2eaff}
 button.danger{background:#fff;border-color:#f0cccc;color:var(--danger)}
 button.danger:hover{background:var(--danger-2)}
 button.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
-
-/* ---------- 卡片 ---------- */
-.card{
-  background:var(--panel);border:1px solid var(--border);border-radius:16px;
-  padding:18px 20px;margin-top:16px;box-shadow:var(--shadow);
-}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin-top:16px;box-shadow:var(--shadow)}
 .card-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.card-h .idx{
-  width:22px;height:22px;border-radius:7px;background:var(--primary-2);color:#3a63d8;
-  display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;
-}
+.card-h .idx{width:22px;height:22px;border-radius:7px;background:var(--primary-2);color:#3a63d8;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
 .card-h .grow{flex:1}
-
-textarea{
-  width:100%;border:1px solid var(--border);border-radius:12px;padding:12px 14px;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.9;
-  color:var(--text);background:#fcfdff;resize:vertical;outline:none;transition:.15s;
-}
+textarea{width:100%;border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.9;color:var(--text);background:#fcfdff;resize:vertical;outline:none;transition:.15s}
 textarea:focus{border-color:#b9cbf5;box-shadow:0 0 0 3px rgba(63,109,245,.1);background:#fff}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .row .grow{flex:1}
-
-/* ---------- 类型列表 ---------- */
 .typelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(276px,1fr));gap:8px;max-height:340px;overflow:auto;padding:2px}
-.type-row{
-  display:flex;align-items:center;gap:10px;border:1px solid var(--border-2);border-radius:11px;
-  padding:8px 12px;background:#fcfdff;cursor:pointer;transition:.14s;
-}
+.type-row{display:flex;align-items:center;gap:10px;border:1px solid var(--border-2);border-radius:11px;padding:8px 12px;background:#fcfdff;cursor:pointer;transition:.14s}
 .type-row:hover{border-color:#cdd9f2;background:#f7faff}
 .type-row.on{border-color:#b9cbf5;background:var(--primary-2)}
 .type-row input{width:15px;height:15px;accent-color:var(--primary);cursor:pointer;flex:none}
 .type-row .lb{font-weight:600;font-size:13.5px;letter-spacing:.3px}
 .type-row .meta{margin-left:auto;color:var(--muted);font-size:11.5px;text-align:right;line-height:1.45}
 .type-row .meta b{color:#3a63d8;font-weight:600}
-
-/* ---------- 档位 ---------- */
 .tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
 .cap2{font-size:12px;color:var(--muted);margin:0 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;min-height:26px}
-.chip{
-  border:1px solid var(--border-2);background:#fcfdff;border-radius:8px;padding:3px 9px;
-  font-size:12.5px;cursor:pointer;transition:.14s;display:inline-flex;gap:6px;align-items:center;user-select:none;
-}
+.chip{border:1px solid var(--border-2);background:#fcfdff;border-radius:8px;padding:3px 9px;font-size:12.5px;cursor:pointer;transition:.14s;display:inline-flex;gap:6px;align-items:center;user-select:none}
 .chip:hover{border-color:#c2d1f0;background:#f7faff}
 .chip.on{background:var(--primary-2);border-color:#b9cbf5;color:#2f56c9;font-weight:600}
 .chip i{font-style:normal;color:var(--muted);font-size:11px}
 .chip.on i{color:#5b7fe0}
-.tier{
-  display:flex;align-items:center;gap:7px;border:1px solid var(--border-2);border-radius:9px;
-  padding:5px 9px;background:#fcfdff;cursor:pointer;font-size:12.5px;transition:.14s;
-}
+.tier{display:flex;align-items:center;gap:7px;border:1px solid var(--border-2);border-radius:9px;padding:5px 9px;background:#fcfdff;cursor:pointer;font-size:12.5px;transition:.14s}
 .tier:hover{border-color:#cdd9f2;background:#f7faff}
 .tier.on{background:var(--primary-2);border-color:#b9cbf5;color:#2f56c9;font-weight:600}
 .tier input{width:14px;height:14px;accent-color:var(--primary);cursor:pointer;flex:none}
-
-/* ---------- 操作面板 ---------- */
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
 .panel{border:1px solid var(--border);border-radius:13px;padding:14px 15px;background:#fcfdff;display:flex;flex-direction:column}
 .panel h3{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .panel h3 .tag{font-size:11px;font-weight:600;color:#3a63d8;background:var(--primary-2);padding:2px 7px;border-radius:6px}
 .panel .body{margin-top:10px}
 .panel .foot{margin-top:auto;padding-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.preview{
-  margin-top:10px;border-top:1px dashed var(--border);padding-top:9px;
-  font-size:12.5px;color:var(--muted);line-height:1.9;max-height:150px;overflow:auto;
-}
+.preview{margin-top:10px;border-top:1px dashed var(--border);padding-top:9px;font-size:12.5px;color:var(--muted);line-height:1.9;max-height:150px;overflow:auto}
 .preview b{color:#2f56c9;font-weight:600}
 .preview .pv{display:block}
 .preview .pv i{font-style:normal;color:#0f9d68;font-weight:600}
-
-input[type=number],input[type=text]{
-  border:1px solid var(--border);border-radius:9px;padding:7px 10px;font:inherit;width:92px;
-  background:#fff;outline:none;transition:.15s;
-}
+input[type=number],input[type=text]{border:1px solid var(--border);border-radius:9px;padding:7px 10px;font:inherit;width:92px;background:#fff;outline:none;transition:.15s}
 input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:0 0 0 3px rgba(63,109,245,.1)}
 .inline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;color:#4a5268}
 .inline .sep{color:#aab3c7}
 .pct{position:relative;display:inline-flex;align-items:center}
 .pct span{position:absolute;right:9px;color:var(--muted);font-size:12px;pointer-events:none}
 .pct input{width:104px;padding-right:26px}
-
-/* ---------- 号码选择器 ---------- */
 .picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;max-width:520px;width:100%;min-width:0}
-.pnum{
-  height:34px;border-radius:9px;border:1px solid var(--border);background:#fff;font-size:13px;
-  display:grid;place-items:center;cursor:pointer;transition:.12s;user-select:none;
-}
+.pnum{height:34px;border-radius:9px;border:1px solid var(--border);background:#fff;font-size:13px;display:grid;place-items:center;cursor:pointer;transition:.12s;user-select:none}
 .pnum:hover{border-color:#c2d1f0;background:#f7faff}
 .pnum.red.on{background:#e9483f;border-color:#e9483f;color:#fff;font-weight:700}
 .pnum.blue.on{background:#3f6df5;border-color:#3f6df5;color:#fff;font-weight:700}
 .pickwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .pickblock{min-width:0}
 .pickblock .cap{font-size:12.5px;color:var(--muted);margin-bottom:7px}
-.result-box{
-  width:100%;min-height:150px;margin-top:12px;border:1px solid var(--border);border-radius:12px;
-  padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;
-  line-height:1.9;background:#fcfdff;color:var(--text);resize:vertical;outline:none;
-}
-
-/* ---------- 日志 ---------- */
+.result-box{width:100%;min-height:150px;margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.9;background:#fcfdff;color:var(--text);resize:vertical;outline:none}
 .log{max-height:210px;overflow:auto;font-size:12.5px}
 .log .li{display:flex;gap:9px;padding:6px 2px;border-bottom:1px dashed var(--border-2)}
 .log .li:last-child{border-bottom:0}
 .log .t{color:#a3abbd;flex:none;font-family:ui-monospace,monospace;font-size:11.5px;padding-top:1px}
 .log .m{flex:1}
-.log .li.ok .m{color:#0c7f55}
-.log .li.err .m{color:var(--danger)}
-.log .li.warn .m{color:var(--warn)}
-.log .li.sys .m{color:#4a5268}
-
-/* ---------- 任务条 ---------- */
-.taskbar{
-  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;
-  display:none;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);
-  border-radius:13px;padding:11px 16px;box-shadow:0 10px 34px rgba(28,40,72,.16);min-width:380px;
-}
+.log .li.ok .m{color:#0c7f55} .log .li.err .m{color:var(--danger)} .log .li.warn .m{color:var(--warn)} .log .li.sys .m{color:#4a5268}
+.taskbar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:none;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:13px;padding:11px 16px;box-shadow:0 10px 34px rgba(28,40,72,.16);min-width:380px}
 .taskbar.show{display:flex}
 .taskbar .bar{width:190px;height:7px;border-radius:99px;background:#eef2f9;overflow:hidden;flex:none}
 .taskbar .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6c92ff,#3f6df5);transition:width .18s}
@@ -202,7 +110,6 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
 .checkline{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#4a5268;margin:9px 0;cursor:pointer;flex-wrap:wrap}
 .checkline input{width:15px;height:15px;accent-color:var(--primary);cursor:pointer}
 .subbox{border:1px dashed var(--border);border-radius:10px;padding:10px 11px;margin-top:10px;background:#fff}
-.subbox .cap2{margin-bottom:8px}
 .exclbar{border:1px solid var(--border);border-radius:11px;padding:11px 13px;margin-bottom:14px;background:#fcfdff}
 .exclbar .cap2{margin-bottom:8px}
 .mini{font-size:12px;color:var(--muted)}
@@ -214,63 +121,30 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
 .qres .no{color:var(--danger);font-weight:600}
 .qres .hd{color:var(--muted)}
 .newtag{font-size:10.5px;font-weight:700;color:#0f9d68;background:var(--ok-2);padding:2px 7px;border-radius:6px}
-
-/* ---------- toast ---------- */
-#toast{
-  position:fixed;left:50%;top:22px;transform:translate(-50%,-16px);z-index:90;opacity:0;
-  background:#202632;color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;
-  pointer-events:none;transition:.22s;box-shadow:0 8px 26px rgba(0,0,0,.18);
-}
+#toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-16px);z-index:90;opacity:0;background:#202632;color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;pointer-events:none;transition:.22s;box-shadow:0 8px 26px rgba(0,0,0,.18)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .badge{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;background:var(--warn-2);color:var(--warn);font-weight:600}
 .badge.ok{background:var(--ok-2);color:#0c7f55}
-#loadResult:not(:empty){
-  margin-top:12px;border:1px solid var(--primary-3);background:linear-gradient(180deg,#f7faff,#ffffff);
-  border-radius:12px;padding:10px 14px;box-shadow:0 2px 10px rgba(63,109,245,.06)
-}
+#loadResult:not(:empty){margin-top:12px;border:1px solid var(--primary-3);background:linear-gradient(180deg,#f7faff,#ffffff);border-radius:12px;padding:10px 14px;box-shadow:0 2px 10px rgba(63,109,245,.06)}
 #loadResult .res-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:7px;font-size:13.5px}
 #loadResult .err{margin-top:8px;color:var(--warn);font-size:12.5px;line-height:1.7}
 .empty{color:#a3abbd;font-size:13px;padding:14px 0;text-align:center}
 @media (max-width:720px){
-  .wrap{padding:14px 10px 70px}
-  .top{padding:14px;gap:12px}
-  .brand{min-width:0;flex:1 1 100%}
-  .stats{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .stat{min-width:0;padding:6px 10px}
-  .stat .v{font-size:15px}
-  .topbtns{width:100%}
-  .topbtns button{flex:1}
-  .card{padding:14px}
-  .card-h .hint{flex:1 1 100%;order:5}
+  .wrap{padding:14px 10px 70px} .top{padding:14px;gap:12px} .brand{min-width:0;flex:1 1 100%}
+  .stats{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px} .stat{min-width:0;padding:6px 10px} .stat .v{font-size:15px}
+  .topbtns{width:100%} .topbtns button{flex:1} .card{padding:14px} .card-h .hint{flex:1 1 100%;order:5}
   .type-row .meta{font-size:11px}
-  .taskbar{min-width:auto;width:calc(100% - 24px);gap:8px;padding:9px 12px}
-  .taskbar .bar{width:56px}
-  .grid2{grid-template-columns:minmax(0,1fr)}
-  .panel{min-width:0}
-  .tiers{min-width:0}
+  .taskbar{min-width:auto;width:calc(100% - 24px);gap:8px;padding:9px 12px} .taskbar .bar{width:56px}
+  .grid2{grid-template-columns:minmax(0,1fr)} .panel{min-width:0} .tiers{min-width:0}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div id="jsWarn" class="card" style="border-color:#f0cccc;background:#fff7f7">
-    <div class="card-h">
-      <div class="idx" style="background:#fdecec;color:#c33">!</div>
-      <h2>当前预览可能没有运行脚本</h2>
-    </div>
-    <div class="hint" style="font-size:13px;color:#8b3f3f">
-      如果你看到这条提示，说明本页脚本没有启动，按钮不会生效。请用 Safari / 浏览器打开这个 HTML 文件；在 iOS「文件」预览里可点底部分享，再选择用 Safari 打开。脚本正常运行时，这条提示会自动消失。
-    </div>
-  </div>
-
-  <!-- ================= 顶部 ================= -->
   <div class="top">
     <div class="brand">
       <div class="logo">组</div>
-      <div>
-        <h1>号码组合筛选工作台</h1>
-        <small>RED 33 · BLUE 16 · PICK 6+1</small>
-      </div>
+      <div><h1>号码组合筛选工作台</h1><small>RED 33 · BLUE 16 · PICK 6+1</small></div>
     </div>
     <div class="stats">
       <div class="stat acc"><span class="k">总组合数</span><span class="v" id="statTotal">17,721,088</span></div>
@@ -279,37 +153,30 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
       <div class="stat"><span class="k">行 / 注</span><span class="v" id="statRow">—</span></div>
     </div>
     <div class="topbtns">
-      <button id="btnUndo" title="撤销上一步">← 撤销</button>
-      <button id="btnRedo" title="前进下一步">前进 →</button>
+      <button id="btnUndo">← 撤销</button>
+      <button id="btnRedo">前进 →</button>
     </div>
   </div>
 
-  <!-- ================= 输入 ================= -->
   <section class="card">
     <div class="card-h">
-      <div class="idx">1</div>
-      <h2>录入投注行</h2>
-      <span class="hint grow">支持四种写法：普通复式、蓝球“全部”、带倍数、胆拖。横线、中文/英文逗号、01 或 1 都自动兼容；每行一条。</span>
+      <div class="idx">1</div><h2>录入投注行</h2>
+      <span class="hint grow">支持四种写法：普通复式、蓝球「全部」、带倍数、胆拖。横线、中文/英文逗号、01 或 1 都自动兼容；每行一条。</span>
     </div>
-    <textarea id="inputArea" rows="7" spellcheck="false" placeholder="03,09,11,13,18,22,23,29-01,02,03,06,09,15
-03,04,07,12,18,20,30,32-全部
-03,04,07,12,18,20,30,32-2 ✖️51
-胆:15,29，拖:4,5,7,11,12,16,23,25,27,32-3"></textarea>
+    <textarea id="inputArea" rows="7" spellcheck="false" placeholder="03,09,11,13,18,22,23,29-01,02,03,06,09,15&#10;03,04,07,12,18,20,30,32-全部&#10;03,04,07,12,18,20,30,32-2 x 51&#10;胆:15,29，拖:4,5,7,11,12,16,23,25,27,32-3"></textarea>
     <div class="row">
-      <button class="primary" id="btnLoad" type="button" aria-controls="loadResult">确定并统计</button>
+      <button class="primary" id="btnLoad" type="button">确定并统计</button>
       <button id="btnSample">填入示例</button>
       <button id="btnClear">清空</button>
       <span class="grow"></span>
-      <span class="hint" id="parseHint">行格式：红球可用中文/英文逗号，数字可写 01 或 1；红蓝分隔符可用 -、−、–、—、－；蓝球可写“全部”；倍数写成 “2 ✖️51”；胆拖写成 “胆:…，拖:…-蓝球”。</span>
+      <span class="hint">行格式：红球可用中文/英文逗号，数字可写 01 或 1；红蓝分隔符可用 -、−、–、—、－；蓝球可写「全部」；倍数写成 「2 x 51」；胆拖写成 「胆:…，拖:…-蓝球」。</span>
     </div>
     <div id="loadResult" role="status" aria-live="polite"></div>
   </section>
 
-  <!-- ================= 行类型 ================= -->
   <section class="card">
     <div class="card-h">
-      <div class="idx">2</div>
-      <h2>行类型分布</h2>
+      <div class="idx">2</div><h2>行类型分布</h2>
       <span class="hint grow">勾选后，筛选只作用于这些类型；<b>不勾选 = 全部行</b>。</span>
       <button class="sm" id="btnSelAll">全选</button>
       <button class="sm" id="btnSelNone">全不选</button>
@@ -322,29 +189,23 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
     <div class="mono" id="typeSummary" style="font-size:12.5px;color:#4a5268;line-height:1.9;word-break:break-all">—</div>
   </section>
 
-  <!-- ================= 不参与条件（新功能共用） ================= -->
   <section class="card">
     <div class="card-h">
-      <div class="idx">3</div>
-      <h2>不参与统计的行类型</h2>
-      <span class="hint grow">点选行类型；选中的行在「占比范围 / 有奖金行数范围 / 筛选中奖行数」里不参与命中统计（占比分母默认仍是全部行数，可在 H 面板切换）。不点选 = 全部行参与。</span>
+      <div class="idx">3</div><h2>不参与统计的行类型</h2>
+      <span class="hint grow">选中的行在「占比范围 / 有奖金行数范围 / 筛选中奖行数」里不参与命中统计。不点选 = 全部行参与。</span>
       <button class="sm" id="btnSkipNone">全不选</button>
     </div>
     <div class="chips" id="skipList"><span class="hint">尚未录入数据</span></div>
   </section>
 
-  <!-- ================= 筛选操作 ================= -->
   <section class="card">
     <div class="card-h">
-      <div class="idx">4</div>
-      <h2>筛选操作</h2>
-      <span class="hint grow">所有操作都在“当前剩余组合”上进行，可撤销 / 前进。</span>
+      <div class="idx">4</div><h2>筛选操作</h2>
+      <span class="hint grow">所有操作都在「当前剩余组合」上进行，可撤销 / 前进。</span>
       <button class="sm" id="btnResetPool">恢复全部组合</button>
     </div>
-
     <div class="grid2">
 
-      <!-- A 排除命中 -->
       <div class="panel">
         <h3><span class="tag">A</span>排除命中</h3>
         <p class="hint">把所选行类型里的每一注都当成开奖号码，在当前剩余组合中排除命中下列档位的组合。</p>
@@ -355,7 +216,6 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
         <div class="foot"><button class="primary" id="btnA">执行排除</button></div>
       </div>
 
-      <!-- B 奖金比例 -->
       <div class="panel">
         <h3><span class="tag">B</span>保留奖金比例</h3>
         <p class="hint">对每个候选组合，计算全部投注行的总奖金 ÷ 总投注额，只保留落在区间内的组合。</p>
@@ -371,10 +231,9 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
         <div class="foot"><button class="primary" id="btnB">执行筛选</button></div>
       </div>
 
-      <!-- C 有奖金行数比例 -->
       <div class="panel">
         <h3><span class="tag">C</span>保留有奖金行数比例</h3>
-        <p class="hint">统计“有奖金的行数 ÷ 总行数”，只保留比例落在区间内的组合。可配合上方行类型勾选缩小范围。</p>
+        <p class="hint">统计「有奖金的行数 ÷ 总行数」，只保留比例落在区间内的组合。</p>
         <div class="body">
           <div class="inline">
             <span>行数比例</span>
@@ -387,10 +246,9 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
         <div class="foot"><button class="primary" id="btnC">执行筛选</button></div>
       </div>
 
-      <!-- D 筛选中奖行数 -->
       <div class="panel">
         <h3><span class="tag">D</span>筛选中奖行数</h3>
-        <p class="hint">先点下面的“行数情况”，再点命中档位和行数区间；对每个勾选的行类型分别统计“最高命中该档位”的行数（一行只算最高的那一档，如 9 红中 4 个只算中 4，不计入 3、2），多类型要求同时满足。不勾类型 = 全部行。</p>
+        <p class="hint">勾选「行数情况」和命中档位、行数区间；一行只算最高的那一档。勾「算全部的行」可把不参与类型剔除后，合并成一组统一判断。</p>
         <div class="body">
           <div class="cap2">行数情况（点一下即选中，与上方行类型勾选同步）</div>
           <div class="chips" id="chipsD"></div>
@@ -401,7 +259,7 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
             <span class="sep">—</span>
             <input type="number" id="dMax" value="3" min="0"/>
           </div>
-          <label class="switchline"><input type="checkbox" id="dAll"/><span><b>算全部的行</b>：不按行类型分别统计，而是把所有行（剔除上方「不参与条件」选中的类型）合在一起，只判断命中所选档位的总行数是否落在区间内。</span></label>
+          <label class="switchline"><input type="checkbox" id="dAll"/><span><b>算全部的行</b>：把「不参与条件」剔除后的所有行合成一组，判断命中所选档位的总行数是否落在区间内。</span></label>
           <div class="hint" id="dInfo"></div>
           <div class="preview" id="previewD"><span class="hint">勾选行类型与档位后，这里显示对应奖金。</span></div>
           <div class="preview" id="probeD" style="display:none;white-space:pre-wrap;max-height:300px"></div>
@@ -413,10 +271,9 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
         </div>
       </div>
 
-      <!-- E 智能重复排除 -->
       <div class="panel">
         <h3><span class="tag">E</span>智能重复排除</h3>
-        <p class="hint">按“注”统计：同一组号码一共买了多少注（倍数计入，如 51 倍即算 51 注）。把重复次数落在区间内的注当成开奖号码，排除命中下列档位的组合。</p>
+        <p class="hint">按「注」统计：同一组号码一共买了多少注（倍数计入）。把重复次数落在区间内的注当成开奖号码，排除命中下列档位的组合。</p>
         <div class="body">
           <div class="inline">
             <span>重复次数</span>
@@ -432,10 +289,9 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
         <div class="foot"><button class="primary" id="btnE">执行排除</button></div>
       </div>
 
-      <!-- F 重复情况查询 -->
       <div class="panel">
         <h3><span class="tag">F</span>重复情况查询</h3>
-        <p class="hint">按“注”统计：红球选 6 个；<b>蓝球可以不选</b>（此时只按红球命中，输出「最多中几个」），也可选 1 个蓝球（按完整命中档位输出）。查看全部注里各重复次数（倍数计入）的最高命中情况。</p>
+        <p class="hint">按「注」统计：红球选 6 个；<b>蓝球可以不选</b>（此时只按红球命中，输出「最多中几个」），也可选 1 个蓝球（按完整命中档位输出）。</p>
         <div class="body">
           <div class="pickwrap">
             <div class="pickblock">
@@ -456,20 +312,16 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
         </div>
       </div>
 
-      <!-- G 导出 -->
       <div class="panel">
         <h3><span class="tag">G</span>导出当前剩余组合</h3>
-        <p class="hint">导出格式：<span class="mono">01,02,03,04,05,06-01</span>，一个组合一行，可直接用 Excel 打开。</p>
-        <div class="body">
-          <div class="hint" id="gInfo"></div>
-        </div>
+        <p class="hint">导出格式：<span class="mono">01,02,03,04,05,06-01</span>，一个组合一行。</p>
+        <div class="body"><div class="hint" id="gInfo"></div></div>
         <div class="foot">
           <button class="primary" id="btnG">导出 Excel</button>
           <button id="btnGtxt">导出 TXT</button>
         </div>
       </div>
 
-      <!-- H 保留中几+几的占比范围 -->
       <div class="panel">
         <h3><span class="tag">H</span>保留中几+几的占比范围 <span class="newtag">新增</span></h3>
         <p class="hint">勾选命中档位，统计「命中该档位的行数 ÷ 参与统计的行数」，只保留占比落在区间内的组合。一行只算最高的那一档。应用上方「不参与统计的行类型」。</p>
@@ -492,10 +344,9 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
         </div>
       </div>
 
-      <!-- I 有奖金的行数范围 -->
       <div class="panel">
         <h3><span class="tag">I</span>有奖金的行数范围 <span class="newtag">新增</span></h3>
-        <p class="hint">输入「有奖金的行数」区间（绝对行数，不是百分比），只保留该行数落在区间内的组合。应用上方「不参与统计的行类型」。</p>
+        <p class="hint">输入「有奖金的行数」区间（绝对行数），只保留该行数落在区间内的组合。应用上方「不参与统计的行类型」。</p>
         <div class="body">
           <div class="inline">
             <span>有奖金行数</span>
@@ -511,16 +362,13 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
     </div>
   </section>
 
-  <!-- ================= 单组合查询 ================= -->
   <section class="card">
     <div class="card-h">
-      <div class="idx">5</div>
-      <h2>查询组合是否在剩余组合里 <span class="newtag">新增</span></h2>
+      <div class="idx">5</div><h2>查询组合是否在剩余组合里 <span class="newtag">新增</span></h2>
       <span class="hint grow">每行一个组合，格式 <span class="mono">1，2，3，4，5，6-1</span>，支持中文逗号 / 英文逗号、<span class="mono">01-09</span> 或 <span class="mono">1-9</span>，可一次粘贴多行。</span>
       <button class="sm" id="btnComboClear">清空</button>
     </div>
-    <textarea id="comboInput" rows="3" spellcheck="false" placeholder="1，2，3，4，5，6-1
-01,02,03,04,05,06-09"></textarea>
+    <textarea id="comboInput" rows="3" spellcheck="false" placeholder="1，2，3，4，5，6-1&#10;01,02,03,04,05,06-09"></textarea>
     <div class="row">
       <button class="primary" id="btnCombo">查询</button>
       <span class="grow"></span>
@@ -529,17 +377,14 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
     <div class="qres" id="comboResult" style="display:none"></div>
   </section>
 
-  <!-- ================= 日志 ================= -->
   <section class="card">
     <div class="card-h">
-      <div class="idx">6</div>
-      <h2>操作记录</h2>
+      <div class="idx">6</div><h2>操作记录</h2>
       <span class="hint grow">每次排除 / 筛选都会记录剩余组合数。</span>
       <button class="sm" id="btnClearLog">清空记录</button>
     </div>
     <div class="log" id="logBox"><div class="empty">暂无记录</div></div>
   </section>
-
 </div>
 
 <div class="taskbar" id="taskBar">
@@ -551,7 +396,6 @@ input[type=number]:focus,input[type=text]:focus{border-color:#b9cbf5;box-shadow:
 
 <script>
 "use strict";
-(function(){ const w = document.getElementById('jsWarn'); if (w && w.parentNode) w.parentNode.removeChild(w); })();
 /* =========================================================================
    0. 基础数学常量
    ========================================================================= */
@@ -561,15 +405,11 @@ for (let n = 0; n < NL; n++) {
   C[n][0] = 1;
   for (let k = 1; k <= n; k++) C[n][k] = C[n-1][k-1] + C[n-1][k];
 }
+const N_RED = C[33][6];
+const N_ALL = N_RED * 16;
+const PRIZE_HIT  = [5, 5, 5, 10, 200, 3000, 5000000];
+const PRIZE_MISS = [0, 0, 0, 0, 10, 200, 500000];
 
-const N_RED = C[33][6];        // 1,107,568
-const N_ALL = N_RED * 16;      // 17,721,088
-
-/* 命中档位奖金：下标为红球命中数 0..6 */
-const PRIZE_HIT  = [5, 5, 5, 10, 200, 3000, 5000000];  // 蓝球命中
-const PRIZE_MISS = [0, 0, 0, 0, 10, 200, 500000];      // 蓝球未中
-
-/* 位运算工具 */
 function pc(x) {
   x = x - ((x >>> 1) & 0x55555555);
   x = (x & 0x33333333) + ((x >>> 2) & 0x33333333);
@@ -579,7 +419,14 @@ function pc(x) {
 const PC16 = new Uint8Array(65536);
 for (let i = 1; i < 65536; i++) PC16[i] = PC16[i >> 1] + (i & 1);
 
-/* 6 个升序红球 → 池位图 A 的字典序下标（与 advance() 的枚举顺序一致） */
+/* 红球 → 两个掩码 */
+const RLO = new Int32Array(34), RHI = new Int32Array(34);
+for (let r = 1; r <= 33; r++) {
+  if (r <= 32) RLO[r] = 1 << (r - 1);
+  else RHI[r] = 1;
+}
+
+/* 6 升序红球 → 字典序下标（与 advance 的枚举顺序一致） */
 function rankOf(reds) {
   let r = 0, lo = 1;
   for (let i = 0; i < 6; i++) {
@@ -590,97 +437,65 @@ function rankOf(reds) {
   return r;
 }
 
-/* 红球 1..33 → 两个 32 位掩码 */
-const RLO = new Int32Array(34), RHI = new Int32Array(34);
-for (let r = 1; r <= 33; r++) {
-  if (r <= 32) RLO[r] = 1 << (r - 1);
-  else RHI[r] = 1;
-}
-
 /* =========================================================================
    1. 全局状态
    ========================================================================= */
-const A = new Uint16Array(N_RED).fill(0xFFFF);  // 每个红球组合的 16 个蓝球存活位
+const A = new Uint16Array(N_RED).fill(0xFFFF);
 let aliveCount = N_ALL;
-
-let lines = [];                 // 全部投注行
-let typeMap = new Map();        // typeKey -> {key,label,danSize,poolSize,bluesN,choose,lines:[]}
-let typeArr = [];               // 排序后的类型数组
-let selTypes = new Set();       // 已勾选类型
-let skipTypes = new Set();      // 不参与统计的行类型（H / I / D）
-
+let lines = [];
+let typeMap = new Map();
+let typeArr = [];
+let selTypes = new Set();
+let skipTypes = new Set();
 let history = [];
 let future = [];
-
 const TASK = { running: false, cancel: false };
 
-/* 当前操作使用的行集合 */
-let opLines = [];
-
 /* =========================================================================
-   2. DOM 快捷方式 & 小工具
+   2. DOM 小工具
    ========================================================================= */
 const $ = s => document.querySelector(s);
 const fmt = n => (n === null || n === undefined) ? '—' : Number(n).toLocaleString('zh-CN');
-
 let toastTimer = null;
 function toast(msg) {
   const t = $('#toast');
   if (!t) { console.log('[提示]', msg); return; }
-  t.textContent = msg;
-  t.classList.add('show');
+  t.textContent = msg; t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 2100);
 }
-
 function logLine(msg, cls) {
-  const box = $('#logBox');
-  if (!box) { console.log('[日志]', msg); return; }
-  const empty = box.querySelector('.empty');
-  if (empty) empty.remove();
-  const d = new Date();
-  const hh = String(d.getHours()).padStart(2, '0');
-  const mm = String(d.getMinutes()).padStart(2, '0');
-  const ss = String(d.getSeconds()).padStart(2, '0');
+  const box = $('#logBox'); if (!box) return;
+  const empty = box.querySelector('.empty'); if (empty) empty.remove();
+  const d = new Date(), hh = String(d.getHours()).padStart(2,'0'),
+        mm = String(d.getMinutes()).padStart(2,'0'), ss = String(d.getSeconds()).padStart(2,'0');
   const el = document.createElement('div');
   el.className = 'li ' + (cls || 'sys');
   el.innerHTML = `<span class="t">${hh}:${mm}:${ss}</span><span class="m"></span>`;
   el.querySelector('.m').textContent = msg;
   box.prepend(el);
 }
-
 function escapeHtml(s) {
   return String(s == null ? '' : s)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
-
 function revealLoadResult() {
   const box = $('#loadResult');
   if (!box || !box.innerHTML.trim()) return;
   requestAnimationFrame(() => {
-    try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-    catch (_) { try { box.scrollIntoView(false); } catch (_) {} }
+    try { box.scrollIntoView({ behavior:'smooth', block:'center' }); }
+    catch (_) { try { box.scrollIntoView(); } catch(_){} }
   });
 }
-
-function safeUI(label, fn) {
-  try { fn(); }
-  catch (e) {
-    console.error(label, e);
-    logLine(label + '异常：' + e.message, 'warn');
-  }
-}
-
-function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+function pad2(n){ return n < 10 ? '0'+n : ''+n; }
 
 /* =========================================================================
    3. 输入解析
    ========================================================================= */
 const DASH_RE = /[\u2010-\u2015\u2212\uFF0D\uFE58\uFE63\u30FC\uFF70\u02D7\u2796\u2500\u2043\u00AD]/g;
-
-function normalizeInputLine(rawLine) {
-  return String(rawLine == null ? '' : rawLine)
+function normalizeInputLine(raw) {
+  return String(raw == null ? '' : raw)
     .replace(/[\u200B-\u200D\uFEFF\uFE0E\uFE0F]/g, '')
     .replace(/[\uFF10-\uFF19]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFF10 + 48))
     .replace(/[，、;；]/g, ',')
@@ -688,88 +503,65 @@ function normalizeInputLine(rawLine) {
     .replace(/\u3000/g, ' ')
     .replace(DASH_RE, '-');
 }
-
 function parseNums(str, min, max) {
   const nums = (normalizeInputLine(str).match(/\d+/g) || []).map(s => parseInt(s, 10));
-  const out = [];
-  const seen = new Set();
+  const out = [], seen = new Set();
   for (const v of nums) {
     if (!Number.isFinite(v)) continue;
     if (v < min || v > max) throw new Error(`数值 ${v} 超出 ${min}-${max} 范围`);
     if (seen.has(v)) continue;
-    seen.add(v);
-    out.push(v);
+    seen.add(v); out.push(v);
   }
-  out.sort((a, b) => a - b);
+  out.sort((a,b)=>a-b);
   return out;
 }
 
 function makeLine(dan, pool, blues, mult, raw) {
-  const danSize = dan.length;
-  const poolSize = pool.length;
+  const danSize = dan.length, poolSize = pool.length;
   const choose = 6 - danSize;
   if (choose <= 0) throw new Error('胆码不能超过 5 个');
   if (poolSize < choose) throw new Error(`拖码/红球数量不足，至少需要 ${choose} 个`);
   if (!blues.length) throw new Error('蓝球为空');
   if (!(mult >= 1 && mult <= 999)) throw new Error('倍数需在 1-999 之间');
-
-  let Dlo = 0, Dhi = 0, Plo = 0, Phi = 0, bluesMask = 0;
-  for (const r of dan) { if (r <= 32) Dlo |= 1 << (r - 1); else Dhi |= 1; }
-  for (const r of pool) { if (r <= 32) Plo |= 1 << (r - 1); else Phi |= 1; }
-  for (const b of blues) bluesMask |= 1 << (b - 1);
-
+  let Dlo=0,Dhi=0,Plo=0,Phi=0,bluesMask=0;
+  for (const r of dan) { if (r<=32) Dlo|=1<<(r-1); else Dhi|=1; }
+  for (const r of pool){ if (r<=32) Plo|=1<<(r-1); else Phi|=1; }
+  for (const b of blues) bluesMask |= 1 << (b-1);
   const bets = C[poolSize][choose] * blues.length * mult;
-  const typeKey = danSize > 0
-    ? `D${danSize}_${poolSize}_${blues.length}`
-    : `N${poolSize}_${blues.length}`;
-  const typeLabel = danSize > 0
-    ? `${danSize}胆${poolSize}拖+${blues.length}`
-    : `${poolSize}+${blues.length}`;
-
-  return {
-    raw, dan, pool, blues, mult,
-    danSize, poolSize, choose, bluesN: blues.length, bluesMask,
-    Dlo, Dhi, Plo, Phi,
-    bets, typeKey, typeLabel,
-    cache: new Array(49)
-  };
+  const typeKey = danSize > 0 ? `D${danSize}_${poolSize}_${blues.length}` : `N${poolSize}_${blues.length}`;
+  const typeLabel = danSize > 0 ? `${danSize}胆${poolSize}拖+${blues.length}` : `${poolSize}+${blues.length}`;
+  return { raw, dan, pool, blues, mult, danSize, poolSize, choose,
+           bluesN: blues.length, bluesMask, Dlo, Dhi, Plo, Phi,
+           bets, typeKey, typeLabel, _type: null };
 }
 
 function parseOne(rawLine) {
   let s = normalizeInputLine(rawLine).trim();
   if (!s) return null;
-
   const cut = s.lastIndexOf('-');
-  if (cut < 0) throw new Error('缺少红球与蓝球之间的横线分隔符（可用 -、−、–、—、－）');
+  if (cut < 0) throw new Error('缺少红球与蓝球之间的横线分隔符');
   let left = s.slice(0, cut).trim();
   let right = s.slice(cut + 1).trim();
 
-  /* 倍数：✖️ / × / x / X / * / 倍 */
   let mult = 1;
   let mm = right.match(/[✖×xX*＊]\uFE0F?\s*(\d+)/);
   if (!mm) mm = right.match(/(\d+)\s*倍/);
-  if (mm) {
-    mult = parseInt(mm[1], 10);
-    right = right.slice(0, mm.index).trim();
-  }
+  if (mm) { mult = parseInt(mm[1], 10); right = right.slice(0, mm.index).trim(); }
   if (!right) throw new Error('蓝球为空');
 
-  /* 蓝球 */
   let blues;
   if (/全部|全包|全选|所有|all/i.test(right)) {
-    blues = [];
-    for (let i = 1; i <= 16; i++) blues.push(i);
+    blues = []; for (let i = 1; i <= 16; i++) blues.push(i);
   } else {
     blues = parseNums(right, 1, 16);
   }
   if (!blues.length) throw new Error('蓝球为空');
 
-  /* 红球 */
   let dan = [], pool = [];
   if (/胆/.test(left)) {
     const dm = left.match(/胆\s*:?\s*([\d\s,]*)/);
     const tm = left.match(/拖\s*:?\s*([\d\s,]*)/);
-    if (!dm || !tm) throw new Error('胆拖格式无法识别，示例：胆:15,29，拖:4,5,7,11,12,16,23,25,27,32-3');
+    if (!dm || !tm) throw new Error('胆拖格式无法识别');
     dan = parseNums(dm[1], 1, 33);
     pool = parseNums(tm[1], 1, 33);
     const danSet = new Set(dan);
@@ -780,37 +572,59 @@ function parseOne(rawLine) {
     pool = parseNums(left, 1, 33);
   }
   const need = 6 - dan.length;
-  if (pool.length + dan.length < 6 || pool.length < need) {
+  if (pool.length + dan.length < 6 || pool.length < need)
     throw new Error('红球数量不足（6 个号位）');
-  }
-
   return makeLine(dan, pool, blues, mult, rawLine.trim());
 }
 
 function parseAll(text) {
   const rows = String(text == null ? '' : text).split(/[\r\n\u2028\u2029]+/);
-  const out = [];
-  const errs = [];
+  const out = [], errs = [];
   rows.forEach((raw, i) => {
-    const s = raw.trim();
-    if (!s) return;
-    try {
-      const ln = parseOne(s);
-      if (ln) out.push(ln);
-    } catch (e) {
-      errs.push(`第 ${i + 1} 行：${e.message}`);
-    }
+    const s = raw.trim(); if (!s) return;
+    try { const ln = parseOne(s); if (ln) out.push(ln); }
+    catch (e) { errs.push(`第 ${i+1} 行：${e.message}`); }
   });
   return { out, errs };
 }
 
 /* =========================================================================
-   4. 类型聚合
+   4. 类型聚合 + 缓存
    ========================================================================= */
 function cmpType(a, b) {
-  if (a.danSize !== b.danSize) return a.danSize - b.danSize;     // 普通(0) 在前
-  if (a.poolSize !== b.poolSize) return a.poolSize - b.poolSize; // 6红 → 7红 → …
+  if (a.danSize !== b.danSize) return a.danSize - b.danSize;
+  if (a.poolSize !== b.poolSize) return a.poolSize - b.poolSize;
   return a.bluesN - b.bluesN;
+}
+
+/* 为某个类型构建 kmask / kMax / payHit / payMiss 缓存。索引 = mD*8 + mP，mD+mP≤6 */
+function buildTypeCache(t) {
+  t._kmask  = new Int32Array(56);
+  t._kMax   = new Int8Array(56);
+  t._payHit = new Float64Array(56);
+  t._payMiss= new Float64Array(56);
+  const { choose, poolSize, bluesN } = t;
+  for (let mD = 0; mD <= 6; mD++) {
+    for (let mP = 0; mP + mD <= 6; mP++) {
+      const idx = mD * 8 + mP;
+      let kMask = 0, payHit = 0, payMiss = 0;
+      let kMax = mD + Math.min(mP, choose);
+      if (kMax > 6) kMax = 6;
+      for (let j = 0; j <= choose; j++) {
+        const cnt = C[mP][j] * C[poolSize - mP][choose - j];
+        if (!(cnt > 0)) continue;
+        const k = mD + j;
+        if (k > 6) continue;
+        kMask |= (1 << k);
+        payHit  += cnt * (PRIZE_HIT[k] + (bluesN - 1) * PRIZE_MISS[k]);
+        payMiss += cnt * bluesN * PRIZE_MISS[k];
+      }
+      t._kmask[idx] = kMask;
+      t._kMax[idx] = kMax;
+      t._payHit[idx] = payHit;
+      t._payMiss[idx] = payMiss;
+    }
+  }
 }
 
 function buildTypes() {
@@ -818,70 +632,39 @@ function buildTypes() {
   for (const L of lines) {
     let t = typeMap.get(L.typeKey);
     if (!t) {
-      t = {
-        key: L.typeKey, label: L.typeLabel,
-        danSize: L.danSize, poolSize: L.poolSize, bluesN: L.bluesN,
-        choose: L.choose, lines: []
-      };
+      t = { key: L.typeKey, label: L.typeLabel,
+            danSize: L.danSize, poolSize: L.poolSize, bluesN: L.bluesN,
+            choose: L.choose, lines: [] };
       typeMap.set(L.typeKey, t);
     }
     t.lines.push(L);
   }
   typeArr = Array.from(typeMap.values()).sort(cmpType);
+  for (const t of typeArr) {
+    buildTypeCache(t);
+    for (const L of t.lines) L._type = t;
+  }
+}
+
+/* 动态创建的伪行/临时类型：按 (danSize,poolSize,choose,bluesN) 复用缓存 */
+function ensurePseudoType(danSize, poolSize, choose, bluesN) {
+  const key = `P_${danSize}_${poolSize}_${choose}_${bluesN}`;
+  let t = typeMap.get(key);
+  if (!t) {
+    t = { key, label: `伪${danSize}/${poolSize}/${bluesN}`,
+          danSize, poolSize, bluesN, choose, lines: [] };
+    buildTypeCache(t);
+    typeMap.set(key, t);
+  }
+  return t;
 }
 
 function typeBets(t) {
-  let s = 0;
-  for (const L of t.lines) s += L.bets;
-  return s;
+  let s = 0; for (const L of t.lines) s += L.bets; return s;
 }
 
 /* =========================================================================
-   5. 单行在 (mD,mP) 下的派生数据（缓存）
-   ========================================================================= */
-function getEntry(L, mD, mP) {
-  const key = mD * 8 + mP;
-  const cached = L.cache[key];
-  if (cached !== undefined) return cached;
-
-  let kMask = 0, payHit = 0, payMiss = 0;
-  const bN = L.bluesN, mult = L.mult;
-  for (let j = 0; j <= L.choose; j++) {
-    const cnt = C[mP][j] * C[L.poolSize - mP][L.choose - j];
-    if (!(cnt > 0)) continue;
-    const k = mD + j;
-    if (k > 6) continue;
-    kMask |= (1 << k);
-    payHit  += cnt * mult * (PRIZE_HIT[k] + (bN - 1) * PRIZE_MISS[k]);
-    payMiss += cnt * mult * (bN * PRIZE_MISS[k]);
-  }
-  /* 该行的最高红球重合数：胆全中 + 拖里尽量多中，封顶 6 */
-  const kMax = Math.min(6, mD + Math.min(mP, L.choose));
-  const e = { kMask, kMax, payHit, payMiss };
-  L.cache[key] = e;
-  return e;
-}
-
-/* 某类型在“最高命中 k（蓝球命中/未中）”这一档下的奖金（倍数按 1 计） */
-function payoutForType(t, k, hit) {
-  const mD = Math.min(t.danSize, k);
-  const mP = k - mD;
-  if (mP > t.poolSize) return null;
-  const maxOverlap = t.danSize + Math.min(t.choose, t.poolSize);
-  if (k > maxOverlap || k > 6) return null;
-  let sum = 0;
-  for (let j = 0; j <= t.choose; j++) {
-    const cnt = C[mP][j] * C[t.poolSize - mP][t.choose - j];
-    if (!(cnt > 0)) continue;
-    const kk = mD + j;
-    if (kk > 6) continue;
-    sum += cnt * ((hit ? PRIZE_HIT[kk] : 0) + (hit ? t.bluesN - 1 : t.bluesN) * PRIZE_MISS[kk]);
-  }
-  return sum;
-}
-
-/* =========================================================================
-   6. 组合遍历器
+   5. 组合遍历器
    ========================================================================= */
 function advance(c) {
   for (let i = 5; i >= 0; i--) {
@@ -894,15 +677,15 @@ function advance(c) {
   return false;
 }
 
-/* 池遍历（分批 + 让出主线程） */
 async function walkPool(step, onProgress) {
   const c = [1, 2, 3, 4, 5, 6];
   let idx = 0, done = false;
+  const CHUNK = 16384;
   while (!done) {
     if (TASK.cancel) return false;
     const t0 = performance.now();
     let n = 0;
-    while (n < 16384) {
+    while (n < CHUNK) {
       const mask = A[idx];
       if (mask) {
         const nm = step(c, mask);
@@ -914,85 +697,73 @@ async function walkPool(step, onProgress) {
       n++;
       if (!advance(c)) { done = true; break; }
       idx++;
-      if ((n & 255) === 0 && performance.now() - t0 > 55) break;
+      if ((n & 1023) === 0 && performance.now() - t0 > 55) break;
     }
     if (onProgress) onProgress((idx + 1) / N_RED);
-    if (aliveCount <= 0) return true;
+    if (aliveCount <= 0) { if (onProgress) onProgress(1); return true; }
     await new Promise(r => setTimeout(r, 0));
   }
+  if (onProgress) onProgress(1);
   return true;
 }
 
 /* =========================================================================
-   7. 任务包装（进度 / 取消 / 快照）
+   6. 任务包装（进度 / 取消 / 快照）
    ========================================================================= */
 function pushHistory(label) {
   history.push({ a: A.slice(), n: aliveCount, label });
   if (history.length > 10) history.shift();
   future.length = 0;
 }
-
-function showTask(text) {
-  $('#taskText').textContent = text;
-  $('#taskFill').style.width = '0%';
-  $('#taskBar').classList.add('show');
-}
-function setTask(p, text) {
-  $('#taskFill').style.width = Math.max(0, Math.min(100, p * 100)).toFixed(1) + '%';
-  if (text) $('#taskText').textContent = text;
-}
-function hideTask() { $('#taskBar').classList.remove('show'); }
+function showTask(text){ $('#taskText').textContent = text; $('#taskFill').style.width='0%'; $('#taskBar').classList.add('show'); }
+function setTask(p, text){ $('#taskFill').style.width = Math.max(0,Math.min(100,p*100)).toFixed(1)+'%'; if(text) $('#taskText').textContent=text; }
+function hideTask(){ $('#taskBar').classList.remove('show'); }
 
 async function withTask(label, fn) {
   if (TASK.running) { toast('正在计算，请稍候或先取消'); return; }
-  TASK.running = true;
-  TASK.cancel = false;
+  TASK.running = true; TASK.cancel = false;
   const snapA = A.slice();
   const snapN = aliveCount;
+  const snapFuture = future.slice();
   pushHistory(label);
   showTask(label + '…');
   try {
     await fn();
     if (TASK.cancel) {
-      A.set(snapA);
-      aliveCount = snapN;
+      A.set(snapA); aliveCount = snapN;
       history.pop();
+      future.length = 0; for (const s of snapFuture) future.push(s);
       logLine('已取消：' + label, 'warn');
     } else {
       const cut = snapN - aliveCount;
       logLine(`${label} · 剩余 ${fmt(aliveCount)} 组合（减少 ${fmt(cut)}）`, 'ok');
     }
   } catch (e) {
-    A.set(snapA);
-    aliveCount = snapN;
+    A.set(snapA); aliveCount = snapN;
     history.pop();
+    future.length = 0; for (const s of snapFuture) future.push(s);
     console.error(e);
     logLine('计算出错：' + e.message, 'err');
     toast('计算出错：' + e.message);
   }
-  TASK.running = false;
-  TASK.cancel = false;
-  hideTask();
-  updatePoolUI();
+  TASK.running = false; TASK.cancel = false;
+  hideTask(); updatePoolUI();
 }
 
 /* =========================================================================
-   8. 各筛选项的实现
+   7. 各筛选项的实现
    ========================================================================= */
 function selLines() {
   if (selTypes.size === 0) return lines.slice();
   return lines.filter(L => selTypes.has(L.typeKey));
 }
-
-/* 参与统计的行：剔除「不参与统计的行类型」选中的类型 */
 function statLines() {
   if (skipTypes.size === 0) return lines;
   return lines.filter(L => !skipTypes.has(L.typeKey));
 }
 
 function renderSkipList() {
-  const box = $('#skipList');
-  if (!box) return;
+  const box = $('#skipList'); if (!box) return;
   box.innerHTML = '';
   if (!typeArr.length) { box.innerHTML = '<span class="hint">尚未录入数据</span>'; return; }
   for (const t of typeArr) {
@@ -1003,14 +774,12 @@ function renderSkipList() {
     el.title = on ? '点一下取消「不参与」' : '点一下设为「不参与统计」';
     el.addEventListener('click', () => {
       if (skipTypes.has(t.key)) skipTypes.delete(t.key); else skipTypes.add(t.key);
-      renderSkipList();
-      refreshInfo();
+      renderSkipList(); refreshInfo();
     });
     box.appendChild(el);
   }
   const tip = document.createElement('span');
-  tip.className = 'hint';
-  tip.style.alignSelf = 'center';
+  tip.className = 'hint'; tip.style.alignSelf = 'center';
   tip.textContent = skipTypes.size
     ? `已选 ${skipTypes.size} 种不参与；参与统计 ${fmt(statLines().length)} 行`
     : '不点选 = 全部行参与';
@@ -1024,18 +793,20 @@ function loHiOf(c) {
   };
 }
 
-/* ---- A / E：排除命中 ---- */
+/* ---- A / E：排除命中（用类型缓存 _kmask） ---- */
 function makeStepExclude(WL, K1, K0) {
+  const nL = WL.length;
   return function (c, mask) {
-    const { lo, hi } = loHiOf(c);
+    const lo = RLO[c[0]] | RLO[c[1]] | RLO[c[2]] | RLO[c[3]] | RLO[c[4]] | RLO[c[5]];
+    const hi = RHI[c[0]] | RHI[c[1]] | RHI[c[2]] | RHI[c[3]] | RHI[c[4]] | RHI[c[5]];
     let kill = 0;
-    for (let i = 0; i < WL.length; i++) {
+    for (let i = 0; i < nL; i++) {
       const L = WL[i];
       const mD = pc(L.Dlo & lo) + pc(L.Dhi & hi);
       const mP = pc(L.Plo & lo) + pc(L.Phi & hi);
-      const e = getEntry(L, mD, mP);
-      if (K1 && (e.kMask & K1)) kill |= L.bluesMask;
-      if (K0 && (e.kMask & K0)) {
+      const km = L._type._kmask[mD * 8 + mP];
+      if (K1 && (km & K1)) kill |= L.bluesMask;
+      if (K0 && (km & K0)) {
         if (L.bluesN > 1) { kill = 0xFFFF; break; }
         kill |= (~L.bluesMask) & 0xFFFF;
       }
@@ -1048,17 +819,19 @@ function makeStepExclude(WL, K1, K0) {
 /* ---- B：奖金比例 ---- */
 const scratchB = new Float64Array(17);
 function makeStepPrize(WL, loV, hiV) {
+  const nL = WL.length;
   return function (c, mask) {
-    const { lo, hi } = loHiOf(c);
+    const lo = RLO[c[0]] | RLO[c[1]] | RLO[c[2]] | RLO[c[3]] | RLO[c[4]] | RLO[c[5]];
+    const hi = RHI[c[0]] | RHI[c[1]] | RHI[c[2]] | RHI[c[3]] | RHI[c[4]] | RHI[c[5]];
     let base = 0;
     scratchB.fill(0);
-    for (let i = 0; i < WL.length; i++) {
-      const L = WL[i];
+    for (let i = 0; i < nL; i++) {
+      const L = WL[i], t = L._type;
       const mD = pc(L.Dlo & lo) + pc(L.Dhi & hi);
       const mP = pc(L.Plo & lo) + pc(L.Phi & hi);
-      const e = getEntry(L, mD, mP);
-      base += e.payMiss;
-      const d = e.payHit - e.payMiss;
+      const idx = mD * 8 + mP;
+      base += L.mult * t._payMiss[idx];
+      const d = L.mult * (t._payHit[idx] - t._payMiss[idx]);
       if (d !== 0) {
         const bl = L.blues;
         for (let k = 0; k < bl.length; k++) scratchB[bl[k]] += d;
@@ -1077,18 +850,19 @@ function makeStepPrize(WL, loV, hiV) {
 /* ---- C：有奖金行数比例 ---- */
 const scratchC = new Int32Array(17);
 function makeStepRowRatio(WL, totalRows, minV, maxV) {
+  const nL = WL.length;
   return function (c, mask) {
-    const { lo, hi } = loHiOf(c);
+    const lo = RLO[c[0]] | RLO[c[1]] | RLO[c[2]] | RLO[c[3]] | RLO[c[4]] | RLO[c[5]];
+    const hi = RHI[c[0]] | RHI[c[1]] | RHI[c[2]] | RHI[c[3]] | RHI[c[4]] | RHI[c[5]];
     let base = 0;
     scratchC.fill(0);
-    for (let i = 0; i < WL.length; i++) {
-      const L = WL[i];
+    for (let i = 0; i < nL; i++) {
+      const L = WL[i], t = L._type;
       const mD = pc(L.Dlo & lo) + pc(L.Dhi & hi);
       const mP = pc(L.Plo & lo) + pc(L.Phi & hi);
-      const e = getEntry(L, mD, mP);
-      const km = e.kMask;
-      const winMiss = (km & 0x70) ? 1 : 0;   // 蓝未中：k>=4 才有奖金
-      const winHit = km ? 1 : 0;             // 蓝命中：任意 k 都至少有 5 元
+      const km = t._kmask[mD * 8 + mP];
+      const winMiss = (km & 0x70) ? 1 : 0;
+      const winHit = km ? 1 : 0;
       base += winMiss;
       if (winHit && !winMiss) {
         const bl = L.blues;
@@ -1109,17 +883,19 @@ function makeStepRowRatio(WL, totalRows, minV, maxV) {
 /* ---- I：有奖金的行数范围（绝对值） ---- */
 const scratchI = new Int32Array(17);
 function makeStepWinRows(WL, minR, maxR) {
+  const nL = WL.length;
   return function (c, mask) {
-    const { lo, hi } = loHiOf(c);
+    const lo = RLO[c[0]] | RLO[c[1]] | RLO[c[2]] | RLO[c[3]] | RLO[c[4]] | RLO[c[5]];
+    const hi = RHI[c[0]] | RHI[c[1]] | RHI[c[2]] | RHI[c[3]] | RHI[c[4]] | RHI[c[5]];
     let base = 0;
     scratchI.fill(0);
-    for (let i = 0; i < WL.length; i++) {
-      const L = WL[i];
+    for (let i = 0; i < nL; i++) {
+      const L = WL[i], t = L._type;
       const mD = pc(L.Dlo & lo) + pc(L.Dhi & hi);
       const mP = pc(L.Plo & lo) + pc(L.Phi & hi);
-      const km = getEntry(L, mD, mP).kMask;
-      const winMiss = (km & 0x70) ? 1 : 0;   // 蓝未中：k>=4 才有奖金
-      const winHit = km ? 1 : 0;             // 蓝命中：任意注都至少 5 元
+      const km = t._kmask[mD * 8 + mP];
+      const winMiss = (km & 0x70) ? 1 : 0;
+      const winHit = km ? 1 : 0;
       base += winMiss;
       if (winHit && !winMiss) {
         const bl = L.blues;
@@ -1136,33 +912,33 @@ function makeStepWinRows(WL, minR, maxR) {
   };
 }
 
-/* ---- H：保留某档位行数占比（分母 = 参与统计的行数） ---- */
+/* ---- H：保留某档位行数占比（分母由调用方给定） ---- */
 function makeStepTierRatio(WL, denom, tiers, minP, maxP, dist, stat, readOnly) {
   const nL = WL.length, nT = tiers.length;
   const kmBuf = new Int32Array(nL);
   const tMask = new Int32Array(nT), tHit = new Uint8Array(nT);
   for (let ti = 0; ti < nT; ti++) { tMask[ti] = tiers[ti].kmask; tHit[ti] = tiers[ti].hit ? 1 : 0; }
   return function (c, mask) {
-    const { lo, hi } = loHiOf(c);
+    const lo = RLO[c[0]] | RLO[c[1]] | RLO[c[2]] | RLO[c[3]] | RLO[c[4]] | RLO[c[5]];
+    const hi = RHI[c[0]] | RHI[c[1]] | RHI[c[2]] | RHI[c[3]] | RHI[c[4]] | RHI[c[5]];
     for (let i = 0; i < nL; i++) {
       const L = WL[i];
       const mD = pc(L.Dlo & lo) + pc(L.Dhi & hi);
       const mP = pc(L.Plo & lo) + pc(L.Phi & hi);
-      kmBuf[i] = 1 << getEntry(L, mD, mP).kMax;
+      kmBuf[i] = 1 << L._type._kMax[mD * 8 + mP];
     }
     let nm = 0;
     for (let b = 1; b <= 16; b++) {
       if (!((mask >>> (b - 1)) & 1)) continue;
       let rows = 0;
       for (let i = 0; i < nL; i++) {
-        const km = kmBuf[i];
-        if (!km) continue;
+        const km = kmBuf[i]; if (!km) continue;
         const L = WL[i];
         const blueIn = (L.bluesMask >>> (b - 1)) & 1;
         for (let ti = 0; ti < nT; ti++) {
           if ((km & tMask[ti]) === 0) continue;
           const ok = tHit[ti] ? blueIn : (L.bluesN - blueIn > 0);
-          if (ok) { rows++; break; }   // 一行只算一次
+          if (ok) { rows++; break; }
         }
       }
       const pct = denom > 0 ? rows * 100 / denom : 0;
@@ -1175,11 +951,9 @@ function makeStepTierRatio(WL, denom, tiers, minP, maxP, dist, stat, readOnly) {
   };
 }
 
-/* ---- D：按类型筛选中奖行数（扁平化 + 每行只算一次红球重合） ---- */
+/* ---- D：按类型筛选中奖行数（一行只算最高档位） ---- */
 function makeStepLevelRows(groups, minV, maxV) {
-  const allL = [];
-  const groupOf = [];
-  const baseOf = [];
+  const allL = [], groupOf = [], baseOf = [];
   let ptr = 0;
   for (let gi = 0; gi < groups.length; gi++) {
     baseOf.push(ptr);
@@ -1189,24 +963,21 @@ function makeStepLevelRows(groups, minV, maxV) {
   const nL = allL.length;
   const kmBuf = new Int32Array(nL);
   const buf = new Int32Array(Math.max(1, ptr));
-
   return function (c, mask) {
-    const { lo, hi } = loHiOf(c);
-    /* 1) 每个行只算一次“最高命中档位”（只看最多，不计入低档） */
+    const lo = RLO[c[0]] | RLO[c[1]] | RLO[c[2]] | RLO[c[3]] | RLO[c[4]] | RLO[c[5]];
+    const hi = RHI[c[0]] | RHI[c[1]] | RHI[c[2]] | RHI[c[3]] | RHI[c[4]] | RHI[c[5]];
     for (let i = 0; i < nL; i++) {
       const L = allL[i];
       const mD = pc(L.Dlo & lo) + pc(L.Dhi & hi);
       const mP = pc(L.Plo & lo) + pc(L.Phi & hi);
-      kmBuf[i] = 1 << getEntry(L, mD, mP).kMax;
+      kmBuf[i] = 1 << L._type._kMax[mD * 8 + mP];
     }
-    /* 2) 逐蓝判定 */
     let nm = 0;
     for (let b = 1; b <= 16; b++) {
       if (!((mask >>> (b - 1)) & 1)) continue;
       buf.fill(0);
       for (let i = 0; i < nL; i++) {
-        const km = kmBuf[i];
-        if (!km) continue;
+        const km = kmBuf[i]; if (!km) continue;
         const L = allL[i];
         const g = groups[groupOf[i]];
         const blueIn = (L.bluesMask >>> (b - 1)) & 1;
@@ -1220,8 +991,7 @@ function makeStepLevelRows(groups, minV, maxV) {
       }
       let ok = true;
       for (let gi = 0; gi < groups.length && ok; gi++) {
-        const g = groups[gi];
-        const base = baseOf[gi];
+        const g = groups[gi], base = baseOf[gi];
         for (let ti = 0; ti < g.tiers.length; ti++) {
           const v = buf[base + ti];
           if (v < minV || v > maxV) { ok = false; break; }
@@ -1233,7 +1003,7 @@ function makeStepLevelRows(groups, minV, maxV) {
   };
 }
 
-/* ---- D 预检：与实际筛选完全相同的判定，但不改动池，只统计行数分布 ---- */
+/* ---- D 预检：只读分布 ---- */
 function makeProbeLevelRows(groups, minV, maxV, dist, stat) {
   const allL = [], groupOf = [], baseOf = [];
   let ptr = 0;
@@ -1245,21 +1015,20 @@ function makeProbeLevelRows(groups, minV, maxV, dist, stat) {
   const nL = allL.length;
   const kmBuf = new Int32Array(nL);
   const buf = new Int32Array(Math.max(1, ptr));
-
   return function (c, mask) {
-    const { lo, hi } = loHiOf(c);
+    const lo = RLO[c[0]] | RLO[c[1]] | RLO[c[2]] | RLO[c[3]] | RLO[c[4]] | RLO[c[5]];
+    const hi = RHI[c[0]] | RHI[c[1]] | RHI[c[2]] | RHI[c[3]] | RHI[c[4]] | RHI[c[5]];
     for (let i = 0; i < nL; i++) {
       const L = allL[i];
       const mD = pc(L.Dlo & lo) + pc(L.Dhi & hi);
       const mP = pc(L.Plo & lo) + pc(L.Phi & hi);
-      kmBuf[i] = 1 << getEntry(L, mD, mP).kMax;
+      kmBuf[i] = 1 << L._type._kMax[mD * 8 + mP];
     }
     for (let b = 1; b <= 16; b++) {
       if (!((mask >>> (b - 1)) & 1)) continue;
       buf.fill(0);
       for (let i = 0; i < nL; i++) {
-        const km = kmBuf[i];
-        if (!km) continue;
+        const km = kmBuf[i]; if (!km) continue;
         const L = allL[i];
         const g = groups[groupOf[i]];
         const blueIn = (L.bluesMask >>> (b - 1)) & 1;
@@ -1287,31 +1056,27 @@ function makeProbeLevelRows(groups, minV, maxV, dist, stat) {
 }
 
 /* =========================================================================
-   9. 池 UI 更新
+   8. 池 UI
    ========================================================================= */
 function updatePoolUI() {
   $('#statAlive').textContent = fmt(aliveCount);
   $('#statCut').textContent = fmt(N_ALL - aliveCount);
   $('#gInfo').innerHTML = `当前剩余 <b style="color:#3f6df5">${fmt(aliveCount)}</b> 个组合，导出文件约 ${(aliveCount * 21 / 1048576).toFixed(2)} MB。`;
 }
-
 function updateRowStat() {
   if (!lines.length) { $('#statRow').textContent = '—'; return; }
-  let bets = 0;
-  for (const L of lines) bets += L.bets;
+  let bets = 0; for (const L of lines) bets += L.bets;
   $('#statRow').textContent = `${fmt(lines.length)} / ${fmt(bets)}`;
 }
 
 /* =========================================================================
-   10. 渲染
+   9. 渲染
    ========================================================================= */
 function renderTypes() {
-  const box = $('#typeList');
-  box.innerHTML = '';
+  const box = $('#typeList'); box.innerHTML = '';
   if (!typeArr.length) {
     box.innerHTML = '<div class="empty">尚未录入数据</div>';
-    $('#typeSummary').textContent = '—';
-    return;
+    $('#typeSummary').textContent = '—'; return;
   }
   const parts = [];
   for (const t of typeArr) {
@@ -1333,58 +1098,38 @@ function renderTypes() {
   }
   $('#typeSummary').textContent = parts.join('　');
 }
-
-/* D 面板里的“行数情况”快捷选择 */
 function renderChips() {
-  const box = $('#chipsD');
-  if (!box) return;
+  const box = $('#chipsD'); if (!box) return;
   box.innerHTML = '';
-  if (!typeArr.length) {
-    box.innerHTML = '<span class="hint">尚未录入数据</span>';
-    return;
-  }
+  if (!typeArr.length) { box.innerHTML = '<span class="hint">尚未录入数据</span>'; return; }
   for (const t of typeArr) {
     const on = selTypes.has(t.key);
     const el = document.createElement('span');
     el.className = 'chip' + (on ? ' on' : '');
     el.innerHTML = `${t.label}<i>· ${fmt(t.lines.length)}行</i>`;
     el.addEventListener('click', () => {
-      if (selTypes.has(t.key)) selTypes.delete(t.key);
-      else selTypes.add(t.key);
+      if (selTypes.has(t.key)) selTypes.delete(t.key); else selTypes.add(t.key);
       syncTypeUI();
     });
     box.appendChild(el);
   }
 }
-
 function syncTypeUI() {
-  renderTypes();
-  renderChips();
-  renderSkipList();
-  refreshPreviews();
-  refreshInfo();
+  renderTypes(); renderChips(); renderSkipList();
+  refreshPreviews(); refreshInfo();
 }
 
 function renderLoadResult(errs) {
-  const box = $('#loadResult');
-  if (!box) return;
-  const errText = errs && errs.length
-    ? escapeHtml(errs.join('\n')).replace(/\n/g, '<br/>')
-    : '';
-
+  const box = $('#loadResult'); if (!box) return;
+  const errText = errs && errs.length ? escapeHtml(errs.join('\n')).replace(/\n/g, '<br/>') : '';
   if (!lines.length) {
     box.innerHTML = `
       <div class="badge">未得到统计结果</div>
-      <div class="err">${errText || '没有解析到有效投注行。请确认每行都有红球与蓝球之间的横线分隔符（普通 -、−、–、—、－ 均可），红球至少 6 个，蓝球在 1-16 之间。'}</div>`;
-    revealLoadResult();
-    return;
+      <div class="err">${errText || '没有解析到有效投注行。请确认每行都有红球与蓝球之间的横线分隔符，红球至少 6 个，蓝球在 1-16 之间。'}</div>`;
+    revealLoadResult(); return;
   }
-
-  let bets = 0;
-  for (const L of lines) bets += L.bets;
-  const errHtml = errText
-    ? `<div class="err">${errText}</div>`
-    : '';
+  let bets = 0; for (const L of lines) bets += L.bets;
+  const errHtml = errText ? `<div class="err">${errText}</div>` : '';
   box.innerHTML = `
     <div class="badge ok">统计完成</div>
     <div class="res-line">
@@ -1398,7 +1143,8 @@ function renderLoadResult(errs) {
     </div>${errHtml}`;
   revealLoadResult();
 }
-/* 档位组件：中0+1 / 中1+1 / 中2+1 合并为一个整体按钮，所有操作都按整体处理 */
+
+/* 档位：中0+1 / 中1+1 / 中2+1 已合并为「中0~2+1」一个整体 */
 const TIERS = [
   { ks: [6], hit: 1, label: '中6+1' }, { ks: [6], hit: 0, label: '中6+0' },
   { ks: [5], hit: 1, label: '中5+1' }, { ks: [5], hit: 0, label: '中5+0' },
@@ -1408,13 +1154,8 @@ const TIERS = [
   { ks: [3], hit: 0, label: '中3+0' }, { ks: [2], hit: 0, label: '中2+0' },
   { ks: [1], hit: 0, label: '中1+0' }, { ks: [0], hit: 0, label: '中0+0' }
 ];
-TIERS.forEach(t => {
-  t.kmask = t.ks.reduce((m, k) => m | (1 << k), 0);
-  t.k = t.ks[0];   // 兼容旧引用（预览等）
-});
-const RED_TIERS = [6, 5, 4, 3, 2, 1, 0].map(k => ({
-  k, ks: [k], kmask: 1 << k, hit: null, label: `中${k}个`
-}));
+TIERS.forEach(t => { t.kmask = t.ks.reduce((m,k)=>m|(1<<k),0); t.k = t.ks[0]; });
+const RED_TIERS = [6,5,4,3,2,1,0].map(k => ({ k, ks:[k], kmask:1<<k, hit:null, label:`中${k}个` }));
 
 function buildTiers(container, list) {
   const arr = list || TIERS;
@@ -1427,13 +1168,11 @@ function buildTiers(container, list) {
     const cb = el.querySelector('input');
     cb.addEventListener('change', () => {
       el.classList.toggle('on', cb.checked);
-      refreshPreviews();
-      refreshInfo();
+      refreshPreviews(); refreshInfo();
     });
     container.appendChild(el);
   });
 }
-
 function getTiers(container) {
   const arr = container._tierList || TIERS;
   const out = [];
@@ -1443,14 +1182,30 @@ function getTiers(container) {
   return out;
 }
 
-/* 档位标签（用于重复情况查询输出）：中0+1/1+1/2+1 统一显示为整体 */
+/* 中0~2+1 统一标签 */
 function tierLabelFor(k, hit) {
   if (hit === 1 && k <= 2) return '中0~2+1';
   if (hit === 0 && k <= 2) return `中${k}+0`;
   return `中${k}+${hit}`;
 }
 
-/* 奖金预览 */
+function payoutForType(t, k, hit) {
+  const mD = Math.min(t.danSize, k);
+  const mP = k - mD;
+  if (mP > t.poolSize) return null;
+  const maxOverlap = t.danSize + Math.min(t.choose, t.poolSize);
+  if (k > maxOverlap || k > 6) return null;
+  let sum = 0;
+  for (let j = 0; j <= t.choose; j++) {
+    const cnt = C[mP][j] * C[t.poolSize - mP][t.choose - j];
+    if (!(cnt > 0)) continue;
+    const kk = mD + j;
+    if (kk > 6) continue;
+    sum += cnt * ((hit ? PRIZE_HIT[kk] : 0) + (hit ? t.bluesN - 1 : t.bluesN) * PRIZE_MISS[kk]);
+  }
+  return sum;
+}
+
 function previewHtml(tiers) {
   const list = selTypes.size ? typeArr.filter(t => selTypes.has(t.key)) : typeArr;
   if (!list.length) return '<span class="hint">尚未录入数据。</span>';
@@ -1458,7 +1213,6 @@ function previewHtml(tiers) {
   const parts = [];
   for (const t of list) {
     for (const tr of tiers) {
-      // 合并档位（如 中0~2+1）里逐个 k 列出各自奖金
       for (const k of tr.ks) {
         const p = payoutForType(t, k, tr.hit);
         if (p === null) continue;
@@ -1481,12 +1235,10 @@ function refreshPreviews() {
 
 function refreshInfo() {
   if (!lines.length) {
-    $('#bInfo').textContent = ''; $('#cInfo').textContent = ''; $('#dInfo').textContent = '';
-    $('#hInfo').textContent = ''; $('#iInfo').textContent = '';
+    ['#bInfo','#cInfo','#dInfo','#hInfo','#iInfo'].forEach(s => { $(s).textContent = ''; });
     return;
   }
-  let allBets = 0;
-  for (const L of lines) allBets += L.bets;
+  let allBets = 0; for (const L of lines) allBets += L.bets;
   const cost = allBets * 2;
   const lo = (+$('#bMin').value || 0) / 100 * cost;
   const hi = (+$('#bMax').value || 0) / 100 * cost;
@@ -1497,20 +1249,16 @@ function refreshInfo() {
   const dp = parseFloat($('#cMax').value) || 0;
   const loRow = Math.ceil(sel.length * cp / 100 - 1e-9);
   const hiRow = Math.floor(sel.length * dp / 100 + 1e-9);
-  const rangeTxt = (loRow > hiRow)
-    ? '<b style="color:#b9791a">该区间在当前行数下无整数解</b>'
-    : `<b style="color:#3f6df5">${loRow} ~ ${hiRow}</b> 行`;
+  const rangeTxt = (loRow > hiRow) ? '<b style="color:#b9791a">该区间在当前行数下无整数解</b>'
+                                   : `<b style="color:#3f6df5">${loRow} ~ ${hiRow}</b> 行`;
   $('#cInfo').innerHTML = `统计范围：${selTypes.size ? selTypes.size + ' 种已勾选类型' : '全部行'}，共 <b style="color:#3f6df5">${fmt(sel.length)}</b> 行，对应 ${rangeTxt}`;
 
-  /* D：显示真正参与统计的每一组行数，以及区间是否恒成立 */
   const groupsD = selTypes.size
     ? typeArr.filter(t => selTypes.has(t.key)).map(t => ({ label: t.label, lines: t.lines }))
     : [{ label: '全部行', lines: lines }];
   const dMinV = parseInt($('#dMin').value, 10);
   const dMaxV = parseInt($('#dMax').value, 10);
   const desc = groupsD.map(g => `${g.label} ${fmt(g.lines.length)}行`).join('、');
-
-  /* 同一开奖蓝球下，可能同时命中该档的行数上界（蓝球层面的硬限制） */
   const tiersD = getTiers($('#tiersD'));
   let cap = 0;
   for (const g of groupsD) {
@@ -1532,20 +1280,14 @@ function refreshInfo() {
     }
     if (gcap > cap) cap = gcap;
   }
-
   let warn = '';
   if (Number.isFinite(dMinV) && Number.isFinite(dMaxV)) {
-    if (dMinV <= 0 && dMaxV >= cap) {
-      warn = `<b style="color:#b9791a">区间上限 ${dMaxV} ≥ 同一开奖号码下最多可能命中的 ${cap} 行，所有组合都满足，不会排除任何组合</b>；如需排除命中该档的组合，把上限改成 0。`;
-    } else if (dMinV > cap) {
-      warn = `<b style="color:#b9791a">区间下限 ${dMinV} > 最多可能命中的 ${cap} 行，会排除全部组合</b>。`;
-    } else {
-      warn = `只有出现 ${dMinV}~${dMaxV} 行命中该档的组合才会保留（同一开奖号码下最多可能有 ${cap} 行命中）。`;
-    }
+    if (dMinV <= 0 && dMaxV >= cap) warn = `<b style="color:#b9791a">区间上限 ${dMaxV} ≥ 同一开奖号码下最多可能命中的 ${cap} 行，所有组合都满足，不会排除任何组合</b>；如需排除命中该档的组合，把上限改成 0。`;
+    else if (dMinV > cap) warn = `<b style="color:#b9791a">区间下限 ${dMinV} > 最多可能命中的 ${cap} 行，会排除全部组合</b>。`;
+    else warn = `只有出现 ${dMinV}~${dMaxV} 行命中该档的组合才会保留（同一开奖号码下最多可能有 ${cap} 行命中）。`;
   }
-  $('#dInfo').innerHTML = `统计范围：${desc}（共 ${fmt(groupsD.reduce((s, g) => s + g.lines.length, 0))} 行，全部参与统计）。${warn}`;
+  $('#dInfo').innerHTML = `统计范围：${desc}（共 ${fmt(groupsD.reduce((s,g)=>s+g.lines.length,0))} 行，全部参与统计）。${warn}`;
 
-  /* H / I / D「算全部的行」：参与统计的行数说明 */
   const act = statLines();
   const skipTxt = skipTypes.size ? `（已排除 ${skipTypes.size} 种不参与类型）` : '';
   const hMinP = parseFloat($('#hMin').value) || 0;
@@ -1553,27 +1295,25 @@ function refreshInfo() {
   const hDenom = $('#hPartDenom').checked ? act.length : lines.length;
   const hLo = Math.ceil(hDenom * hMinP / 100 - 1e-9);
   const hHi = Math.floor(hDenom * hMaxP / 100 + 1e-9);
-  const hRange = (hLo > hHi)
-    ? '<b style="color:#b9791a">该占比区间在当前行数下无整数解</b>'
-    : `<b style="color:#3f6df5">${hLo} ~ ${hHi}</b> 行`;
+  const hRange = (hLo > hHi) ? '<b style="color:#b9791a">该占比区间在当前行数下无整数解</b>'
+                             : `<b style="color:#3f6df5">${hLo} ~ ${hHi}</b> 行`;
   $('#hInfo').innerHTML = `参与统计 <b style="color:#3f6df5">${fmt(act.length)}</b> 行${skipTxt}；占比 ${hMinP}%–${hMaxP}% 对应 ${hRange}（分母 ${fmt(hDenom)} 行 = ${$('#hPartDenom').checked ? '参与统计行' : '全部录入行'}）`;
   const iMinR = parseInt($('#iMin').value, 10);
   const iMaxR = parseInt($('#iMax').value, 10);
-  $('#iInfo').innerHTML = `参与统计 <b style="color:#3f6df5">${fmt(act.length)}</b> 行${skipTxt}，有奖金行数最多 ${fmt(act.length)} 行；区间 ${Number.isFinite(iMinR) ? iMinR : '?'}–${Number.isFinite(iMaxR) ? iMaxR : '?'} 行`;
+  $('#iInfo').innerHTML = `参与统计 <b style="color:#3f6df5">${fmt(act.length)}</b> 行${skipTxt}，有奖金行数最多 ${fmt(act.length)} 行；区间 ${Number.isFinite(iMinR)?iMinR:'?'}–${Number.isFinite(iMaxR)?iMaxR:'?'} 行`;
   if ($('#dAll').checked) {
     $('#dInfo').innerHTML = `「算全部的行」：把 <b style="color:#3f6df5">${fmt(act.length)}</b> 行${skipTxt} 合在一起统计命中所选档位的行数，只保留 ${dMinV}~${dMaxV} 行的组合。`;
   }
 }
 
 /* =========================================================================
-   11. 操作入口
+   10. 操作入口
    ========================================================================= */
 function ensureData() {
   if (!lines.length) { toast('请先录入并解析数据'); return false; }
   return true;
 }
 
-/* A 排除命中 */
 async function opExcludeByTiers(tiers, labelPrefix) {
   if (!ensureData()) return;
   if (!tiers.length) { toast('请先勾选命中档位'); return; }
@@ -1581,48 +1321,58 @@ async function opExcludeByTiers(tiers, labelPrefix) {
   if (!WL.length) { toast('所选行类型为空'); return; }
   let K1 = 0, K0 = 0;
   for (const t of tiers) { if (t.hit) K1 |= t.kmask; else K0 |= t.kmask; }
-  const label = `${labelPrefix}（${tiers.map(t => t.label).join('、')}）`;
+  const label = `${labelPrefix}（${tiers.map(t=>t.label).join('、')}）`;
   await withTask(label, async () => {
-    await walkPool(makeStepExclude(WL, K1, K0), p =>
-      setTask(p, `${label}… 剩余 ${fmt(aliveCount)}`)
-    );
+    await walkPool(makeStepExclude(WL, K1, K0), p => setTask(p, `${label}… 剩余 ${fmt(aliveCount)}`));
   });
 }
 
-/* B 奖金比例 */
 async function opPrizeRatio() {
   if (!ensureData()) return;
-  const minP = parseFloat($('#bMin').value);
-  const maxP = parseFloat($('#bMax').value);
+  const minP = parseFloat($('#bMin').value), maxP = parseFloat($('#bMax').value);
   if (!Number.isFinite(minP) || !Number.isFinite(maxP)) { toast('请输入有效比例'); return; }
-  let bets = 0;
-  for (const L of lines) bets += L.bets;
+  let bets = 0; for (const L of lines) bets += L.bets;
   const cost = bets * 2;
-  const loV = cost * minP / 100;
-  const hiV = cost * maxP / 100;
   await withTask(`保留奖金比例 ${minP}%–${maxP}%`, async () => {
-    await walkPool(makeStepPrize(lines, loV, hiV), p =>
-      setTask(p, `保留奖金比例… 剩余 ${fmt(aliveCount)}`)
-    );
+    await walkPool(makeStepPrize(lines, cost*minP/100, cost*maxP/100),
+                   p => setTask(p, `保留奖金比例… 剩余 ${fmt(aliveCount)}`));
   });
 }
 
-/* C 有奖金行数比例 */
 async function opRowRatio() {
   if (!ensureData()) return;
-  const minP = parseFloat($('#cMin').value);
-  const maxP = parseFloat($('#cMax').value);
+  const minP = parseFloat($('#cMin').value), maxP = parseFloat($('#cMax').value);
   if (!Number.isFinite(minP) || !Number.isFinite(maxP)) { toast('请输入有效比例'); return; }
   const WL = selLines();
   if (!WL.length) { toast('所选行类型为空'); return; }
   await withTask(`有奖金行数比例 ${minP}%–${maxP}%`, async () => {
-    await walkPool(makeStepRowRatio(WL, WL.length, minP, maxP), p =>
-      setTask(p, `有奖金行数比例… 剩余 ${fmt(aliveCount)}`)
-    );
+    await walkPool(makeStepRowRatio(WL, WL.length, minP, maxP),
+                   p => setTask(p, `有奖金行数比例… 剩余 ${fmt(aliveCount)}`));
   });
 }
 
-/* D 筛选中奖行数 */
+function buildLevelGroups(allMode, tiers) {
+  if (allMode) {
+    const WL = statLines();
+    if (!WL.length) return { groups: null, err: '参与统计的行数为 0' };
+    return { groups: [{ label: '全部行', lines: WL, tiers: tiers.map(x => ({...x})) }] };
+  }
+  if (selTypes.size) {
+    const groups = [];
+    for (const t of typeArr) {
+      if (!selTypes.has(t.key)) continue;
+      const ls = t.lines.filter(L => !skipTypes.has(L.typeKey));
+      if (!ls.length) continue;
+      groups.push({ label: t.label, lines: ls, tiers: tiers.map(x => ({...x})) });
+    }
+    if (!groups.length) return { groups: null, err: '所选行类型都被「不参与条件」排除了' };
+    return { groups };
+  }
+  const WL = statLines();
+  if (!WL.length) return { groups: null, err: '参与统计的行数为 0' };
+  return { groups: [{ label: '全部行', lines: WL, tiers: tiers.map(x => ({...x})) }] };
+}
+
 async function opLevelRows() {
   if (!ensureData()) return;
   const tiers = getTiers($('#tiersD'));
@@ -1630,34 +1380,15 @@ async function opLevelRows() {
   const minV = parseInt($('#dMin').value, 10);
   const maxV = parseInt($('#dMax').value, 10);
   if (!Number.isFinite(minV) || !Number.isFinite(maxV) || minV > maxV) { toast('行数区间无效'); return; }
-
   const allMode = $('#dAll').checked;
-  const groups = [];
-  if (allMode) {
-    const WL = statLines();
-    if (!WL.length) { toast('参与统计的行数为 0（检查「不参与条件」）'); return; }
-    groups.push({ lines: WL, tiers: tiers.map(x => ({ ...x })) });
-  } else if (selTypes.size) {
-    for (const t of typeArr) {
-      if (!selTypes.has(t.key)) continue;
-      const ls = t.lines.filter(L => !skipTypes.has(L.typeKey));
-      if (!ls.length) continue;
-      groups.push({ lines: ls, tiers: tiers.map(x => ({ ...x })) });
-    }
-    if (!groups.length) { toast('所选行类型都被「不参与条件」排除了'); return; }
-  } else {
-    const WL = statLines();
-    if (!WL.length) { toast('参与统计的行数为 0'); return; }
-    groups.push({ lines: WL, tiers: tiers.map(x => ({ ...x })) });
-  }
-  await withTask(`筛选中奖行数 ${minV}-${maxV}${allMode ? '（算全部的行）' : ''}`, async () => {
-    await walkPool(makeStepLevelRows(groups, minV, maxV), p =>
-      setTask(p, `筛选中奖行数… 剩余 ${fmt(aliveCount)}`)
-    );
+  const built = buildLevelGroups(allMode, tiers);
+  if (!built.groups) { toast(built.err); return; }
+  await withTask(`筛选中奖行数 ${minV}-${maxV}${allMode?'（算全部的行）':''}`, async () => {
+    await walkPool(makeStepLevelRows(built.groups, minV, maxV),
+                   p => setTask(p, `筛选中奖行数… 剩余 ${fmt(aliveCount)}`));
   });
 }
 
-/* D 行数分布预检：只读，不进历史栈，可取消 */
 async function opProbeLevelRows() {
   if (!ensureData()) return;
   if (TASK.running) { toast('正在计算，请稍候或先取消'); return; }
@@ -1666,72 +1397,53 @@ async function opProbeLevelRows() {
   const minV = parseInt($('#dMin').value, 10);
   const maxV = parseInt($('#dMax').value, 10);
   if (!Number.isFinite(minV) || !Number.isFinite(maxV) || minV > maxV) { toast('行数区间无效'); return; }
-
-  const allMode = $('#dAll').checked;
-  let groups;
-  if (allMode) {
-    const WL = statLines();
-    if (!WL.length) { toast('参与统计的行数为 0'); return; }
-    groups = [{ label: '全部行（算全部的行）', lines: WL, tiers: tiers.map(x => ({ ...x })) }];
-  } else if (selTypes.size) {
-    groups = typeArr.filter(t => selTypes.has(t.key))
-      .map(t => ({ label: t.label, lines: t.lines.filter(L => !skipTypes.has(L.typeKey)), tiers: tiers.map(x => ({ ...x })) }))
-      .filter(g => g.lines.length);
-    if (!groups.length) { toast('所选行类型都被排除了'); return; }
-  } else {
-    groups = [{ label: '全部行', lines: statLines(), tiers: tiers.map(x => ({ ...x })) }];
-  }
+  const built = buildLevelGroups($('#dAll').checked, tiers);
+  if (!built.groups) { toast(built.err); return; }
+  const groups = built.groups;
   const maxRows = Math.max(...groups.map(g => g.lines.length));
   const flatCount = groups.reduce((s, g) => s + g.tiers.length, 0);
-  const dist = Array.from({ length: flatCount }, () => new Float64Array(maxRows + 1));
+  const dist = Array.from({length: flatCount}, () => new Float64Array(maxRows + 1));
   const stat = { keep: 0, drop: 0 };
   const baseAlive = aliveCount;
-
   $('#probeD').style.display = 'none';
   $('#btnDProbeCopy').style.display = 'none';
   TASK.running = true; TASK.cancel = false;
   showTask('行数分布预检…');
   try {
-    await walkPool(makeProbeLevelRows(groups, minV, maxV, dist, stat), p =>
-      setTask(p, `行数分布预检… 已统计 ${fmt(Math.round(p * baseAlive))} 个组合`)
-    );
+    await walkPool(makeProbeLevelRows(groups, minV, maxV, dist, stat),
+                   p => setTask(p, `行数分布预检… 已统计 ${fmt(Math.round(p*baseAlive))} 个组合`));
     if (TASK.cancel) { logLine('已取消：行数分布预检', 'warn'); return; }
-    renderProbeResult(groups, tiers, minV, maxV, dist, stat, maxRows);
-    logLine(`行数分布预检：满足 ${fmt(stat.keep)} 个组合，将排除 ${fmt(stat.drop)} 个`, 'sys');
+    const out = [];
+    out.push(`预检结果（基于当前剩余 ${fmt(aliveCount)} 个组合，只读统计，池未改动）`);
+    out.push(`档位：${tiers.map(t=>t.label).join('、')}　｜　区间：${minV}–${maxV}　｜　统计范围：${groups.map(g=>g.label+' '+fmt(g.lines.length)+'行').join('、')}`);
+    out.push(`满足区间：${fmt(stat.keep)} 个组合　→　若点「执行筛选」将排除 ${fmt(stat.drop)} 个组合`);
+    out.push('');
+    let flat = 0;
+    for (const g of groups) {
+      for (const t of g.tiers) {
+        const arr = dist[flat++];
+        out.push(`${g.label} · ${t.label} 的行数分布：`);
+        let tail = 0;
+        for (let v = 0; v < arr.length; v++) {
+          if (!arr[v]) continue;
+          if (v > 15) { tail += arr[v]; continue; }
+          out.push(`  ${v} 行命中：${fmt(arr[v])} 个组合`);
+        }
+        if (tail) out.push(`  16 行及以上：${fmt(tail)} 个组合`);
+        out.push('');
+      }
+    }
+    const box = $('#probeD');
+    box.textContent = out.join('\n').trim();
+    box.style.display = 'block';
+    $('#btnDProbeCopy').style.display = '';
+    logLine(`行数分布预检：满足 ${fmt(stat.keep)}，将排除 ${fmt(stat.drop)}`, 'sys');
   } catch (e) {
-    console.error(e);
-    toast('预检出错：' + e.message);
+    console.error(e); toast('预检出错：' + e.message);
   } finally {
     TASK.running = false; TASK.cancel = false;
     hideTask(); updatePoolUI();
   }
-}
-
-function renderProbeResult(groups, tiers, minV, maxV, dist, stat, maxRows) {
-  const out = [];
-  out.push(`预检结果（基于当前剩余 ${fmt(aliveCount)} 个组合，只读统计，池未改动）`);
-  out.push(`档位：${tiers.map(t => t.label).join('、')}　｜　区间：${minV}–${maxV}　｜　统计范围：${groups.map(g => g.label + ' ' + fmt(g.lines.length) + '行').join('、')}`);
-  out.push(`满足区间：${fmt(stat.keep)} 个组合　→　若点“执行筛选”将排除 ${fmt(stat.drop)} 个组合`);
-  out.push('');
-  let flat = 0;
-  for (const g of groups) {
-    for (const t of g.tiers) {
-      const arr = dist[flat++];
-      out.push(`${g.label} · ${t.label} 的行数分布：`);
-      let tail = 0;
-      for (let v = 0; v < arr.length; v++) {
-        if (!arr[v]) continue;
-        if (v > 15) { tail += arr[v]; continue; }
-        out.push(`  ${v} 行命中：${fmt(arr[v])} 个组合`);
-      }
-      if (tail) out.push(`  16 行及以上：${fmt(tail)} 个组合`);
-      out.push('');
-    }
-  }
-  const box = $('#probeD');
-  box.textContent = out.join('\n').trim();
-  box.style.display = 'block';
-  $('#btnDProbeCopy').style.display = '';
 }
 
 /* E 智能重复排除 */
@@ -1744,52 +1456,44 @@ async function opRepeatExclude() {
   const hi = parseInt($('#eMax').value, 10);
   if (!Number.isFinite(lo) || !Number.isFinite(hi) || lo < 1 || hi < lo) { toast('重复次数区间无效'); return; }
 
-  let totalBets = 0;
-  for (const L of lines) totalBets += L.bets;
-  if (totalBets > 2500000) {
-    logLine(`提示：全部注数约 ${fmt(totalBets)}，统计重复次数可能需要几秒，可点任务条取消`, 'warn');
-  }
+  let totalBets = 0; for (const L of lines) totalBets += L.bets;
+  if (totalBets > 2500000) logLine(`提示：全部注数约 ${fmt(totalBets)}，统计可能需要几秒，可点任务条取消`, 'warn');
 
-  await withTask(`智能重复排除（重复 ${lo}-${hi} 次${redOnly ? '，只按红球' : ''}）`, async () => {
+  await withTask(`智能重复排除（重复 ${lo}-${hi} 次${redOnly?'，只按红球':''}）`, async () => {
     setTask(0.02, '正在统计重复次数…');
     await new Promise(r => setTimeout(r, 30));
     const counts = buildBetCounts();
 
     if (redOnly) {
-      // 只看红球：把重复次数符合的注，去重成「6 个红球」开奖号码集合
-      const seenRank = new Set();
-      const WL = [];
+      const seen = new Set(), WL = [];
+      const pseudoType = ensurePseudoType(6, 0, 0, 16);
       for (const [key, cnt] of counts) {
         if (cnt < lo || cnt > hi) continue;
         const rank = Math.floor(key / 16);
-        if (seenRank.has(rank)) continue;
-        seenRank.add(rank);
+        if (seen.has(rank)) continue;
+        seen.add(rank);
         const reds = unrankRed(rank);
         let dlo = 0, dhi = 0;
         for (const r of reds) { if (r <= 32) dlo |= 1 << (r - 1); else dhi |= 1; }
-        // 伪行：6 个红球全是胆码，蓝球掩码全 16 位 → 命中即整组排除
         WL.push({
           Dlo: dlo, Dhi: dhi, Plo: 0, Phi: 0,
           bluesMask: 0xFFFF, bluesN: 16, blues: [],
           choose: 0, poolSize: 0, danSize: 6, mult: 1,
-          bets: 1, cache: new Array(49)
+          bets: 1, _type: pseudoType
         });
       }
       if (!WL.length) { toast('该区间内没有符合条件的注'); return; }
-      let K = 0;
-      for (const t of tiers) K |= t.kmask;
+      let K = 0; for (const t of tiers) K |= t.kmask;
       logLine(`只按红球模式：重复 ${lo}-${hi} 次共 ${fmt(WL.length)} 组不同红球`, 'sys');
       setTask(0.1, `共 ${fmt(WL.length)} 组开奖红球，开始排除…`);
       await new Promise(r => setTimeout(r, 10));
-      await walkPool(makeStepExclude(WL, K, 0), p =>
-        setTask(p, `智能重复排除（红球）… 剩余 ${fmt(aliveCount)}`)
-      );
+      await walkPool(makeStepExclude(WL, K, 0),
+                     p => setTask(p, `智能重复排除（红球）… 剩余 ${fmt(aliveCount)}`));
       return;
     }
 
-    // 完整模式（红球 + 蓝球）：组装“中奖注”集合，整行都符合则用整行，否则拆成单注
-    const WL = [];
-    let partial = 0;
+    const WL = []; let partial = 0;
+    const pseudoType61 = ensurePseudoType(0, 6, 6, 1);
     for (const L of lines) {
       let all = true, any = false;
       const qual = [];
@@ -1802,56 +1506,51 @@ async function opRepeatExclude() {
       if (all && L.bets > 0) WL.push(L);
       else if (any) {
         partial++;
-        for (const [reds, blue] of qual) WL.push(makeLine([], reds, [blue], 1, ''));
+        for (const [reds, blue] of qual) {
+          const pl = makeLine([], reds, [blue], 1, '');
+          pl._type = pseudoType61;
+          WL.push(pl);
+        }
       }
     }
     if (!WL.length) { toast('该区间内没有符合条件的注'); return; }
     if (partial > 3000) logLine(`提示：${fmt(partial)} 行需拆成单注，计算量较大，可点任务条取消`, 'warn');
     setTask(0.1, `共 ${fmt(WL.length)} 组中奖号码，开始排除…`);
     await new Promise(r => setTimeout(r, 10));
-
     let K1 = 0, K0 = 0;
     for (const t of tiers) { if (t.hit) K1 |= t.kmask; else K0 |= t.kmask; }
-    await walkPool(makeStepExclude(WL, K1, K0), p =>
-      setTask(p, `智能重复排除… 剩余 ${fmt(aliveCount)}`)
-    );
+    await walkPool(makeStepExclude(WL, K1, K0),
+                   p => setTask(p, `智能重复排除… 剩余 ${fmt(aliveCount)}`));
   });
 }
 
-/* H 占比分母：默认 = 全部录入行数；可切换为仅参与统计行数 */
-function ratioDenom(WL) { return $('#hPartDenom').checked ? WL.length : lines.length; }
-
-/* H 保留中几+几的占比范围 */
+/* H 保留中几+几占比 */
 async function opTierRatio() {
   if (!ensureData()) return;
   const tiers = getTiers($('#tiersH'));
   if (!tiers.length) { toast('请先勾选命中档位'); return; }
-  const minP = parseFloat($('#hMin').value);
-  const maxP = parseFloat($('#hMax').value);
+  const minP = parseFloat($('#hMin').value), maxP = parseFloat($('#hMax').value);
   if (!Number.isFinite(minP) || !Number.isFinite(maxP) || minP > maxP) { toast('占比区间无效'); return; }
   const WL = statLines();
-  if (!WL.length) { toast('参与统计的行数为 0（检查「不参与条件」）'); return; }
-  const denom = ratioDenom(WL);
-  const label = `保留占比 ${minP}%–${maxP}%（${tiers.map(t => t.label).join('、')}，分母 ${denom} 行）`;
+  if (!WL.length) { toast('参与统计的行数为 0'); return; }
+  const denom = $('#hPartDenom').checked ? WL.length : lines.length;
+  const label = `保留占比 ${minP}%–${maxP}%（${tiers.map(t=>t.label).join('、')}，分母 ${denom} 行）`;
   await withTask(label, async () => {
-    await walkPool(makeStepTierRatio(WL, denom, tiers, minP, maxP), p =>
-      setTask(p, `保留占比… 剩余 ${fmt(aliveCount)}`)
-    );
+    await walkPool(makeStepTierRatio(WL, denom, tiers, minP, maxP),
+                   p => setTask(p, `保留占比… 剩余 ${fmt(aliveCount)}`));
   });
 }
 
-/* H 占比分布预检（只读） */
 async function opProbeTierRatio() {
   if (!ensureData()) return;
   if (TASK.running) { toast('正在计算，请稍候或先取消'); return; }
   const tiers = getTiers($('#tiersH'));
   if (!tiers.length) { toast('请先勾选命中档位'); return; }
-  const minP = parseFloat($('#hMin').value);
-  const maxP = parseFloat($('#hMax').value);
+  const minP = parseFloat($('#hMin').value), maxP = parseFloat($('#hMax').value);
   if (!Number.isFinite(minP) || !Number.isFinite(maxP) || minP > maxP) { toast('占比区间无效'); return; }
   const WL = statLines();
   if (!WL.length) { toast('参与统计的行数为 0'); return; }
-  const denom = ratioDenom(WL);
+  const denom = $('#hPartDenom').checked ? WL.length : lines.length;
   const dist = new Float64Array(WL.length + 1);
   const stat = { keep: 0, drop: 0 };
   const baseAlive = aliveCount;
@@ -1860,33 +1559,31 @@ async function opProbeTierRatio() {
   TASK.running = true; TASK.cancel = false;
   showTask('占比分布预检…');
   try {
-    await walkPool(makeStepTierRatio(WL, denom, tiers, minP, maxP, dist, stat, true), p =>
-      setTask(p, `占比分布预检… 已统计 ${fmt(Math.round(p * baseAlive))} 个组合`));
+    await walkPool(makeStepTierRatio(WL, denom, tiers, minP, maxP, dist, stat, true),
+                   p => setTask(p, `占比分布预检… 已统计 ${fmt(Math.round(p*baseAlive))} 个组合`));
     if (TASK.cancel) { logLine('已取消：占比分布预检', 'warn'); return; }
     const out = [];
     out.push(`预检结果（基于当前剩余 ${fmt(aliveCount)} 个组合，只读统计，池未改动）`);
-    out.push(`档位：${tiers.map(t => t.label).join('、')}　｜　占比：${minP}%–${maxP}%　｜　参与统计 ${fmt(WL.length)} 行　｜　分母 ${fmt(denom)} 行`);
+    out.push(`档位：${tiers.map(t=>t.label).join('、')}　｜　占比：${minP}%–${maxP}%　｜　参与统计 ${fmt(WL.length)} 行　｜　分母 ${fmt(denom)} 行`);
     out.push(`满足区间：${fmt(stat.keep)} 个组合　→　若执行筛选将排除 ${fmt(stat.drop)} 个组合`);
     out.push('');
     out.push('「命中行数 / 占比 → 组合数」分布：');
     for (let v = 0; v < dist.length; v++) {
       if (!dist[v]) continue;
-      out.push(`  ${v} 行（${(v * 100 / denom).toFixed(2)}%）：${fmt(dist[v])} 个组合`);
+      out.push(`  ${v} 行（${(v*100/denom).toFixed(2)}%）：${fmt(dist[v])} 个组合`);
     }
     $('#probeH').textContent = out.join('\n').trim();
     $('#probeH').style.display = 'block';
     $('#btnHProbeCopy').style.display = '';
     logLine(`占比分布预检：满足 ${fmt(stat.keep)}，将排除 ${fmt(stat.drop)}`, 'sys');
   } catch (e) {
-    console.error(e);
-    toast('预检出错：' + e.message);
+    console.error(e); toast('预检出错：' + e.message);
   } finally {
     TASK.running = false; TASK.cancel = false;
     hideTask(); updatePoolUI();
   }
 }
 
-/* I 有奖金的行数范围 */
 async function opWinRows() {
   if (!ensureData()) return;
   const minR = parseInt($('#iMin').value, 10);
@@ -1896,9 +1593,8 @@ async function opWinRows() {
   if (!WL.length) { toast('参与统计的行数为 0'); return; }
   const label = `有奖金行数 ${minR}-${maxR}`;
   await withTask(label, async () => {
-    await walkPool(makeStepWinRows(WL, minR, maxR), p =>
-      setTask(p, `有奖金行数范围… 剩余 ${fmt(aliveCount)}`)
-    );
+    await walkPool(makeStepWinRows(WL, minR, maxR),
+                   p => setTask(p, `有奖金行数范围… 剩余 ${fmt(aliveCount)}`));
   });
 }
 
@@ -1907,7 +1603,7 @@ function parseComboLine(raw) {
   let s = normalizeInputLine(raw).trim();
   if (!s) return null;
   const cut = s.lastIndexOf('-');
-  if (cut < 0) throw new Error('缺少红球与蓝球之间的横线分隔符（可用 -、−、–、—、－）');
+  if (cut < 0) throw new Error('缺少红球与蓝球之间的横线分隔符');
   const reds = parseNums(s.slice(0, cut), 1, 33);
   const blues = parseNums(s.slice(cut + 1), 1, 16);
   if (reds.length !== 6) throw new Error(`红球需要正好 6 个，识别到 ${reds.length} 个`);
@@ -1916,7 +1612,7 @@ function parseComboLine(raw) {
 }
 
 function opComboQuery() {
-  const rows = String($('#comboInput').value || '').split(/[\r\n\u2028\u2029]+/).map(s => s.trim()).filter(Boolean);
+  const rows = String($('#comboInput').value || '').split(/[\r\n\u2028\u2029]+/).map(s=>s.trim()).filter(Boolean);
   const box = $('#comboResult');
   if (!rows.length) { box.style.display = 'none'; toast('请输入要查询的组合'); return; }
   const out = [];
@@ -1937,34 +1633,31 @@ function opComboQuery() {
       out.push(`<span class="no">✗ 无法识别：</span>${escapeHtml(raw)}　<span class="hd">${escapeHtml(e.message)}</span>`);
     }
   }
-  const head = `<span class="hd">共 ${rows.length} 行：仍在 ${inCnt} · 已排除 ${outCnt}${badCnt ? ' · 无法识别 ' + badCnt : ''}　｜　当前总剩余 ${fmt(aliveCount)} 个组合</span>`;
+  const head = `<span class="hd">共 ${rows.length} 行：仍在 ${inCnt} · 已排除 ${outCnt}${badCnt?' · 无法识别 '+badCnt:''}　｜　当前总剩余 ${fmt(aliveCount)} 个组合</span>`;
   box.innerHTML = head + '\n' + out.join('\n');
   box.style.display = 'block';
   logLine(`组合查询：${rows.length} 行，仍在 ${inCnt} / 已排除 ${outCnt}`, 'sys');
 }
 
 /* =========================================================================
-   12. 注的枚举与重复统计
+   11. 注枚举 & 重复统计
    ========================================================================= */
 function betKey(reds, blue) {
-  // colex 排名
-  const r = C[reds[0] - 1][1] + C[reds[1] - 1][2] + C[reds[2] - 1][3] +
-            C[reds[3] - 1][4] + C[reds[4] - 1][5] + C[reds[5] - 1][6];
+  const r = C[reds[0]-1][1] + C[reds[1]-1][2] + C[reds[2]-1][3] +
+            C[reds[3]-1][4] + C[reds[4]-1][5] + C[reds[5]-1][6];
   return r * 16 + (blue - 1);
 }
-
 function unrankRed(rank) {
   const out = new Array(6);
   let r = rank;
   for (let i = 6; i >= 1; i--) {
     let a = 33;
-    while (C[a - 1][i] > r) a--;
-    out[i - 1] = a;
-    r -= C[a - 1][i];
+    while (C[a-1][i] > r) a--;
+    out[i-1] = a;
+    r -= C[a-1][i];
   }
   return out;
 }
-
 function forEachBet(L, cb) {
   const pool = L.pool, k = L.choose, n = pool.length;
   const dan = L.dan, dn = dan.length;
@@ -1974,17 +1667,15 @@ function forEachBet(L, cb) {
   while (true) {
     for (let i = 0; i < dn; i++) reds[i] = dan[i];
     for (let i = 0; i < k; i++) reds[dn + i] = pool[idx[i]];
-    if (dn > 0) reds.sort((a, b) => a - b);
+    if (dn > 0) reds.sort((a,b)=>a-b);
     for (let bi = 0; bi < L.blues.length; bi++) cb(reds, L.blues[bi]);
-    // next
     let p = k - 1;
     while (p >= 0 && idx[p] === n - k + p) p--;
     if (p < 0) break;
     idx[p]++;
-    for (let q = p + 1; q < k; q++) idx[q] = idx[q - 1] + 1;
+    for (let q = p + 1; q < k; q++) idx[q] = idx[q-1] + 1;
   }
 }
-
 function buildBetCounts() {
   const counts = new Map();
   for (const L of lines) {
@@ -1998,18 +1689,14 @@ function buildBetCounts() {
 }
 
 /* =========================================================================
-   13. 重复情况查询
+   12. 重复情况查询
    ========================================================================= */
-let pickRed = new Set();
-let pickBlue = new Set();
-
+let pickRed = new Set(), pickBlue = new Set();
 function buildPickers() {
-  const rBox = $('#pickRed');
-  rBox.innerHTML = '';
+  const rBox = $('#pickRed'); rBox.innerHTML = '';
   for (let i = 1; i <= 33; i++) {
     const d = document.createElement('div');
-    d.className = 'pnum red';
-    d.textContent = pad2(i);
+    d.className = 'pnum red'; d.textContent = pad2(i);
     d.addEventListener('click', () => {
       if (pickRed.has(i)) pickRed.delete(i);
       else {
@@ -2021,19 +1708,15 @@ function buildPickers() {
     });
     rBox.appendChild(d);
   }
-  const bBox = $('#pickBlue');
-  bBox.innerHTML = '';
+  const bBox = $('#pickBlue'); bBox.innerHTML = '';
   for (let i = 1; i <= 16; i++) {
     const d = document.createElement('div');
-    d.className = 'pnum blue';
-    d.textContent = pad2(i);
+    d.className = 'pnum blue'; d.textContent = pad2(i);
     d.addEventListener('click', () => {
       const was = pickBlue.has(i);
       pickBlue.clear();
       if (!was) pickBlue.add(i);
-      bBox.querySelectorAll('.pnum').forEach((el, k) => {
-        el.classList.toggle('on', pickBlue.has(k + 1));
-      });
+      bBox.querySelectorAll('.pnum').forEach((el, k) => el.classList.toggle('on', pickBlue.has(k+1)));
       $('#pickBlueTip').textContent = pickBlue.size + '/1';
     });
     bBox.appendChild(d);
@@ -2044,11 +1727,10 @@ async function opDupQuery() {
   if (!ensureData()) return;
   if (pickRed.size !== 6) { toast('请选择 6 个红球'); return; }
   const redOnly = (pickBlue.size === 0);
-  const winReds = Array.from(pickRed).sort((a, b) => a - b);
+  const winReds = Array.from(pickRed).sort((a,b)=>a-b);
   const winBlue = redOnly ? 0 : Array.from(pickBlue)[0];
 
-  let totalBets = 0;
-  for (const L of lines) totalBets += L.bets;
+  let totalBets = 0; for (const L of lines) totalBets += L.bets;
   if (totalBets > 2500000) logLine(`提示：全部注数约 ${fmt(totalBets)}，统计可能需要几秒，可点任务条取消`, 'warn');
 
   $('#dupResult').value = '正在统计…';
@@ -2056,15 +1738,12 @@ async function opDupQuery() {
 
   const winMask = new Int32Array(34);
   for (const r of winReds) winMask[r] = 1;
-
   const counts = buildBetCounts();
-  const best = new Map();   // 重复次数 -> {score,k,hit}
-
+  const best = new Map();
   let dupBets = 0, maxCnt = 0;
   for (const [, c] of counts) {
     if (c >= 2) { dupBets += c; if (c > maxCnt) maxCnt = c; }
   }
-
   for (const [key, cnt] of counts) {
     if (cnt < 2) continue;
     const rank = Math.floor(key / 16);
@@ -2074,12 +1753,10 @@ async function opDupQuery() {
     for (const r of reds) if (winMask[r]) k++;
     const hit = blue === winBlue ? 1 : 0;
     const prize = hit ? PRIZE_HIT[k] : PRIZE_MISS[k];
-    // 只看红球时按「重合红球数」取最高；完整模式按奖金取最高
     const score = redOnly ? k : prize;
     const cur = best.get(cnt);
-    if (!cur || score > cur.score || (score === cur.score && k > cur.k)) {
+    if (!cur || score > cur.score || (score === cur.score && k > cur.k))
       best.set(cnt, { score, k, hit });
-    }
   }
 
   const winTxt = winReds.map(pad2).join(',') + (redOnly ? '' : '-' + pad2(winBlue));
@@ -2091,19 +1768,18 @@ async function opDupQuery() {
     $('#dupResult').value = head + '\n\n没有任何重复 2 次及以上的注。';
     return;
   }
-
-  const arr = Array.from(best.entries()).sort((a, b) => b[0] - a[0]);
+  const arr = Array.from(best.entries()).sort((a,b)=>b[0]-a[0]);
   const out = [head, ''];
   for (const [cnt, v] of arr) {
     if (redOnly) out.push(`重复${cnt}次最多中${v.k}个`);
     else out.push(`重复${cnt}次最多${tierLabelFor(v.k, v.hit)}`);
   }
   $('#dupResult').value = out.join('\n');
-  logLine(`重复情况查询：${winTxt}${redOnly ? '（只看红球）' : ''}，共 ${arr.length} 个重复档（最高 ${fmt(maxCnt)} 次）`, 'sys');
+  logLine(`重复情况查询：${winTxt}${redOnly?'（只看红球）':''}，共 ${arr.length} 个重复档（最高 ${fmt(maxCnt)} 次）`, 'sys');
 }
 
 /* =========================================================================
-   14. 导出
+   13. 导出
    ========================================================================= */
 function buildAllLines(onProgress) {
   const c = [1, 2, 3, 4, 5, 6];
@@ -2112,62 +1788,37 @@ function buildAllLines(onProgress) {
   while (!done) {
     const mask = A[idx];
     if (mask) {
-      const head = pad2(c[0]) + ',' + pad2(c[1]) + ',' + pad2(c[2]) + ',' +
-                   pad2(c[3]) + ',' + pad2(c[4]) + ',' + pad2(c[5]) + '-';
-      for (let b = 1; b <= 16; b++) {
-        if ((mask >>> (b - 1)) & 1) out.push(head + pad2(b));
-      }
+      const head = pad2(c[0])+','+pad2(c[1])+','+pad2(c[2])+','+pad2(c[3])+','+pad2(c[4])+','+pad2(c[5])+'-';
+      for (let b = 1; b <= 16; b++) if ((mask >>> (b - 1)) & 1) out.push(head + pad2(b));
     }
-    if (!advance(c)) done = true;
-    else idx++;
+    if (!advance(c)) done = true; else idx++;
     if (onProgress && (idx & 0xFFFF) === 0) onProgress(idx / N_RED);
   }
   return out;
 }
-
 function download(blob, name) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
-
 async function opExport(kind) {
   if (!ensureData()) return;
   if (aliveCount === 0) { toast('当前没有剩余组合'); return; }
-  if (aliveCount > 1200000) {
-    toast('剩余组合过多（>120万），请继续筛选后再导出');
-    return;
-  }
-  if (aliveCount > 300000 && kind === 'xls') {
-    logLine(`提示：当前剩余 ${fmt(aliveCount)} 个组合，Excel 文件会比较大，可点任务条取消`, 'warn');
-  }
-  if (aliveCount > 300000 && kind !== 'xls') {
-    logLine(`提示：当前剩余 ${fmt(aliveCount)} 个组合，文件约 ${(aliveCount * 21 / 1048576).toFixed(0)} MB，可点任务条取消`, 'warn');
-  }
-
+  if (aliveCount > 1200000) { toast('剩余组合过多（>120万），请继续筛选后再导出'); return; }
   showTask('正在生成文件…');
   setTask(0.05, `正在导出 ${fmt(aliveCount)} 个组合…`);
   await new Promise(r => setTimeout(r, 30));
-
-  const rows = buildAllLines(p => setTask(0.05 + p * 0.85, `正在导出… ${(p * 100).toFixed(0)}%`));
+  const rows = buildAllLines(p => setTask(0.05 + p*0.85, `正在导出… ${(p*100).toFixed(0)}%`));
   await new Promise(r => setTimeout(r, 30));
-
-  const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+  const stamp = new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
   if (kind === 'xls') {
     const cells = rows.map(r => `<tr><td>${r}</td></tr>`).join('');
-    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
-<head><meta charset="utf-8"/><style>td{mso-number-format:"\\@";font-family:Consolas,monospace;}</style></head>
-<body><table>${cells}</table></body></html>`;
-    const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
-    download(blob, `组合列表_${rows.length}条_${stamp}.xls`);
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"/><style>td{mso-number-format:"\\@";font-family:Consolas,monospace;}</style></head><body><table>${cells}</table></body></html>`;
+    download(new Blob(['\ufeff' + html], { type:'application/vnd.ms-excel;charset=utf-8' }), `组合列表_${rows.length}条_${stamp}.xls`);
   } else {
-    const blob = new Blob(['\ufeff' + rows.join('\r\n')], { type: 'text/plain;charset=utf-8' });
-    download(blob, `组合列表_${rows.length}条_${stamp}.txt`);
+    download(new Blob(['\ufeff' + rows.join('\r\n')], { type:'text/plain;charset=utf-8' }), `组合列表_${rows.length}条_${stamp}.txt`);
   }
   hideTask();
   logLine(`导出 ${fmt(rows.length)} 个组合（${kind.toUpperCase()}）`, 'ok');
@@ -2175,7 +1826,7 @@ async function opExport(kind) {
 }
 
 /* =========================================================================
-   15. 历史（撤销 / 前进）
+   14. 撤销 / 前进
    ========================================================================= */
 function doUndo() {
   if (TASK.running) { toast('计算中，无法撤销'); return; }
@@ -2183,269 +1834,201 @@ function doUndo() {
   const cur = { a: A.slice(), n: aliveCount, label: '当前' };
   const s = history.pop();
   future.push(cur);
-  A.set(s.a);
-  aliveCount = s.n;
-  updatePoolUI();
-  logLine('撤销：' + s.label, 'warn');
+  A.set(s.a); aliveCount = s.n;
+  updatePoolUI(); logLine('撤销：' + s.label, 'warn');
 }
-
 function doRedo() {
   if (TASK.running) { toast('计算中，无法前进'); return; }
   if (!future.length) { toast('没有可前进的操作'); return; }
   const cur = { a: A.slice(), n: aliveCount, label: '当前' };
   const s = future.pop();
   history.push(cur);
-  A.set(s.a);
-  aliveCount = s.n;
-  updatePoolUI();
-  logLine('前进：' + s.label, 'sys');
+  A.set(s.a); aliveCount = s.n;
+  updatePoolUI(); logLine('前进：' + s.label, 'sys');
 }
 
 /* =========================================================================
-   16. 事件绑定 & 初始化
+   15. 加载 / 初始化
    ========================================================================= */
 function loadInput() {
+  console.log('[loadInput] called');
   const box0 = $('#loadResult');
   if (box0) box0.innerHTML = '<div class="badge">正在统计…</div>';
-
   try {
-    const text = $('#inputArea').value;
+    const text = String($('#inputArea').value || '').trim();
+    if (!text) {
+      if (box0) box0.innerHTML = '<div class="badge">未输入</div><div class="err">请先粘贴投注行。</div>';
+      toast('请先输入投注行');
+      logLine('统计失败：未输入数据', 'err');
+      return false;
+    }
     const { out, errs } = parseAll(text);
-
     if (!out.length) {
-      lines = [];
-      selTypes.clear();
-      skipTypes.clear();
+      lines = []; selTypes.clear(); skipTypes.clear();
       safeUI('刷新行类型', buildTypes);
       safeUI('刷新选择区', syncTypeUI);
       renderLoadResult(errs);
       updateRowStat();
-
-      A.fill(0xFFFF);
-      aliveCount = N_ALL;
-      history.length = 0;
-      future.length = 0;
+      A.fill(0xFFFF); aliveCount = N_ALL;
+      history.length = 0; future.length = 0;
       updatePoolUI();
-
       toast('没有解析到有效数据，请检查输入格式');
       logLine('统计失败：没有解析到有效数据', 'err');
       return false;
     }
-
     const hadFilter = aliveCount !== N_ALL;
-    const bets = out.reduce((s, L) => s + L.bets, 0);
-
+    const bets = out.reduce((s,L)=>s+L.bets, 0);
     lines = out;
-    selTypes.clear();
-    skipTypes.clear();
-    safeUI('刷新行类型', buildTypes);
-
-    /* 关键：先把「统计完成」和行/注结果渲染出来，再刷新其它面板。 */
+    selTypes.clear(); skipTypes.clear();
+    buildTypes();
     renderLoadResult(errs);
     updateRowStat();
-    safeUI('刷新选择区', syncTypeUI);
-
-    /* 清空开奖号码选择；即使筛选器未初始化也不影响统计结果。 */
-    safeUI('清空开奖选择', () => {
-      pickRed.clear(); pickBlue.clear();
-      document.querySelectorAll('#pickRed .pnum').forEach(el => el.classList.remove('on'));
-      document.querySelectorAll('#pickBlue .pnum').forEach(el => el.classList.remove('on'));
-      $('#pickRedTip').textContent = '0/6';
-      $('#pickBlueTip').textContent = '0/1';
-      $('#dupResult').value = '';
-    });
-
-    A.fill(0xFFFF);
-    aliveCount = N_ALL;
-    history.length = 0;
-    future.length = 0;
+    syncTypeUI();
+    // 清空开奖选择
+    pickRed.clear(); pickBlue.clear();
+    document.querySelectorAll('#pickRed .pnum').forEach(el => el.classList.remove('on'));
+    document.querySelectorAll('#pickBlue .pnum').forEach(el => el.classList.remove('on'));
+    $('#pickRedTip').textContent = '0/6';
+    $('#pickBlueTip').textContent = '0/1';
+    $('#dupResult').value = '';
+    A.fill(0xFFFF); aliveCount = N_ALL;
+    history.length = 0; future.length = 0;
     updatePoolUI();
-
-    safeUI('刷新奖金预览', refreshPreviews);
-    safeUI('刷新区间说明', refreshInfo);
-
+    refreshPreviews(); refreshInfo();
     if (hadFilter) logLine('重新载入数据，之前的筛选结果已重置', 'warn');
     logLine(`载入 ${fmt(lines.length)} 行 / ${fmt(bets)} 注`, 'ok');
     toast(`统计完成：${fmt(lines.length)} 行 / ${fmt(bets)} 注`);
     return false;
   } catch (e) {
-    console.error(e);
-    const box = $('#loadResult');
-    if (box) {
-      box.innerHTML = `
-        <div class="badge">统计出错</div>
-        <div class="err">${escapeHtml(e.message)}</div>`;
-      revealLoadResult();
-    }
+    console.error('[loadInput]', e);
+    if (box0) box0.innerHTML = `<div class="badge">统计出错</div><div class="err">${escapeHtml(e.message)}</div>`;
+    revealLoadResult();
     toast('统计出错：' + e.message);
     logLine('统计出错：' + e.message, 'err');
     return false;
   }
 }
+function safeUI(label, fn) {
+  try { fn(); } catch (e) { console.error(label, e); logLine(label + '异常：' + e.message, 'warn'); }
+}
+window.loadInput = loadInput;
+
 let inited = false;
 function init() {
   if (inited) return;
   inited = true;
   $('#statTotal').textContent = fmt(N_ALL);
-  updatePoolUI();
-  updateRowStat();
+  updatePoolUI(); updateRowStat();
   buildTiers($('#tiersA'));
   buildTiers($('#tiersD'));
   buildTiers($('#tiersE'));
   buildTiers($('#tiersERed'), RED_TIERS);
   buildTiers($('#tiersH'));
   buildPickers();
-  renderChips();
-  renderSkipList();
-  refreshPreviews();
-  refreshInfo();
+  renderChips(); renderSkipList();
+  refreshPreviews(); refreshInfo();
 
-  // 统计按钮改由底部全局事件委托绑定，避免初始化中断时按钮失效。
-  $('#btnSample').addEventListener('click', () => {
+  const bindClick = (sel, fn) => {
+    const el = $(sel);
+    if (el) el.addEventListener('click', e => { e.preventDefault(); try { fn(); } catch (err) { console.error(sel, err); toast('操作出错：' + err.message); } });
+  };
+  const bindOn = (sel, ev, fn) => {
+    const el = $(sel);
+    if (el) el.addEventListener(ev, () => { try { fn(); } catch (err) { console.error(sel, err); } });
+  };
+
+  bindClick('#btnLoad', loadInput);
+  bindClick('#btnSample', () => {
     $('#inputArea').value = [
       '03,09,11,13,18,22,23,29-01,02,03,06,09,15',
       '03,04,07,12,18,20,30,32-全部',
-      '03,04,07,12,18,20,30,32-2 ✖️51',
+      '03,04,07,12,18,20,30,32-2 x 51',
       '胆:15,29，拖:4,5,7,11,12,16,23,25,27,32-3'
     ].join('\n');
   });
-  $('#btnClear').addEventListener('click', () => {
-    $('#inputArea').value = '';
-    $('#loadResult').innerHTML = '';
-  });
+  bindClick('#btnClear', () => { $('#inputArea').value = ''; $('#loadResult').innerHTML = ''; });
+  bindClick('#btnSelAll', () => { typeArr.forEach(t => selTypes.add(t.key)); syncTypeUI(); });
+  bindClick('#btnSelNone', () => { selTypes.clear(); syncTypeUI(); });
+  bindClick('#btnSkipNone', () => { skipTypes.clear(); renderSkipList(); refreshInfo(); });
 
-  $('#btnSelAll').addEventListener('click', () => {
-    typeArr.forEach(t => selTypes.add(t.key));
-    syncTypeUI();
-  });
-  $('#btnSelNone').addEventListener('click', () => {
-    selTypes.clear();
-    syncTypeUI();
-  });
-  $('#btnSkipNone').addEventListener('click', () => {
-    skipTypes.clear();
-    renderSkipList();
-    refreshInfo();
-  });
-
-  $('#btnA').addEventListener('click', () => opExcludeByTiers(getTiers($('#tiersA')), '排除命中'));
-  $('#btnB').addEventListener('click', opPrizeRatio);
-  $('#btnC').addEventListener('click', opRowRatio);
-  $('#btnD').addEventListener('click', opLevelRows);
-  $('#btnDProbe').addEventListener('click', opProbeLevelRows);
-  $('#btnDProbeCopy').addEventListener('click', async () => {
+  bindClick('#btnA', () => opExcludeByTiers(getTiers($('#tiersA')), '排除命中'));
+  bindClick('#btnB', opPrizeRatio);
+  bindClick('#btnC', opRowRatio);
+  bindClick('#btnD', opLevelRows);
+  bindClick('#btnDProbe', opProbeLevelRows);
+  bindClick('#btnDProbeCopy', async () => {
     const txt = $('#probeD').textContent;
     if (!txt) { toast('没有可复制的内容'); return; }
     try { await navigator.clipboard.writeText(txt); toast('已复制预检结果'); }
     catch { toast('复制失败，请手动选择'); }
   });
-  $('#btnE').addEventListener('click', opRepeatExclude);
-  $('#btnF').addEventListener('click', opDupQuery);
-  $('#btnG').addEventListener('click', () => opExport('xls'));
-  $('#btnGtxt').addEventListener('click', () => opExport('txt'));
-  $('#btnH').addEventListener('click', opTierRatio);
-  $('#btnHProbe').addEventListener('click', opProbeTierRatio);
-  $('#btnHProbeCopy').addEventListener('click', async () => {
+  bindClick('#btnE', opRepeatExclude);
+  bindClick('#btnF', opDupQuery);
+  bindClick('#btnG', () => opExport('xls'));
+  bindClick('#btnGtxt', () => opExport('txt'));
+  bindClick('#btnH', opTierRatio);
+  bindClick('#btnHProbe', opProbeTierRatio);
+  bindClick('#btnHProbeCopy', async () => {
     const txt = $('#probeH').textContent;
     if (!txt) { toast('没有可复制的内容'); return; }
     try { await navigator.clipboard.writeText(txt); toast('已复制预检结果'); }
     catch { toast('复制失败，请手动选择'); }
   });
-  $('#btnI').addEventListener('click', opWinRows);
-  $('#btnCombo').addEventListener('click', opComboQuery);
-  $('#btnComboClear').addEventListener('click', () => {
-    $('#comboInput').value = '';
-    $('#comboResult').style.display = 'none';
-  });
+  bindClick('#btnI', opWinRows);
+  bindClick('#btnCombo', opComboQuery);
+  bindClick('#btnComboClear', () => { $('#comboInput').value = ''; $('#comboResult').style.display = 'none'; });
+  bindClick('#btnUndo', doUndo);
+  bindClick('#btnRedo', doRedo);
 
-  $('#btnUndo').addEventListener('click', doUndo);
-  $('#btnRedo').addEventListener('click', doRedo);
-
-  $('#btnResetPool').addEventListener('click', () => {
+  bindClick('#btnResetPool', () => {
     if (TASK.running) return;
     pushHistory('恢复全部组合');
-    A.fill(0xFFFF);
-    aliveCount = N_ALL;
+    A.fill(0xFFFF); aliveCount = N_ALL;
     updatePoolUI();
     logLine('恢复全部组合', 'sys');
   });
-
-  $('#btnCancelTask').addEventListener('click', () => {
-    TASK.cancel = true;
-    $('#taskText').textContent = '正在取消…';
-  });
-
-  $('#btnCopyF').addEventListener('click', async () => {
+  bindClick('#btnCancelTask', () => { TASK.cancel = true; $('#taskText').textContent = '正在取消…'; });
+  bindClick('#btnCopyF', async () => {
     const v = $('#dupResult').value;
     if (!v) { toast('没有可复制的内容'); return; }
-    try {
-      await navigator.clipboard.writeText(v);
-      toast('已复制');
-    } catch {
-      $('#dupResult').select();
-      document.execCommand('copy');
-      toast('已复制');
-    }
+    try { await navigator.clipboard.writeText(v); toast('已复制'); }
+    catch { $('#dupResult').select(); document.execCommand('copy'); toast('已复制'); }
   });
-
-  $('#btnClearPick').addEventListener('click', () => {
+  bindClick('#btnClearPick', () => {
     pickRed.clear(); pickBlue.clear();
     document.querySelectorAll('#pickRed .pnum').forEach(el => el.classList.remove('on'));
     document.querySelectorAll('#pickBlue .pnum').forEach(el => el.classList.remove('on'));
     $('#pickRedTip').textContent = '0/6';
     $('#pickBlueTip').textContent = '0/1';
   });
-
-  $('#btnClearLog').addEventListener('click', () => {
-    $('#logBox').innerHTML = '<div class="empty">暂无记录</div>';
-  });
-
-  $('#btnCopyTypes').addEventListener('click', async () => {
+  bindClick('#btnClearLog', () => { $('#logBox').innerHTML = '<div class="empty">暂无记录</div>'; });
+  bindClick('#btnCopyTypes', async () => {
     const txt = $('#typeSummary').textContent;
     if (!txt || txt === '—') { toast('没有可复制的内容'); return; }
     try { await navigator.clipboard.writeText(txt); toast('已复制'); }
     catch { toast('复制失败，请手动选择'); }
   });
 
-  $('#bMin').addEventListener('input', refreshInfo);
-  $('#bMax').addEventListener('input', refreshInfo);
-  $('#cMin').addEventListener('input', refreshInfo);
-  $('#cMax').addEventListener('input', refreshInfo);
-  $('#dMin').addEventListener('input', refreshInfo);
-  $('#dMax').addEventListener('input', refreshInfo);
-  $('#hMin').addEventListener('input', refreshInfo);
-  $('#hMax').addEventListener('input', refreshInfo);
-  $('#iMin').addEventListener('input', refreshInfo);
-  $('#iMax').addEventListener('input', refreshInfo);
-
-  $('#dAll').addEventListener('change', refreshInfo);
-  $('#hPartDenom').addEventListener('change', refreshInfo);
-  $('#eRedOnly').addEventListener('change', () => {
+  ['#bMin','#bMax','#cMin','#cMax','#dMin','#dMax','#hMin','#hMax','#iMin','#iMax'].forEach(sel => {
+    const el = $(sel); if (el) el.addEventListener('input', refreshInfo);
+  });
+  bindOn('#dAll', 'change', refreshInfo);
+  bindOn('#hPartDenom', 'change', refreshInfo);
+  bindOn('#eRedOnly', 'change', () => {
     const red = $('#eRedOnly').checked;
     $('#tiersE').style.display = red ? 'none' : '';
     $('#tiersERed').style.display = red ? '' : 'none';
-    refreshPreviews();
-    refreshInfo();
+    refreshPreviews(); refreshInfo();
   });
 
   logLine('系统就绪：全部组合 17,721,088', 'sys');
 }
 
-window.loadInput = loadInput;
-
-/* 「确定并统计」不依赖 init() 是否完整成功：脚本执行到此处后按钮一定可用。 */
-document.addEventListener('click', function (e) {
-  const btn = e.target && e.target.closest ? e.target.closest('#btnLoad') : null;
-  if (!btn) return;
-  e.preventDefault();
-  loadInput();
-});
-
 function boot() {
   try { init(); }
   catch (e) {
     console.error(e);
-    toast('初始化异常，基础统计仍可用：' + e.message);
+    toast('初始化异常：' + e.message);
     logLine('初始化异常：' + e.message, 'err');
   }
 }
