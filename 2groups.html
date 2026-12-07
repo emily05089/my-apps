@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>双数字组合频率统计器 - 红球1-33 · 蓝球1-16 (多蓝球)</title>
+    <title>双数字组合频率统计器 - 红球1-33 · 蓝球1-16 (多蓝球·倍数)</title>
     <style>
         :root {
             --bg: #f0f4f8;
@@ -73,7 +73,7 @@
 <div class="app-container">
     <div style="text-align:center; padding: 8px 0;">
         <h1 style="font-size: 24px; font-weight: 800;">🎯 双数字组合频率统计器</h1>
-        <p style="color: #8899aa; font-size: 13px;">红球1‑33 · 蓝球1‑16 · 支持多蓝球</p>
+        <p style="color: #8899aa; font-size: 13px;">红球1‑33 · 蓝球1‑16 · 多蓝球 · 倍数 · 蓝球"全部"</p>
     </div>
 
     <div class="card">
@@ -87,12 +87,17 @@
                     • 多蓝球：1,2,3,4,5,6-1,2,3 (3注)<br>
                     • 复式：1,2,3,4,5,6,7-2<br>
                     • 胆拖：01,02,03-04,05,06-16<br>
-                    • 多蓝球可搭配复式/胆拖
+                    • 带“胆/拖”标签的胆拖：胆:14,19,33，拖:1,4,9,10,11,13,17,20,22,24,25,26,27,28,29,30,32-1<br>
+                    • 蓝球全部：1,2,3,4,5,6-全部 (蓝球1‑16全部计算)<br>
+                    • 倍数：3,6,10,16,19,29-5 ✖️22 (买22倍，次数×22)<br>
+                    &nbsp;&nbsp;倍数符号支持 ✖️ ✖ × x X *，可省略（默认1倍）：<br>
+                    &nbsp;&nbsp;3,6,10,16,19,29-5✖️22 或 3,6,10,16,19,29-5*22 或 3,6,10,16,19,29-5<br>
+                    • 倍数可搭配多蓝球/全部/复式/胆拖：1,2,3,4,5,6-全部✖️3
                 </div>
             </div>
         </div>
         <div class="card-body">
-            <textarea id="inputArea" placeholder="示例：&#10;1,2,3,4,5,6-1,2,3&#10;1,2,3,4,5,6,7-2&#10;01,02,03-04,05,06-16&#10;10,15,20,25,30,33-08"></textarea>
+            <textarea id="inputArea" placeholder="示例：&#10;3,6,10,16,19,29-5 ✖️22&#10;3,6,10,16,19,29-5 ✖️1&#10;1,2,3,4,5,6-1,2,3&#10;1,2,3,4,5,6-全部&#10;1,2,3,4,5,6-全部 ✖️3&#10;01,02,03-04,05,06-16 ✖️5&#10;胆:14,19,33，拖:1,4,9,10,11,13,17,20,22,24,25,26,27,28,29,30,32-1&#10;10,15,20,25,30,33-08"></textarea>
             <div class="btn-row">
                 <button class="btn btn-primary" onclick="calculate()">🔍 开始统计</button>
                 <button class="btn btn-outline" onclick="loadExample()">📋 加载示例</button>
@@ -220,9 +225,24 @@
             return [...new Set(nums)].sort((a,b)=>a-b);
         }
 
+        // 从行尾提取倍数，支持 ✖️ ✖ × x X * 符号，如 "✖️22"、"*22"、"x 22"
+        function extractMultiplier(line, lineIdx) {
+            const m = line.match(/(?:✖️|✖|×|\*|[xX])\s*(\d+)\s*$/);
+            if (!m) return { rest: line, multiplier: 1 };
+            const mult = parseInt(m[1], 10);
+            if (mult < 1 || mult > 9999) return { error: `第${lineIdx+1}行：倍数"${m[1]}"无效，需1-9999` };
+            return { rest: line.substring(0, m.index).trim(), multiplier: mult };
+        }
+
         function parseLine(line, lineIdx) {
             line = line.trim();
             if (!line) return null;
+
+            // 先提取行尾的倍数
+            const multRes = extractMultiplier(line, lineIdx);
+            if (multRes.error) return { error: multRes.error };
+            line = multRes.rest;
+            const multiplier = multRes.multiplier;
 
             // 以最后一个 '-' 作为蓝球分隔符
             const lastDash = line.lastIndexOf('-');
@@ -233,19 +253,23 @@
                 bluePart = line.substring(lastDash + 1).trim();
             }
 
-            // 解析蓝球列表（可能多个，逗号分隔）
+            // 解析蓝球列表（可能多个，逗号分隔；支持"全部"=1-16）
             let blueList = [];
             if (bluePart !== '') {
-                const blueStrs = bluePart.replace(/，/g, ',').split(',').map(s => s.trim()).filter(s => s !== '');
-                for (const bs of blueStrs) {
-                    const bn = parseInt(bs, 10);
-                    if (isNaN(bn) || bn < 1 || bn > BLUE_RANGE) {
-                        return { error: `第${lineIdx+1}行：蓝球"${bs}"无效，需1-16` };
+                if (/^全部$|^全$|^all$/i.test(bluePart)) {
+                    for (let b = 1; b <= BLUE_RANGE; b++) blueList.push(b);
+                } else {
+                    const blueStrs = bluePart.replace(/，/g, ',').split(',').map(s => s.trim()).filter(s => s !== '');
+                    for (const bs of blueStrs) {
+                        const bn = parseInt(bs, 10);
+                        if (isNaN(bn) || bn < 1 || bn > BLUE_RANGE) {
+                            return { error: `第${lineIdx+1}行：蓝球"${bs}"无效，需1-16或"全部"` };
+                        }
+                        blueList.push(bn);
                     }
-                    blueList.push(bn);
-                }
-                if (blueList.length === 0) {
-                    return { error: `第${lineIdx+1}行：蓝球部分为空` };
+                    if (blueList.length === 0) {
+                        return { error: `第${lineIdx+1}行：蓝球部分为空` };
+                    }
                 }
             } else if (lastDash !== -1) {
                 // 有 '-' 但后面为空
@@ -253,13 +277,31 @@
             }
 
             // 解析红球部分
-            if (redPart.includes('-')) {
-                // 胆拖格式
+            // 1) 带“胆:”“拖:”标签的胆拖格式，兼容中英文冒号、逗号及“胆码/拖码”写法
+            const hasDanLabel = /胆(?:码)?\s*[:：]?/.test(redPart);
+            const hasTuoLabel = /拖(?:码)?\s*[:：]?/.test(redPart);
+            let danText = '', tuoText = '', isLabeledDanTuo = false;
+            if (hasDanLabel || hasTuoLabel) {
+                if (!(hasDanLabel && hasTuoLabel)) {
+                    return { error: `第${lineIdx+1}行：胆拖需同时包含“胆:”和“拖:”标签` };
+                }
+                const tuoLabelPos = redPart.search(/拖(?:码)?\s*[:：]?/);
+                danText = redPart.substring(0, tuoLabelPos).replace(/胆(?:码)?\s*[:：]?/, '').trim();
+                tuoText = redPart.substring(tuoLabelPos).replace(/拖(?:码)?\s*[:：]?/, '').trim();
+                isLabeledDanTuo = true;
+            } else if (redPart.includes('-')) {
+                // 2) 传统胆拖格式：胆码-拖码
                 const parts = redPart.split('-');
                 if (parts.length !== 2) return { error: `第${lineIdx+1}行：胆拖格式错误` };
-                const danRes = parseNumbers(parts[0].trim(), lineIdx, '胆码');
+                danText = parts[0].trim();
+                tuoText = parts[1].trim();
+                isLabeledDanTuo = true;
+            }
+
+            if (isLabeledDanTuo) {
+                const danRes = parseNumbers(danText, lineIdx, '胆码');
                 if (danRes.error) return danRes;
-                const tuoRes = parseNumbers(parts[1].trim(), lineIdx, '拖码');
+                const tuoRes = parseNumbers(tuoText, lineIdx, '拖码');
                 if (tuoRes.error) return tuoRes;
                 const dan = danRes, tuo = tuoRes;
                 if (dan.length === 0 || dan.length >= COMBO_SIZE) return { error: `第${lineIdx+1}行：胆码个数需1-5` };
@@ -268,15 +310,15 @@
                 const need = COMBO_SIZE - dan.length;
                 const tuoCombos = combinations(tuo, need);
                 const redCombos = tuoCombos.map(tc => [...dan, ...tc].sort((a,b)=>a-b));
-                return { redCombos, blueList };
+                return { redCombos, blueList, multiplier };
             } else {
-                // 普通复式或单注
+                // 3) 普通复式或单注
                 const numRes = parseNumbers(redPart, lineIdx, '红球');
                 if (numRes.error) return numRes;
                 const nums = numRes;
                 if (nums.length < COMBO_SIZE) return { error: `第${lineIdx+1}行：至少需要6个红球` };
                 const redCombos = combinations(nums, COMBO_SIZE);
-                return { redCombos, blueList };
+                return { redCombos, blueList, multiplier };
             }
         }
 
@@ -289,14 +331,16 @@
                 const res = parseLine(lines[i], i);
                 if (!res) continue;
                 if (res.error) { errors.push(res.error); continue; }
-                const { redCombos, blueList } = res;
+                const { redCombos, blueList, multiplier } = res;
                 if (blueList.length === 0) {
-                    for (const combo of redCombos) allRedCombos.push(combo);
+                    for (const combo of redCombos) {
+                        for (let m = 0; m < multiplier; m++) allRedCombos.push(combo);
+                    }
                 } else {
                     for (const combo of redCombos) {
                         for (const blue of blueList) {
-                            allRedCombos.push(combo);
-                            blueFreq[blue]++;
+                            for (let m = 0; m < multiplier; m++) allRedCombos.push(combo);
+                            blueFreq[blue] += multiplier;
                         }
                     }
                 }
@@ -329,7 +373,7 @@
 
             statsCard.style.display='block';
             statsGrid.innerHTML = `
-                <div class="stat-item"><div class="stat-value">${totalCombos}</div><div class="stat-label">拆解后总注数</div></div>
+                <div class="stat-item"><div class="stat-value">${totalCombos}</div><div class="stat-label">拆解后总注数(含倍数)</div></div>
                 <div class="stat-item"><div class="stat-value">${totalCombos*15}</div><div class="stat-label">子组合次数</div></div>
                 <div class="stat-item"><div class="stat-value">${results.filter(r=>r.count>0).length}</div><div class="stat-label">出现≥1次组合</div></div>
                 <div class="stat-item"><div class="stat-value">${TOTAL_PAIRS - results.filter(r=>r.count>0).length}</div><div class="stat-label">未出现组合</div></div>
@@ -352,7 +396,7 @@
             })();
             lastSingleFreq = singleFreq;
             singleFreqCard.style.display='block';
-            singleFreqSubtitle.textContent = `基于${totalCombos}注红球统计`;
+            singleFreqSubtitle.textContent = `基于${totalCombos}注红球统计(含倍数)`;
             singleFreqScroll.innerHTML = `<table><thead><tr><th>排名</th><th>数字</th><th>次数</th></tr></thead><tbody>${singleFreq.map((it,i)=>`<tr><td>${i+1}</td><td class="col-combo">${it.display}</td><td><span class="count-badge ${it.count===singleFreq[0].count?'badge-high':(it.count>0?'badge-low':'badge-zero')}">${it.count}</span></td></tr>`).join('')}</tbody></table>`;
 
             const blueList = (() => {
@@ -362,10 +406,10 @@
             })();
             lastBlueFreq = blueList;
             blueFreqCard.style.display = 'block';
-            blueFreqSubtitle.textContent = `蓝球总出现 ${blueList.reduce((s,i)=>s+i.count,0)} 次`;
+            blueFreqSubtitle.textContent = `蓝球总出现 ${blueList.reduce((s,i)=>s+i.count,0)} 次(含倍数)`;
             blueFreqScroll.innerHTML = `<table><thead><tr><th>排名</th><th>蓝球</th><th>次数</th></tr></thead><tbody>${blueList.map((it,i)=>`<tr><td>${i+1}</td><td class="col-combo">${it.display}</td><td><span class="count-badge ${it.count===blueList[0].count?'badge-high':(it.count>0?'badge-low':'badge-zero')}">${it.count}</span></td></tr>`).join('')}</tbody></table>`;
 
-            if(errors.length) console.warn('解析警告', errors);
+            if(errors.length) { console.warn('解析警告', errors); alert('部分行有误已跳过：\n' + errors.join('\n')); }
             showToast('✅ 统计完成','success');
         }
 
@@ -431,7 +475,7 @@
         };
 
         window.loadExample = () => {
-            inputArea.value = '1,2,3,4,5,6-1,2,3\n1,2,3,4,5,6,7-2\n01,02,03-04,05,06-16\n10,15,20,25,30,33-08';
+            inputArea.value = '3,6,10,16,19,29-5 ✖️22\n3,6,10,16,19,29-5 ✖️1\n1,2,3,4,5,6-1,2,3\n1,2,3,4,5,6-全部\n1,2,3,4,5,6-全部 ✖️3\n01,02,03-04,05,06-16 ✖️5\n胆:14,19,33，拖:1,4,9,10,11,13,17,20,22,24,25,26,27,28,29,30,32-1\n10,15,20,25,30,33-08';
             showToast('示例已加载');
             setTimeout(calculate, 200);
         };
