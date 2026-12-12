@@ -297,15 +297,17 @@
   </h1>
 
   <div class="input-area">
-    <label>📋 输入组合（蓝球可多个，胆拖必须带“拖”字）</label>
+    <label>📋 输入组合（蓝球可多个，胆拖必须带“拖”字，倍数用 ✖️ 表示）</label>
     <textarea id="comboInput" placeholder="单式：1,2,3,4,5,6-1,2,3
 复式：1,2,3,4,5,6,7,8-1
 胆拖：胆:04,07,16,27 拖:05,08,14,15,20,30-1
+倍数：1,2,3,4,5,6-1 ✖️3（不写倍数默认为1倍）
 ..."></textarea>
     <div class="hint">
       <span>✅ 蓝球用 <code>-</code> 分隔，多个蓝球用逗号</span>
       <span>✅ 胆拖必须含“拖”字</span>
-      <span>📊 自动统计拆分后的6数字组合总数</span>
+      <span>✅ 倍数用 <code>✖️N</code>（也支持 ×N / xN / N倍），不写默认1倍</span>
+      <span>📊 自动统计6数字组合总数，含倍投自动折算注数</span>
     </div>
   </div>
 
@@ -321,6 +323,22 @@
 <script>
 (function() {
   // ========== 工具函数 ==========
+  // 解析行内倍数：支持 ✖️N / ✖N / ×N / xN / XN / *N / ＊N / N倍，默认 1
+  function parseMultiplier(line) {
+    let multiplier = 1;
+    const re = /([✖×✕xX*＊])\uFE0F?\s*(\d+)|(\d+)\s*倍/g;
+    const matches = [...line.matchAll(re)];
+    if (matches.length) {
+      const last = matches[matches.length - 1];
+      const num = last[2] || last[3];
+      if (num !== undefined) multiplier = parseInt(num, 10);
+    }
+    // 去掉倍数标记（含无数字的孤立符号），再清理可能残留的分隔符
+    let cleaned = line.replace(re, '').replace(/[✖×✕xX*＊]\uFE0F?\s*/g, '').trim();
+    cleaned = cleaned.replace(/[，,]\s*$/, '').replace(/^\s*[，,]/, '').trim();
+    return { cleaned, multiplier };
+  }
+
   function extractNums(str) {
     const cleaned = str.replace(/\./g, ',').replace(/，/g, ',').replace(/\s+/g, ',').replace(/,+/g, ',');
     const parts = cleaned.split(',');
@@ -398,14 +416,22 @@
   function parseLine(line) {
     const trimmed = line.trim();
     if (!trimmed) return null;
-    const { redPart, blueList } = splitBlue(trimmed);
+    // 先剥离倍数标记，再做号码解析；raw 保留用户原始输入（含倍数）用于展示/复制
+    const { cleaned, multiplier } = parseMultiplier(trimmed);
+    if (!cleaned) return { type: 'invalid', raw: trimmed, reason: '未识别到有效号码' };
+    if (multiplier < 1 || multiplier > 999) {
+      return { type: 'invalid', raw: trimmed, reason: `倍数超出范围（1-999）：${multiplier}` };
+    }
+    const { redPart, blueList } = splitBlue(cleaned);
     const danIdx = redPart.search(/胆\s*[:：]/i);
     const tuoIdx = redPart.search(/拖\s*[:：]/i);
 
     if (danIdx !== -1 && tuoIdx !== -1 && danIdx < tuoIdx) {
       const danPart = redPart.substring(danIdx, tuoIdx).replace(/胆\s*[:：]\s*/i, '').trim();
       const tuoPart = redPart.substring(tuoIdx).replace(/拖\s*[:：]\s*/i, '').trim();
-      return buildDantuoResult(trimmed, danPart, tuoPart, blueList);
+      const res = buildDantuoResult(trimmed, danPart, tuoPart, blueList);
+      res.multiplier = multiplier;
+      return res;
     } else if (danIdx !== -1 && tuoIdx === -1) {
       return { type: 'invalid', raw: trimmed, reason: '缺少拖码（必须包含“拖”字）' };
     } else if (danIdx === -1 && tuoIdx !== -1) {
@@ -419,7 +445,7 @@
       if (nums.length === 0) return { type: 'invalid', raw: trimmed, reason: '未识别到1-33的数字' };
       if (new Set(nums).size !== nums.length) return { type: 'invalid', raw: trimmed, reason: `数字重复：[${nums.join(',')}]` };
       if (nums.length < 6) return { type: 'invalid', raw: trimmed, reason: `只有${nums.length}个数字：[${nums.join(',')}]，至少需要6个` };
-      return { type: 'standard', raw: trimmed, count: nums.length, nums, blueList };
+      return { type: 'standard', raw: trimmed, count: nums.length, nums, blueList, multiplier };
     }
   }
 
@@ -508,7 +534,8 @@
 
     const parsedList = [];
     const errors = [];
-    let totalCount = 0;
+    let totalCount = 0;   // 含倍数的总注数
+    let totalBase = 0;    // 不含倍数的组合数
 
     // 重复检测 map
     const single6Map = new Map(); // count=6
@@ -528,8 +555,12 @@
       }
 
       const lineNum = i + 1;
+      parsed.baseCombos = countExpanded(parsed);
+      parsed.multiplier = parsed.multiplier || 1;
+      parsed.bets = parsed.baseCombos * parsed.multiplier;
       parsedList.push({ lineNum, parsed });
-      totalCount += countExpanded(parsed);
+      totalBase += parsed.baseCombos;
+      totalCount += parsed.bets;
 
       if (parsed.type === 'standard') {
         standardCounts.add(parsed.count);
@@ -579,7 +610,7 @@
     for (let { parsed } of parsedList) {
       for (let g of groups) {
         if (g.test(parsed)) {
-          g.items.push(parsed.raw);
+          g.items.push({ raw: parsed.raw, base: parsed.baseCombos, bets: parsed.bets, mult: parsed.multiplier });
         }
       }
     }
@@ -678,7 +709,7 @@
     crossBlockDups.sort((a, b) => b.segmentCount - a.segmentCount);
     fullDups.sort((a, b) => b.count - a.count);
 
-    render(groups, errors, totalCount, {
+    render(groups, errors, totalCount, totalBase, {
       crossBlockDups,
       fullDups,
       crossChecked,
@@ -687,7 +718,7 @@
   }
 
   // ========== 渲染 ==========
-  function render(groups, errors, totalCount, dupData) {
+  function render(groups, errors, totalCount, totalBase, dupData) {
     const container = document.getElementById('resultsContainer');
     let html = '';
 
@@ -699,15 +730,21 @@
       html += `</details>`;
     }
 
-    html += `<div class="total-box">📊 一共生成了 <strong>${totalCount}</strong> 组6数字组合</div>`;
+    if (totalCount === totalBase) {
+      html += `<div class="total-box">📊 一共生成了 <strong>${totalBase}</strong> 组6数字组合</div>`;
+    } else {
+      html += `<div class="total-box">📊 一共生成了 <strong>${totalBase}</strong> 组6数字组合，含倍投共 <strong>${totalCount}</strong> 注</div>`;
+    }
 
     // 分组卡片
     const groupsData = {};
-    for (let g of groups) groupsData[g.id] = g.items.join('\n');
+    for (let g of groups) groupsData[g.id] = g.items.map(it => it.raw).join('\n');
     for (let g of groups) {
       const content = groupsData[g.id];
       const isEmpty = g.items.length === 0;
-      html += `<div class="group-card"><div class="group-header"><span class="group-title">📌 ${escHtml(g.label)} <span class="badge">${g.items.length} 组</span></span><button class="copy-btn" data-group-id="${g.id}" ${isEmpty ? 'disabled' : ''}>📋 复制本组</button></div><div class="combo-list ${isEmpty ? 'empty' : ''}">${isEmpty ? '（暂无）' : escHtml(content)}</div></div>`;
+      const groupBets = g.items.reduce((s, it) => s + it.bets, 0);
+      const badgeText = groupBets === g.items.length ? `${g.items.length} 组` : `${g.items.length} 组 · ${groupBets} 注`;
+      html += `<div class="group-card"><div class="group-header"><span class="group-title">📌 ${escHtml(g.label)} <span class="badge">${badgeText}</span></span><button class="copy-btn" data-group-id="${g.id}" ${isEmpty ? 'disabled' : ''}>📋 复制本组</button></div><div class="combo-list ${isEmpty ? 'empty' : ''}">${isEmpty ? '（暂无）' : escHtml(content)}</div></div>`;
     }
 
     // ========== 重复检测区域 ==========
@@ -801,14 +838,14 @@
       '1,2,3,4,5,6-1,2,3',
       '1,2,3,4,5,6-1,2,3',
       '1,2,3,4,5,6,7,8-1',
-      '1,2,3,4,5,6,7,8-1',
+      '1,2,3,4,5,6,7,8-1 ✖️3',
       '胆:04,07,16,27 拖:05,08,14,15,20,30-1',
       '胆:04,07,16,27 拖:05,08,14,15,20,30-1',
       '胆:02,08,15,22,31 拖:01,04,09,13,18,21,25,27,33-7',
       '1,2,3,4,5,6-4',
       '1,2,3,4,5,6-5',
       '1,2,3,4,5,6,7-1',
-      '1,2,3,4,5,6,7-1'
+      '1,2,3,4,5,6,7-1 ✖️2'
     ];
     document.getElementById('comboInput').value = demo.join('\n');
     process();
