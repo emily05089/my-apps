@@ -297,14 +297,16 @@
   </h1>
 
   <div class="input-area">
-    <label>📋 输入组合（蓝球可多个，胆拖必须带“拖”字，倍数用 ✖️ 表示）</label>
+    <label>📋 输入组合（蓝球可多个/可全买，胆拖必须带“拖”字，倍数用 ✖️ 表示）</label>
     <textarea id="comboInput" placeholder="单式：1,2,3,4,5,6-1,2,3
 复式：1,2,3,4,5,6,7,8-1
+后区全买：1,2,3,5,6,8-全部
 胆拖：胆:04,07,16,27 拖:05,08,14,15,20,30-1
 倍数：1,2,3,4,5,6-1 ✖️3（不写倍数默认为1倍）
 ..."></textarea>
     <div class="hint">
       <span>✅ 蓝球用 <code>-</code> 分隔，多个蓝球用逗号</span>
+      <span>✅ 后区全买写 <code>全部</code>（按 1-16 共16个蓝球算）</span>
       <span>✅ 胆拖必须含“拖”字</span>
       <span>✅ 倍数用 <code>✖️N</code>（也支持 ×N / xN / N倍），不写默认1倍</span>
       <span>📊 自动统计6数字组合总数，含倍投自动折算注数</span>
@@ -362,6 +364,10 @@
     if (lastDash === -1) return { redPart: trimmed, blueList: [] };
     const redPart = trimmed.substring(0, lastDash).trim();
     const blueStr = trimmed.substring(lastDash + 1).trim();
+    // 后区全买：写“全部 / 全 / all”视为 1-16 共 16 个蓝球
+    if (/^(全部|全|all)$/i.test(blueStr)) {
+      return { redPart, blueList: Array.from({ length: 16 }, (_, i) => i + 1), blueAll: true };
+    }
     const parts = blueStr.split(',').map(s => s.trim()).filter(s => s !== '');
     const blueList = [];
     for (let p of parts) {
@@ -837,6 +843,7 @@
     const demo = [
       '1,2,3,4,5,6-1,2,3',
       '1,2,3,4,5,6-1,2,3',
+      '1,2,3,5,6,8-全部',
       '1,2,3,4,5,6,7,8-1',
       '1,2,3,4,5,6,7,8-1 ✖️3',
       '胆:04,07,16,27 拖:05,08,14,15,20,30-1',
