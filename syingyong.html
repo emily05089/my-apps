@@ -425,6 +425,7 @@
             </div>
             <div class="flex-row" style="margin-top:6px;">
                 <button class="btn btn-keep btn-sm" id="btnKeepStartDigits">⭐ 开头筛选</button>
+                <button class="btn btn-keep btn-sm" id="btnStartKindCnt">⭐ 开头种类数筛选</button>
                 <button class="btn btn-keep btn-sm" id="btnKeepTailSameCount">⭐ 尾数相同筛选</button>
                 <button class="btn btn-smart btn-sm" id="btnPairRankExclude">📊 双数字排名排除</button>
                 <button class="btn btn-smart btn-sm" id="btnComboRankQuery">🔎 组合排名查询</button>
@@ -751,7 +752,7 @@
             <input type="number" id="eMax" value="22" min="1"/>
           </div>
           <label class="switchline"><input type="checkbox" id="eRedOnly"/><span><b>只按红球排除</b>：忽略蓝球，档位切换为「中 6 个 ~ 中 0 个」。重复次数符合的注只取它的 6 个红球当作开奖号码；候选组合与它的红球重合数落在勾选档位时，就把这 6 个红球对应的<b>全部 16 个蓝球组合</b>一起排除。</span></label>
-          <div class="panel-types" id="ptE"><div class="pt-head"><b>不参与的行类型（E 独立）</b><span class="hint">勾选 = 这些行不参与重复统计；不勾 = 全部行参与</span><button class="pt-mini" data-ptall="E">全选</button><button class="pt-mini" data-ptnone="E">清空</button></div><div class="pt-chips"></div></div>
+          <div class="panel-types" id="ptE"><div class="pt-head"><b>不参与的行类型（E 独立）</b><span class="hint">勾选 = 这些行不参与重复统计；不勾 = 全部行参与；胆拖后列出所有 ≥10 倍行类型（如 6+1 ✖️10）可直接勾选</span><button class="pt-mini" data-ptall="E">全选</button><button class="pt-mini" data-ptnone="E">清空</button></div><div class="pt-chips"></div></div>
           <div class="inline" style="margin-top:6px"><span>不参与倍数</span><input type="text" id="eSkipMul" placeholder="如 3 或 3,5,51；留空=全部参与" style="flex:1"/><span class="hint">输入倍数（多个用逗号），✖️该倍数的行不参与统计；与不参与行类型可同时或单独用</span></div>
           <div class="tiers" id="tiersE" style="margin-top:6px"></div>
           <div class="tiers" id="tiersERed" style="margin-top:6px;display:none"></div>
@@ -933,6 +934,23 @@
             <button class="btn btn-outline" id="btnStartDigitsCancel">取消</button>
             <button class="btn btn-keep" id="btnStartDigitsKeep">⭐ 保留所选</button>
             <button class="btn btn-danger" id="btnStartDigitsDelete">❌ 删除所选</button>
+        </div>
+    </div>
+</div>
+<div class="modal-overlay" id="startKindCntModalOverlay">
+    <div class="modal-box">
+        <div class="modal-title">⭐ 开头种类数筛选</div>
+        <div class="note-box" style="margin-bottom:8px;">按组合内「不同开头」的个数筛选（开头=十位数：0开头01-09，1开头10-19，2开头20-29，3开头30-33）。如 01,11,23,25,30,33 含 0/1/2/3 共 4 种开头。可同时勾选多种。</div>
+        <div class="checkbox-group" id="startKindCntCheckboxes">
+            <label><input type="checkbox" class="skc" value="1">1 种开头</label>
+            <label><input type="checkbox" class="skc" value="2">2 种开头</label>
+            <label><input type="checkbox" class="skc" value="3">3 种开头</label>
+            <label><input type="checkbox" class="skc" value="4">4 种开头</label>
+        </div>
+        <div class="modal-buttons">
+            <button class="btn btn-outline" id="btnStartKindCntCancel">取消</button>
+            <button class="btn btn-keep" id="btnStartKindCntKeep">⭐ 保留所选</button>
+            <button class="btn btn-danger" id="btnStartKindCntDelete">❌ 删除所选</button>
         </div>
     </div>
 </div>
@@ -5296,8 +5314,9 @@ function buildRowLabel(row) {
 
 function buildSortKey(row) {
     var bc = row.blues === 'ALL' ? 16 : row.blues.length;
-    if (row.isDT) return [row.dan.length + row.tuo.length, bc];
-    return [row.reds.length, bc];
+    // 普通复式在前；胆拖在后，按胆数由少到多（1胆→2胆→3胆→4胆）
+    if (row.isDT) return [1, row.dan.length, row.dan.length + row.tuo.length, bc];
+    return [0, row.reds.length, bc];
 }
 function compareRows(a, b) {
     var ka = buildSortKey(a), kb = buildSortKey(b);
@@ -5313,9 +5332,9 @@ function buildRowTypeKey(row) {
 }
 // 从行类型 key 解析红球总数，用于“红球由少到多”排序
 function typeKeyRedCount(key){
-    var m=/^F_(\d+)_/.exec(key); if(m) return parseInt(m[1],10);
-    m=/^DT_(\d+)_(\d+)_/.exec(key); if(m) return parseInt(m[1],10)+parseInt(m[2],10);
-    return 999;
+    var m=/^F_(\d+)_/.exec(key); if(m) return parseInt(m[1],10)*10; // 复式在前：60,70,...
+    m=/^DT_(\d+)_(\d+)_/.exec(key); if(m) return 10000+parseInt(m[1],10)*100+parseInt(m[2],10); // 胆拖在后，按胆数
+    return 99999;
 }
 
 // ==================== 行类型统计 ====================
@@ -8302,6 +8321,87 @@ function exportXLSX2() {
     step(0);
 }
 
+
+// ==================== 模式1 导出红球 Excel ====================
+function exportRed1() {
+    if (busy) return alert('处理中');
+    if (!redCount) return alert('无组合');
+    if (typeof XLSX === 'undefined') return alert('Excel 库未加载，请联网后重试');
+    var startTime = Date.now();
+    busy = true;
+    var btn = document.getElementById('btnExport');
+    if (btn) { btn.disabled = true; btn.textContent = '收集中...'; }
+    setStatus('模式1 导出红球中...');
+    showProgress(0); showGlobalCancel();
+    globalAbortFlag = false;
+    var result = [], done = 0, BATCH = 60000;
+    function step(start) {
+        if (globalAbortFlag) { finishOp(startTime); log('⏹️ 已取消导出'); return; }
+        try {
+            var end = Math.min(start + BATCH, RED_TOTAL);
+            for (var i = start; i < end; i++) {
+                if (!redAlive[i]) continue;
+                var nums = unmask(masksLow[i], masksHigh[i]);
+                var comboStr = nums.map(function(n){ return String(n).padStart(2,'0'); }).join(',');
+                var oe = countOddEven(nums);
+                result.push({
+                    combo: comboStr,
+                    sum: calcSum(nums),
+                    oe: oe.odd + '奇' + oe.even + '偶',
+                    zp: getZonePattern(nums),
+                    isSeq3: hasSeq(nums,3) ? '是' : '否',
+                    isGap3: hasGap(nums,3) ? '是' : '否',
+                    isArith3: hasArith3(nums) ? '是' : '否',
+                    isDiff3Same: hasDiff3Same(nums) ? '是' : '否',
+                    isTail3: hasSameTail3(nums) ? '是' : '否',
+                    isTail2Group: hasSameTail2Groups(nums) ? '是' : '否'
+                });
+            }
+            done = end;
+            showProgress(Math.round(done / RED_TOTAL * 100));
+            if (done < RED_TOTAL) setTimeout(function(){ step(done); }, 5);
+            else setTimeout(function(){
+                try {
+                    var wb = XLSX.utils.book_new();
+                    var headers = ['红球','和值','奇偶比','区间比','3连号','3隔号','等差3+','相邻差3同','同尾数≥3个','同尾数组数≥2组'];
+                    // 分批写到多个 sheet（单个 sheet 超过约 100 万单元格会触发 SheetJS "Too many properties" 错误）
+                    var ROWS_PER_SHEET = 80000;
+                    var totalSheets = Math.max(1, Math.ceil(result.length / ROWS_PER_SHEET));
+                    for (var sh = 0; sh < totalSheets; sh++) {
+                        var sheetData = [headers];
+                        var s0 = sh * ROWS_PER_SHEET, s1 = Math.min(s0 + ROWS_PER_SHEET, result.length);
+                        for (var i = s0; i < s1; i++) {
+                            var r = result[i];
+                            sheetData.push([r.combo, r.sum, r.oe, r.zp, r.isSeq3, r.isGap3, r.isArith3, r.isDiff3Same, r.isTail3, r.isTail2Group]);
+                        }
+                        var ws = XLSX.utils.aoa_to_sheet(sheetData);
+                        ws['!cols'] = [{wch:22},{wch:8},{wch:12},{wch:10},{wch:8},{wch:8},{wch:8},{wch:12},{wch:14},{wch:16}];
+                        XLSX.utils.book_append_sheet(wb, ws, '红球组合' + (totalSheets > 1 ? (sh+1) : ''));
+                    }
+                    // 红球频率统计
+                    var cntArr = new Array(34).fill(0);
+                    for (var i = 0; i < result.length; i++) {
+                        var ns = result[i].combo.split(',').map(Number);
+                        for (var j = 0; j < ns.length; j++) cntArr[ns[j]]++;
+                    }
+                    var st = []; for (var i = 1; i <= 33; i++) st.push({n:i, c:cntArr[i]});
+                    st.sort(function(a,b){ return b.c - a.c; });
+                    var statData = [['红球','次数','占比']];
+                    for (var i = 0; i < st.length; i++) statData.push([String(st[i].n).padStart(2,'0'), st[i].c, (st[i].c/(result.length*6)*100).toFixed(2)+'%']);
+                    var ws2 = XLSX.utils.aoa_to_sheet(statData);
+                    XLSX.utils.book_append_sheet(wb, ws2, '红球统计');
+                    XLSX.writeFile(wb, '模式1红球_' + result.length + '注_' + new Date().toISOString().slice(0,10) + '.xlsx');
+                    log('📥 模式1红球导出 ' + result.length.toLocaleString() + ' 注');
+                    var hint = document.getElementById('exportHint');
+                    if (hint) hint.textContent = '✅ 已导出 ' + result.length.toLocaleString() + ' 注';
+                } catch (e) { alert('导出失败：' + e.message); }
+                finishOp(startTime);
+            }, 50);
+        } catch (e) { log('❌ 导出出错：' + e.message); finishOp(startTime); }
+    }
+    step(0);
+}
+
 // ==================== 模式2 奖金计算与导出 ====================
 function prizeExport2() {
     if (busy) return alert('处理中');
@@ -8713,6 +8813,29 @@ function applyStartDigits1(action) {
         });
     }
     closeStartDigitsModal();
+}
+
+function openStartKindCntModal(){ document.getElementById('startKindCntModalOverlay').style.display='flex'; }
+function closeStartKindCntModal(){ document.getElementById('startKindCntModalOverlay').style.display='none'; }
+function applyStartKindCnt1(action){
+    var cbs = document.querySelectorAll('#startKindCntCheckboxes .skc:checked');
+    if(!cbs.length) return alert('请至少勾选一种开头种类数');
+    var kinds = new Set();
+    cbs.forEach(function(cb){ kinds.add(parseInt(cb.value)); });
+    var kindStr = Array.from(kinds).sort(function(a,b){return a-b;}).join(',');
+    function kindCount(arr){
+        var h = new Set();
+        for(var i=0;i<arr.length;i++) h.add(Math.floor(arr[i]/10));
+        return h.size;
+    }
+    if(action==='keep'){
+        if(!confirm('只保留含 ['+kindStr+'] 种开头的组合？')) return;
+        applyKeepFilter1('保留开头种类['+kindStr+']', function(arr){ return kinds.has(kindCount(arr)); });
+    }else{
+        if(!confirm('删除含 ['+kindStr+'] 种开头的组合？')) return;
+        applyCustomFilter1('删除开头种类['+kindStr+']', function(arr){ return kinds.has(kindCount(arr)); });
+    }
+    closeStartKindCntModal();
 }
 
 function openTailSameModal() { document.getElementById('tailSameModalOverlay').style.display = 'flex'; }
@@ -9220,6 +9343,10 @@ function init() {
         document.getElementById('btnExcludeMulti').addEventListener('click', function(){ document.getElementById('multiModalTextarea').value = ''; document.getElementById('multiModalOverlay').style.display = 'flex'; });
         document.getElementById('btnExcludeMultiHit').addEventListener('click', function(){ document.getElementById('multiHitModalTextarea').value = ''; document.querySelectorAll('#multiHitCheckboxes input').forEach(function(cb){ cb.checked = false; }); document.getElementById('multiHitModalOverlay').style.display = 'flex'; });
         document.getElementById('btnKeepStartDigits').addEventListener('click', openStartDigitsModal);
+        document.getElementById('btnStartKindCnt').addEventListener('click', openStartKindCntModal);
+        document.getElementById('btnStartKindCntCancel').addEventListener('click', closeStartKindCntModal);
+        document.getElementById('btnStartKindCntKeep').addEventListener('click', function(){ applyStartKindCnt1('keep'); });
+        document.getElementById('btnStartKindCntDelete').addEventListener('click', function(){ applyStartKindCnt1('delete'); });
         document.getElementById('btnKeepTailSameCount').addEventListener('click', openTailSameModal);
         document.getElementById('btnPairRankExclude').addEventListener('click', function(){
             var input = prompt('请输入排名区间（如 20-50）：', '20-50');
@@ -9267,9 +9394,7 @@ function init() {
         document.getElementById('btnRankQuery').addEventListener('click', function(){ document.getElementById('rankInput').value = ''; document.getElementById('rankResult').style.display = 'none'; document.getElementById('rankModalOverlay').style.display = 'flex'; });
         document.getElementById('btnRankCancel').addEventListener('click', function(){ document.getElementById('rankModalOverlay').style.display = 'none'; });
         document.getElementById('btnRankConfirm').addEventListener('click', queryRank1);
-        document.getElementById('btnExport').addEventListener('click', function(){
-            alert('模式1 导出：' + redCount + ' 组（简化版）');
-        });
+        document.getElementById('btnExport').addEventListener('click', exportRed1);
         document.getElementById('btnPrizeExport').addEventListener('click', function(){
             alert('模式1 奖金导出：' + redCount + ' 组（简化版）');
         });
@@ -9605,7 +9730,12 @@ const EXCLUDE_PANELS = ['D','H','E'];
 function panelWorkLines(key){
   const set = panelTypes[key];
   if (!set || set.size === 0) return lines.slice();
-  if (EXCLUDE_PANELS.indexOf(key) >= 0) return lines.filter(L => !set.has(L.typeKey));
+  if (EXCLUDE_PANELS.indexOf(key) >= 0) return lines.filter(L => {
+    if (set.has(L.typeKey)) return false;
+    const m = (L.mult && L.mult > 0) ? L.mult : 1;
+    if (set.has('MUL:' + L.typeKey + ':' + m)) return false;
+    return true;
+  });
   return lines.filter(L => set.has(L.typeKey));
 }
 
@@ -10506,6 +10636,22 @@ function renderChips() {
 
 /* R5：渲染各面板独立行类型勾选区 */
 function renderPanelTypeBoxes(){
+  function addChip(chips, key, chipKey, label, lineCount){
+    const on = panelTypes[key].has(chipKey);
+    const el = document.createElement('span');
+    el.className = 'pt-chip' + (on ? ' on' : '');
+    el.innerHTML = label + '<i>' + fmt(lineCount) + '行</i>';
+    el.title = (EXCLUDE_PANELS.indexOf(key)>=0)
+      ? (on ? '点击取消「不参与」' : '点击设为「不参与」')
+      : (on ? '点击取消参与' : '点击设为参与');
+    el.addEventListener('click', () => {
+      if (panelTypes[key].has(chipKey)) panelTypes[key].delete(chipKey); else panelTypes[key].add(chipKey);
+      renderPanelTypeBoxes();
+      refreshPreviews();
+      refreshInfo();
+    });
+    chips.appendChild(el);
+  }
   for (const key of PANEL_KEYS){
     const box = $('#pt'+key);
     if (!box) continue;
@@ -10513,21 +10659,27 @@ function renderPanelTypeBoxes(){
     if (!chips) continue;
     chips.innerHTML = '';
     if (!typeArr.length){ chips.innerHTML = '<span class="hint">尚未录入数据</span>'; continue; }
-    for (const t of typeArr){
-      const on = panelTypes[key].has(t.key);
-      const el = document.createElement('span');
-      el.className = 'pt-chip' + (on ? ' on' : '');
-      el.innerHTML = `${t.label}<i>${fmt(t.lines.length)}行</i>`;
-      el.title = (EXCLUDE_PANELS.indexOf(key)>=0)
-        ? (on ? '点击取消「不参与」' : '点击设为「不参与」')
-        : (on ? '点击取消参与' : '点击设为参与');
-      el.addEventListener('click', () => {
-        if (panelTypes[key].has(t.key)) panelTypes[key].delete(t.key); else panelTypes[key].add(t.key);
-        renderPanelTypeBoxes();
-        refreshPreviews();
-        refreshInfo();
-      });
-      chips.appendChild(el);
+    for (const t of typeArr) addChip(chips, key, t.key, t.label, t.lines.length);
+    /* E 面板：胆拖等常规行类型之后，追加所有 ≥10 倍的行类型（6+1 ✖️10、6+1 ✖️22…），勾选=不参与 */
+    if (key === 'E'){
+      const seen = new Set(), mulGroups = [];
+      for (const t of typeArr){
+        const byMul = new Map();
+        for (const L of t.lines){
+          const m = (L.mult && L.mult > 0) ? L.mult : 1;
+          if (m < 10) continue;
+          byMul.set(m, (byMul.get(m)||0) + 1);
+        }
+        byMul.forEach((c, m) => {
+          const ck = 'MUL:' + t.key + ':' + m;
+          if (seen.has(ck)) return;
+          seen.add(ck);
+          mulGroups.push({ ck: ck, label: t.label + ' ✖️' + m, cnt: c,
+            sort: (t.danSize>0?1000:0) + t.poolSize + (t.danSize>0 ? t.danSize/100 : 0) });
+        });
+      }
+      mulGroups.sort((a,b)=> a.sort-b.sort || a.label.localeCompare(b.label));
+      for (const g of mulGroups) addChip(chips, key, g.ck, g.label, g.cnt);
     }
   }
 }
