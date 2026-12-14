@@ -96,6 +96,8 @@
         .log { max-height: 100px; overflow-y: auto; font-size: 11px; color: #555; background: #f9fafb; border-radius: 10px; padding: 6px 10px; margin-top: 4px; }
         .progress-wrap { height: 5px; background: #eee; border-radius: 3px; margin: 4px 0; overflow: hidden; display: none; }
         .progress-bar { height: 100%; background: var(--primary); width: 0%; }
+        /* 全局固定条状进度：计算时永远固定在屏幕最顶部，滚动也可见 */
+        .global-progress { position: fixed; top: 0; left: 0; right: 0; height: 8px; background: #e5e9f2; z-index: 100000; box-shadow: 0 1px 6px rgba(31,41,55,.25); }
         .flex-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .tag { font-size: 11px; color: #999; }
         hr { margin: 10px 0; border-color: #eee; }
@@ -122,6 +124,14 @@
         .zone-exclude-row .zone-name { font-weight: 600; font-size: 13px; margin-right: 8px; min-width: 70px; display: inline-block; }
         .checkbox-group { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; }
         .checkbox-group label { display: flex; align-items: center; gap: 4px; font-size: 14px; cursor: pointer; }
+        .hist-type-inline { margin-top:10px; border:1px solid #d7e3ff; border-radius:12px; padding:10px; background:#f8faff; }
+        .hist-type-typerow { display:flex; align-items:center; gap:6px; padding:4px 6px; border-bottom:1px solid #eef1f8; font-size:12px; cursor:pointer; }
+        .hist-type-typerow:hover { background:#eef4ff; }
+        .trc-tier-rows { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:6px; }
+        .trc-tier-row { display:flex; align-items:center; gap:5px; padding:6px 8px; border:1px solid #e6eaf2; border-radius:8px; background:#f8faff; font-size:12px; flex-wrap:wrap; }
+        .trc-tier-row input[type=number] { width:52px; padding:3px 4px; font-size:12px; }
+        .trc-type-row { display:flex; align-items:center; gap:8px; padding:4px 6px; border-bottom:1px solid #eef1f8; font-size:12px; cursor:pointer; }
+        .trc-type-row:hover { background:#eef4ff; }
         .match-result-area { max-height: 600px; overflow-y: auto; margin-top: 10px; }
         .match-group { background: #f8f9fa; border: 1px solid #e0e5ec; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
         .match-group-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #e74c3c; }
@@ -212,6 +222,7 @@
     </style>
 </head>
 <body>
+<div id="globalProgress" class="global-progress" style="display:none"><div id="globalProgressFill" style="height:100%;width:0%;background:linear-gradient(90deg,#4f8cff,#2f6fe4);transition:width .12s linear;"></div><span id="globalProgressText" style="position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;font-size:11px;padding:2px 10px;border-radius:0 0 8px 8px;white-space:nowrap;"></span></div>
 <div id="__x2ParentToast" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;max-width:88vw;padding:10px 14px;border-radius:10px;background:#1f2937;color:#fff;font-size:13px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.18);display:none;"></div>
 <noscript>
     <div style="max-width:1200px;margin:10px auto;padding:12px 14px;border:1.5px solid #fed7aa;background:#fff7ed;border-radius:12px;color:#9a3412;font-size:13px;line-height:1.6;">
@@ -296,7 +307,49 @@
                 </div>
                 <div id="resultGroups"></div>
             </div>
+            <!-- 统计全部历史：应用内嵌行类型面板（原弹框改为此处显示） -->
+            <div id="histTypeInline" class="hist-type-inline" style="display:none;">
+                <div class="group-header"><b>📊 统计全部历史 · 行类型</b><span class="tag" id="histTypeInlineSummary"></span>
+                    <button class="btn btn-outline btn-sm" id="btnHistTypeInlineHide">收起</button></div>
+                <div class="note-box" style="margin-bottom:6px;">列出全部历史行类型（按红球由少到多排列，标注行数）。勾选命中档位后执行「删除命中」或「保留命中」；<b>勾选的行类型 = 不参与，不勾选任何行类型 = 全部行参与</b>。</div>
+                <div id="histTypeInlineTier" class="checkbox-group" style="margin-bottom:6px;">
+                    <label><input type="checkbox" class="hti-tier" value="0">中0个</label>
+                    <label><input type="checkbox" class="hti-tier" value="1">中1个</label>
+                    <label><input type="checkbox" class="hti-tier" value="2">中2个</label>
+                    <label><input type="checkbox" class="hti-tier" value="3">中3个</label>
+                    <label><input type="checkbox" class="hti-tier" value="4">中4个</label>
+                    <label><input type="checkbox" class="hti-tier" value="5">中5个</label>
+                    <label><input type="checkbox" class="hti-tier" value="6">中6个</label>
+                </div>
+                <div id="histTypeInlineList" style="max-height:40vh;overflow-y:auto;border:1px solid #e3e6ef;border-radius:6px;padding:6px;"></div>
+                <div class="modal-buttons">
+                    <button class="btn btn-outline btn-sm" id="btnHistTypeInlineAll">全选(均不参与)</button>
+                    <button class="btn btn-outline btn-sm" id="btnHistTypeInlineNone">清空(全部参与)</button>
+                    <button class="btn btn-danger" id="btnHistTypeInlineDelete">删除命中</button>
+                    <button class="btn btn-keep" id="btnHistTypeInlineKeep">保留命中</button>
+                </div>
+            </div>
             <div class="log" id="logArea"><div>系统就绪</div></div>
+        </div>
+
+        <!-- 按命中个数的行数范围筛选（新增） -->
+        <div class="card" id="tierRowCountCard">
+            <b>模式1 🎯 按命中个数的行数范围（保留）</b>
+            <div class="note-box" style="margin-top:6px;">对每个勾选的命中档位，统计“参与行中命中该档位的行数”，要求落在你填写的行数范围内；所有勾选档位同时满足才保留该组合。一行只算最高命中档（如 7红中4个只算中4）。<b>勾选的行类型 = 不参与，不勾选任何行类型 = 全部行参与</b>。提示：一行只算最高命中档，若参与行中命中某档的行数本就很少，排除数量自然较少。</div>
+            <div id="trcTierRows" class="trc-tier-rows" style="margin:8px 0;"></div>
+            <div class="flex-row" style="margin:6px 0;">
+                <button class="btn btn-outline btn-sm" id="btnTrcAllTiers">勾选全部档位</button>
+                <button class="btn btn-outline btn-sm" id="btnTrcClearTiers">清空档位</button>
+                <span class="tag" id="trcTierHint">未勾选档位</span>
+            </div>
+            <div class="group-header" style="margin-top:8px;"><b>参与的行类型</b>
+                <button class="btn btn-outline btn-sm" id="btnTrcTypeAll">全选(均不参与)</button>
+                <button class="btn btn-outline btn-sm" id="btnTrcTypeNone">清空(全部参与)</button></div>
+            <div id="trcTypeList" style="max-height:26vh;overflow-y:auto;border:1px solid #e3e6ef;border-radius:6px;padding:6px;"></div>
+            <div class="flex-row" style="margin-top:8px;">
+                <button class="btn btn-keep" id="btnTrcApply" style="flex:1;">✅ 应用保留（满足行数范围）</button>
+            </div>
+            <div class="note-box" id="trcResult" style="margin-top:6px;"></div>
         </div>
 
         <!-- 数字过滤 -->
@@ -5243,7 +5296,7 @@ function buildRowLabel(row) {
 
 function buildSortKey(row) {
     var bc = row.blues === 'ALL' ? 16 : row.blues.length;
-    if (row.isDT) return [1000 + row.dan.length * 100 + row.tuo.length, bc];
+    if (row.isDT) return [row.dan.length + row.tuo.length, bc];
     return [row.reds.length, bc];
 }
 function compareRows(a, b) {
@@ -5257,6 +5310,12 @@ function buildRowTypeKey(row) {
     var bc = row.blues === 'ALL' ? 'ALL' : row.blues.join('_');
     if (row.isDT) return 'DT_' + row.dan.length + '_' + row.tuo.length + '_' + bc;
     return 'F_' + row.reds.length + '_' + bc;
+}
+// 从行类型 key 解析红球总数，用于“红球由少到多”排序
+function typeKeyRedCount(key){
+    var m=/^F_(\d+)_/.exec(key); if(m) return parseInt(m[1],10);
+    m=/^DT_(\d+)_(\d+)_/.exec(key); if(m) return parseInt(m[1],10)+parseInt(m[2],10);
+    return 999;
 }
 
 // ==================== 行类型统计 ====================
@@ -5388,10 +5447,14 @@ function showProgress(pct) {
     var w = document.getElementById('progressWrap'), b = document.getElementById('progressBar');
     if (w) w.style.display = 'block';
     if (b) b.style.width = pct + '%';
+    var gp=document.getElementById('globalProgress'); if(gp) gp.style.display='block';
+    var gpf=document.getElementById('globalProgressFill'); if(gpf) gpf.style.width=pct+'%';
+    var gpt=document.getElementById('globalProgressText'); if(gpt) gpt.textContent='计算中 '+pct+'%';
 }
 function hideProgress() {
     var w = document.getElementById('progressWrap');
     if (w) w.style.display = 'none';
+    var gp=document.getElementById('globalProgress'); if(gp) gp.style.display='none';
 }
 function showGlobalCancel() {
     var b = document.getElementById('btnGlobalCancel');
@@ -6485,6 +6548,268 @@ function buildHitRemoveSet(condMasks, opts) {
 }
 
 var HIST_ROWS_CACHE = [];
+// ===== 统计全部历史：应用内嵌行类型面板（替代原弹框） =====
+function renderHistTypeInline(){
+    // 用与弹框一致的数据源 HISTORY_LINES，按“行类型”归类（6红+蓝球个数 等）
+    var rows = isFixed ? fixedRows : (currentRows && currentRows.length ? currentRows : null);
+    var typeMap = new Map();
+    function addRow(row){
+        var key;
+        if (row.isDT) key = 'DT_'+row.dan.length+'_'+row.tuo.length+'_'+(row.blues==='ALL'?'ALL':row.blues.length+'蓝');
+        else key = 'F_'+row.reds.length+'_'+(row.blues==='ALL'?'ALL':row.blues.length+'蓝');
+        if (!typeMap.has(key)) typeMap.set(key,{key:key,count:0,bets:0,label:buildRowLabel(row)});
+        var g=typeMap.get(key); g.count++; g.bets+=calcRowBetCount(row);
+    }
+    if (rows && rows.length) { for (var i=0;i<rows.length;i++) addRow(rows[i]); }
+    else {
+        // 使用内置历史（均为 6红 单式，无蓝球 -> 6红+全部）
+        for (var i=0;i<HISTORY_LINES.length;i++){
+            var a=HISTORY_LINES[i].split(',').map(function(x){return parseInt(x,10);}).filter(function(n){return n>=1&&n<=33;});
+            if (a.length===6) addRow({isDT:false,reds:a,blues:'ALL',multiple:1});
+        }
+    }
+    var list = Array.from(typeMap.values());
+    // 用 compareRows 风格排序：按注数从大到小
+    list.sort(function(a,b){ return typeKeyRedCount(a.key)-typeKeyRedCount(b.key) || b.bets-a.bets; });
+    var html='';
+    for (var j=0;j<list.length;j++){
+        var g=list[j];
+        html += '<label class="hist-type-typerow"><input type="checkbox" class="hti-type" data-key="'+g.key+'">'
+              +  '<span style="font-family:Consolas,monospace;min-width:110px;">'+g.label+'</span>'
+              +  '<span style="color:#888;">'+g.count+' 行</span>'
+              +  '<span style="color:#888;">'+g.bets.toLocaleString()+' 注</span></label>';
+    }
+    document.getElementById('histTypeInlineList').innerHTML = html || '<div class="hint">暂无历史行</div>';
+    document.getElementById('histTypeInlineSummary').textContent = '共 '+list.length+' 类，'+(rows&&rows.length?rows.length:HISTORY_LINES.length)+' 行';
+    document.getElementById('histTypeInline').style.display='block';
+}
+
+function applyHistTypeInline(action){
+    var cbs = Array.prototype.slice.call(document.querySelectorAll('.hti-type'));
+    var skipKeys = {}; cbs.forEach(function(cb){ if(cb.checked) skipKeys[cb.getAttribute('data-key')]=1; }); // 勾选=不参与
+    var useAll = Object.keys(skipKeys).length===0; // 不勾选 = 全部行参与
+    var rows = isFixed ? fixedRows : (currentRows && currentRows.length ? currentRows : null);
+    var useRows = [];
+    if (rows && rows.length){
+        for (var i=0;i<rows.length;i++){
+            var row=rows[i], key;
+            if (row.isDT) key='DT_'+row.dan.length+'_'+row.tuo.length+'_'+(row.blues==='ALL'?'ALL':row.blues.length+'蓝');
+            else key='F_'+row.reds.length+'_'+(row.blues==='ALL'?'ALL':row.blues.length+'蓝');
+            if (!skipKeys[key]) useRows.push(row);
+        }
+    } else {
+        for (var i=0;i<HISTORY_LINES.length;i++){
+            if (skipKeys['F_6_ALL']) break;
+            var a=HISTORY_LINES[i].split(',').map(function(x){return parseInt(x,10);}).filter(function(n){return n>=1&&n<=33;});
+            if (a.length===6) useRows.push({isDT:false,reds:a,blues:'ALL',multiple:1});
+        }
+    }
+    if (!useRows.length) return alert('暂无历史行');
+    var names = ['zero','one','two','three','four','five','six'];
+    var opts = {zero:false,one:false,two:false,three:false,four:false,five:false,six:false};
+    document.querySelectorAll('#histTypeInlineTier .hti-tier:checked').forEach(function(cb){
+        var nm=names[parseInt(cb.value,10)]; if(nm) opts[nm]=true;
+    });
+    if (!opts.zero&&!opts.one&&!opts.two&&!opts.three&&!opts.four&&!opts.five&&!opts.six)
+        return alert('请至少勾选一个命中档位');
+    var uniq=[], seen={};
+    for (var i=0;i<useRows.length;i++){
+        var bets=expandRowToBets(useRows[i]);
+        for (var k=0;k<bets.length;k++){
+            var m=maskFrom(bets[k].reds), key=m.l*2+'_'+m.h;
+            if (!seen[key]){ seen[key]=1; uniq.push(m); }
+        }
+    }
+    var label=(action==='keep'?'保留':'删除')+'历史行类型命中('+(useAll?'全部行':'排除'+Object.keys(skipKeys).length+'类')+')';
+    currentUndoRecord = makeUndoRecord();
+    busy=true; setStatus(label+'...'); showProgress(0); showGlobalCancel(); globalAbortFlag=false;
+    if (action==='delete'){
+        doFilter1(uniq,opts).then(function(removed){
+            pushUndoRecord(currentUndoRecord); currentUndoRecord=null;
+            log('✅ '+label+'：移除 '+removed.toLocaleString()+' 组红球，模式1剩 '+redCount.toLocaleString());
+            finishOp();
+        });
+    } else {
+        buildHitRemoveSet(uniq,opts).then(function(removeSet){
+            var removed=0;
+            for (var idx=0;idx<RED_TOTAL;idx++){ if(redAlive[idx]&&!removeSet.has(idx)){killRedIdx(idx);removed++;} }
+            updateStatus(); rebuildLineTypes();
+            pushUndoRecord(currentUndoRecord); currentUndoRecord=null;
+            log('✅ '+label+'：移除 '+removed.toLocaleString()+' 组，模式1剩 '+redCount.toLocaleString());
+            finishOp();
+        });
+    }
+}
+
+// ===== 模式1：按命中个数的行数范围筛选（保留满足的组合） =====
+function trcBuildTierRows(){
+    var box=document.getElementById('trcTierRows');
+    var html='';
+    for (var k=0;k<=5;k++){
+        html += '<label class="trc-tier-row">'
+              +   '<input type="checkbox" class="trc-tier-cb" data-k="'+k+'">'
+              +   '<b>中'+k+'个</b>'
+              +   '<span>行数</span><input type="number" class="trc-min" min="0" value="0">'
+              +   '<span>~</span><input type="number" class="trc-max" min="0" value="6">'
+              +  '</label>';
+    }
+    box.innerHTML=html;
+}
+
+function trcRowTypeKey(row){
+    if (row.isDT) return 'DT_'+row.dan.length+'_'+row.tuo.length+'_'+(row.blues==='ALL'?'ALL':row.blues.length+'蓝');
+    return 'F_'+row.reds.length+'_'+(row.blues==='ALL'?'ALL':row.blues.length+'蓝');
+}
+
+function trcGetRows(){
+    var rows = isFixed ? fixedRows : (currentRows && currentRows.length ? currentRows : historyRows);
+    if (!rows || !rows.length) {
+        // 回退到内置历史（6红单式）
+        rows=[];
+        for (var i=0;i<HISTORY_LINES.length;i++){
+            var a=HISTORY_LINES[i].split(',').map(function(x){return parseInt(x,10);}).filter(function(n){return n>=1&&n<=33;});
+            if (a.length===6) rows.push({isDT:false,reds:a,blues:'ALL',multiple:1});
+        }
+    }
+    return rows;
+}
+
+function renderTrcTypeList(){
+    var rows=trcGetRows();
+    var map=new Map();
+    for (var i=0;i<rows.length;i++){
+        var row=rows[i], key=trcRowTypeKey(row);
+        if (!map.has(key)) map.set(key,{key:key,label:buildRowLabel(row),count:0,bets:0});
+        var g=map.get(key); g.count++; g.bets+=calcRowBetCount(row);
+    }
+    var list=Array.from(map.values()).sort(function(a,b){return typeKeyRedCount(a.key)-typeKeyRedCount(b.key) || b.bets-a.bets;});
+    var html='';
+    for (var j=0;j<list.length;j++){
+        var g=list[j];
+        html += '<label class="trc-type-row"><input type="checkbox" class="trc-type-cb" data-key="'+g.key+'">'
+              +  '<span style="font-family:Consolas,monospace;min-width:110px;">'+g.label+'</span>'
+              +  '<span style="color:#888;">'+g.count+' 行</span><span style="color:#888;">'+g.bets.toLocaleString()+' 注</span></label>';
+    }
+    document.getElementById('trcTypeList').innerHTML = html || '<div class="hint">暂无行</div>';
+}
+
+function trcRefreshHint(){
+    var n=document.querySelectorAll('#trcTierRows .trc-tier-cb:checked').length;
+    document.getElementById('trcTierHint').textContent = n ? ('已勾选 '+n+' 个档位') : '未勾选档位';
+}
+
+// 单行对候选(lo,hi掩码)的“最高命中档位”(0..6)：一行只算最高档
+function trcRowMaxHit(row, candLo, candHi){
+    if (!row.isDT){
+        var mLo=0,mHi=0;
+        for (var i=0;i<row.reds.length;i++){
+            var n=row.reds[i];
+            if (n<=32) mLo |= (1<<(n-1)); else if (n===33) mHi |= 1;
+        }
+        var m = popcount32(mLo & candLo) + popcount32(mHi & candHi);
+        return m>6?6:m;
+    }
+    // 胆拖：dan 必中；tuo 选 need 个，取命中最大
+    var dLo=0,dHi=0,tLo=0,tHi=0,i,n;
+    for (i=0;i<row.dan.length;i++){ n=row.dan[i]; if(n<=32) dLo|=(1<<(n-1)); else if(n===33) dHi|=1; }
+    for (i=0;i<row.tuo.length;i++){ n=row.tuo[i]; if(n<=32) tLo|=(1<<(n-1)); else if(n===33) tHi|=1; }
+    var danHit = popcount32(dLo & candLo) + popcount32(dHi & candHi);
+    var tuoHit = popcount32(tLo & candLo) + popcount32(tHi & candHi);
+    var need = 6 - row.dan.length;
+    return danHit + Math.min(tuoHit, need);
+}
+
+function applyTrcKeep(){
+    if (busy) return alert('处理中');
+    if (!redCount) return alert('无剩余');
+    // 读取勾选档位及行数范围
+    var specs=[];
+    document.querySelectorAll('#trcTierRows .trc-tier-cb').forEach(function(cb){
+        if (!cb.checked) return;
+        var row=cb.closest('.trc-tier-row');
+        var k=parseInt(cb.getAttribute('data-k'),10);
+        var mn=parseInt(row.querySelector('.trc-min').value,10);
+        var mx=parseInt(row.querySelector('.trc-max').value,10);
+        if (isNaN(mn)||isNaN(mx)||mn<0||mx<mn||mn>99||mx>99) { /* 交由下方校验 */ }
+        specs.push({k:k,min:isNaN(mn)?0:mn,max:isNaN(mx)?99:mx});
+    });
+    if (!specs.length) return alert('请至少勾选一个命中档位');
+    for (var s=0;s<specs.length;s++) if (specs[s].min>specs[s].max) return alert('中'+specs[s].k+'个的行数范围无效（下限不能大于上限）');
+
+    // 读取参与行类型：不勾选任何类型 = 全部参与
+    var cbs=Array.prototype.slice.call(document.querySelectorAll('.trc-type-cb'));
+    var skip=new Set();
+    cbs.forEach(function(cb){ if(cb.checked) skip.add(cb.getAttribute('data-key')); }); // 勾选=不参与
+    var rows=trcGetRows();
+    var useRows=[];
+    for (var i=0;i<rows.length;i++){
+        var key=trcRowTypeKey(rows[i]);
+        if (!skip.has(key)) useRows.push(rows[i]);
+    }
+    if (!useRows.length) return alert('参与的行数为 0（检查行类型勾选）');
+
+    // 预编译参与行的红球掩码（避免内层循环反复解析号码）
+    var compRows=[];
+    for (var ci=0; ci<useRows.length; ci++){
+        var row=useRows[ci], cLo=0,cHi=0;
+        if (!row.isDT){
+            for (var q=0;q<row.reds.length;q++){ var n=row.reds[q]; if(n<=32)cLo|=(1<<(n-1)); else if(n===33)cHi|=1; }
+            compRows.push({dt:false, lo:cLo>>>0, hi:cHi>>>0});
+        } else {
+            var dLo=0,dHi=0,tLo=0,tHi=0,q2,n2;
+            for (q2=0;q2<row.dan.length;q2++){ n2=row.dan[q2]; if(n2<=32)dLo|=(1<<(n2-1)); else if(n2===33)dHi|=1; }
+            for (q2=0;q2<row.tuo.length;q2++){ n2=row.tuo[q2]; if(n2<=32)tLo|=(1<<(n2-1)); else if(n2===33)tHi|=1; }
+            compRows.push({dt:true, dLo:dLo>>>0,dHi:dHi>>>0,tLo:tLo>>>0,tHi:tHi>>>0, need:6-row.dan.length});
+        }
+    }
+    currentUndoRecord=makeUndoRecord();
+    var startTime=Date.now();
+    busy=true; setStatus('按命中行数范围筛选中...'); showProgress(0); showGlobalCancel(); globalAbortFlag=false;
+    var removed=0, done=0, BATCH=20000;
+    function step(start){
+        if (globalAbortFlag){ finishOp(startTime); pushUndoRecord(currentUndoRecord); currentUndoRecord=null; log('⏹️ 已取消'); return; }
+        try {
+            var end=Math.min(start+BATCH, RED_TOTAL);
+            for (var idx=start; idx<end; idx++){
+                if (!redAlive[idx]) continue;
+                var lo=masksLow[idx], hi=masksHigh[idx];
+                // 统计参与行的最高命中档位分布（用预编译掩码，纯位运算）
+                var dist=[0,0,0,0,0,0,0];
+                for (var r=0;r<compRows.length;r++){
+                    var cr=compRows[r], k;
+                    if (cr.dt){
+                        var dh=popcount32(cr.dLo&lo)+popcount32(cr.dHi&hi);
+                        var th=popcount32(cr.tLo&lo)+popcount32(cr.tHi&hi);
+                        k=dh+Math.min(th, cr.need);
+                    } else {
+                        var m=popcount32(cr.lo&lo)+popcount32(cr.hi&hi);
+                        k=m>6?6:m;
+                    }
+                    if (k>=0&&k<=6) dist[k]++;
+                }
+                var ok=true;
+                for (var sp=0; sp<specs.length; sp++){
+                    var v=dist[specs[sp].k];
+                    if (v<specs[sp].min || v>specs[sp].max){ ok=false; break; }
+                }
+                if (!ok){ killRedIdx(idx); removed++; }
+            }
+            done=end;
+            showProgress(Math.round(done/RED_TOTAL*100));
+            if (done<RED_TOTAL) setTimeout(function(){ step(done); }, 5);
+            else {
+                pushUndoRecord(currentUndoRecord); currentUndoRecord=null;
+                updateStatus(); rebuildLineTypes();
+                var desc=specs.map(function(x){return '中'+x.k+'个:'+x.min+'~'+x.max+'行';}).join('，');
+                document.getElementById('trcResult').textContent='✅ 已保留满足 ['+desc+'] 的组合：移除 '+removed.toLocaleString()+' 组，模式1剩 '+redCount.toLocaleString();
+                log('✅ 命中行数范围['+desc+']：移除 '+removed.toLocaleString()+' 组，模式1剩 '+redCount.toLocaleString());
+                finishOp(startTime);
+            }
+        } catch(e){ log('❌ 命中行数范围出错：'+e.message); currentUndoRecord=null; finishOp(startTime); }
+    }
+    step(0);
+}
+
 function openHistRowsModal(){
     var map = new Map();
     for (var i = 0; i < HISTORY_LINES.length; i++) {
@@ -8431,7 +8756,7 @@ function copyAllDigits() {
 function analyzeDuplicates1() {
     addToHistory1();
     // 统计全部历史后：弹出历史行勾选框（数据源为内置 HISTORY_LINES，始终可显示）。
-    try { openHistRowsModal(); } catch(e){ __x2SoftLog('打开历史行统计失败：' + e.message); }
+    try { renderHistTypeInline(); } catch(e){ __x2SoftLog('显示历史行类型面板失败：' + e.message); }
     if (!historyCombos.length) { __x2SoftLog('统计全部历史：输入框暂无新历史；已展示内置历史行'); return; }
     // 统计全部历史后：不弹界面，直接把模式1输入与累计历史同步到模式2。
     try {
@@ -8841,6 +9166,7 @@ function init() {
         // 模式1 输入时实时统计行数/注数（与模式2保持一致）
         document.getElementById('inputArea').addEventListener('input', function(){
             try { currentRows = parseAllLines(this.value); rebuildLineTypes(); } catch (e) {}
+            try { if (typeof renderTrcTypeList === 'function') renderTrcTypeList(); } catch (e) {}
         });
         document.getElementById('btnStats').addEventListener('click', analyzeDuplicates1);
         document.getElementById('btnResetAll').addEventListener('click', resetAll1);
@@ -8958,6 +9284,20 @@ function init() {
         document.getElementById('btnReleaseHistCancel').addEventListener('click', function(){ document.getElementById('releaseHistModalOverlay').style.display = 'none'; });
         document.getElementById('btnReleaseHistConfirm').addEventListener('click', releaseHistFromHistory);
         document.getElementById('btnHistRowsCancel').addEventListener('click', function(){ document.getElementById('histRowsModalOverlay').style.display = 'none'; });
+        document.getElementById('btnHistTypeInlineHide').addEventListener('click', function(){ document.getElementById('histTypeInline').style.display='none'; });
+        document.getElementById('btnHistTypeInlineAll').addEventListener('click', function(){ document.querySelectorAll('.hti-type').forEach(function(cb){cb.checked=true;}); });
+        document.getElementById('btnHistTypeInlineNone').addEventListener('click', function(){ document.querySelectorAll('.hti-type').forEach(function(cb){cb.checked=false;}); });
+        document.getElementById('btnHistTypeInlineDelete').addEventListener('click', function(){ applyHistTypeInline('delete'); });
+        document.getElementById('btnHistTypeInlineKeep').addEventListener('click', function(){ applyHistTypeInline('keep'); });
+        // 命中行数范围卡片
+        trcBuildTierRows();
+        document.querySelectorAll('#trcTierRows .trc-tier-cb').forEach(function(cb){ cb.addEventListener('change', trcRefreshHint); });
+        document.getElementById('btnTrcAllTiers').addEventListener('click', function(){ document.querySelectorAll('#trcTierRows .trc-tier-cb').forEach(function(cb){cb.checked=true;}); trcRefreshHint(); });
+        document.getElementById('btnTrcClearTiers').addEventListener('click', function(){ document.querySelectorAll('#trcTierRows .trc-tier-cb').forEach(function(cb){cb.checked=false;}); trcRefreshHint(); });
+        document.getElementById('btnTrcTypeAll').addEventListener('click', function(){ document.querySelectorAll('.trc-type-cb').forEach(function(cb){cb.checked=true;}); });
+        document.getElementById('btnTrcTypeNone').addEventListener('click', function(){ document.querySelectorAll('.trc-type-cb').forEach(function(cb){cb.checked=false;}); });
+        document.getElementById('btnTrcApply').addEventListener('click', applyTrcKeep);
+        renderTrcTypeList();
         document.getElementById('btnHistRowsAll').addEventListener('click', function(){ document.querySelectorAll('.hist-row-cb').forEach(function(cb){ cb.checked = true; }); });
         document.getElementById('btnHistRowsNone').addEventListener('click', function(){ document.querySelectorAll('.hist-row-cb').forEach(function(cb){ cb.checked = false; }); });
         document.getElementById('btnHistRowsDelete').addEventListener('click', function(){ applyHistRows('delete'); });
@@ -9735,12 +10075,17 @@ function showTask(text) {
   $('#taskFill').style.width = '0%';
   const tb = $('#taskBar'); tb.classList.add('show'); tb.style.display = 'flex';
   /* 不再 scrollIntoView：停留在用户当前操作位置 */
+  var gp=document.getElementById('globalProgress'); if(gp) gp.style.display='block';
+  var gpf=document.getElementById('globalProgressFill'); if(gpf) gpf.style.width='0%';
+  var gpt=document.getElementById('globalProgressText'); if(gpt) gpt.textContent=text||'计算中';
 }
 function setTask(p, text) {
   $('#taskFill').style.width = Math.max(0, Math.min(100, p * 100)).toFixed(1) + '%';
   if (text) $('#taskText').textContent = text;
+  var gpf=document.getElementById('globalProgressFill'); if(gpf) gpf.style.width=Math.max(0,Math.min(100,p*100)).toFixed(1)+'%';
+  var gpt=document.getElementById('globalProgressText'); if(gpt&&text) gpt.textContent=text;
 }
-function hideTask() { const tb = $('#taskBar'); tb.classList.remove('show'); tb.style.display = 'none'; }
+function hideTask() { const tb = $('#taskBar'); tb.classList.remove('show'); tb.style.display = 'none'; var gp=document.getElementById('globalProgress'); if(gp) gp.style.display='none'; }
 
 async function withTask(label, fn) {
   if (TASK.running) { toast('正在计算，请稍候或先取消'); return; }
