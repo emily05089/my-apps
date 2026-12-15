@@ -311,7 +311,7 @@
             <div id="histTypeInline" class="hist-type-inline" style="display:none;">
                 <div class="group-header"><b>📊 统计全部历史 · 行类型</b><span class="tag" id="histTypeInlineSummary"></span>
                     <button class="btn btn-outline btn-sm" id="btnHistTypeInlineHide">收起</button></div>
-                <div class="note-box" style="margin-bottom:6px;">列出全部历史行类型（按红球由少到多排列，标注行数）。勾选命中档位后执行「删除命中」或「保留命中」；<b>勾选的行类型 = 不参与，不勾选任何行类型 = 全部行参与</b>。</div>
+                <div class="note-box" style="margin-bottom:6px;">列出全部历史行类型（标签为「红球数+蓝球个数」，如 6+1、6+2、6+全部；只按个数，不看蓝球号码。复式在前、胆拖在后）。胆拖之后另列「✖️10 及以上」高倍数行，可单独勾选。勾选命中档位后执行「删除命中」或「保留命中」；<b>勾选的行类型 = 不参与，不勾选任何行类型 = 全部行参与</b>。</div>
                 <div id="histTypeInlineTier" class="checkbox-group" style="margin-bottom:6px;">
                     <label><input type="checkbox" class="hti-tier" value="0">中0个</label>
                     <label><input type="checkbox" class="hti-tier" value="1">中1个</label>
@@ -429,6 +429,9 @@
                 <button class="btn btn-keep btn-sm" id="btnKeepTailSameCount">⭐ 尾数相同筛选</button>
                 <button class="btn btn-smart btn-sm" id="btnPairRankExclude">📊 双数字排名排除</button>
                 <button class="btn btn-smart btn-sm" id="btnComboRankQuery">🔎 组合排名查询</button>
+            </div>
+            <div class="flex-row" style="margin-top:6px;">
+                <button class="btn btn-keep btn-sm" id="btnStartSet">⭐ 开头组合筛选（多组）</button>
             </div>
             <hr>
             <div style="font-weight:600; margin-bottom:4px;">📌 按区间排除数字个数（点击确认后生效）</div>
@@ -951,6 +954,25 @@
             <button class="btn btn-outline" id="btnStartKindCntCancel">取消</button>
             <button class="btn btn-keep" id="btnStartKindCntKeep">⭐ 保留所选</button>
             <button class="btn btn-danger" id="btnStartKindCntDelete">❌ 删除所选</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="startSetModalOverlay">
+    <div class="modal-box" style="max-width:620px;">
+        <div class="modal-title">⭐ 开头组合筛选（可输入多组）</div>
+        <div class="note-box" style="margin-bottom:8px;">开头=十位数：0开头01-09，1开头10-19，2开头20-29，3开头30-33。每组输入0-3，用逗号分隔；点「＋ 再加一组」继续输入，点「结束输入」完成。<b>保留时，组合的实际开头集合必须与其中一组完全一致</b>。例如输入 0,1,2 和 0,1,2,3，只保留开头集合正好是这两种的组合。</div>
+        <div id="startSetChips" class="checkbox-group" style="margin-bottom:8px;min-height:34px;"></div>
+        <div class="flex-row" style="gap:6px;align-items:center;">
+            <input type="text" class="modal-input" id="startSetInput" placeholder="输入一组开头，如 0,1,2" style="flex:1;margin:0;"/>
+            <button class="btn btn-outline btn-sm" id="btnStartSetAdd">＋ 再加一组</button>
+            <button class="btn btn-keep btn-sm" id="btnStartSetDone">结束输入</button>
+            <button class="btn btn-outline btn-sm" id="btnStartSetEdit" style="display:none;">重新编辑</button>
+        </div>
+        <div class="modal-buttons">
+            <button class="btn btn-outline" id="btnStartSetCancel">取消</button>
+            <button class="btn btn-keep" id="btnStartSetKeep">⭐ 保留匹配组合</button>
+            <button class="btn btn-danger" id="btnStartSetDelete">❌ 删除匹配组合</button>
         </div>
     </div>
 </div>
@@ -5303,12 +5325,13 @@ function calcRowBetCount(row) {
 }
 
 function buildRowLabel(row) {
+    // 标签统一按“红球个数+蓝球个数”显示（蓝球只看个数，不看号码）：6+1、6+2、6+全部；胆拖用 1胆7拖+2
     var redStr = row.isDT
         ? (row.dan.length + '胆' + row.tuo.length + '拖')
-        : (row.reds.length + '红');
+        : String(row.reds.length);
     var blueStr = row.blues === 'ALL'
         ? '全部'
-        : (row.blues.length === 1 ? String(row.blues[0]) : row.blues.length + '蓝');
+        : String(row.blues.length);
     return redStr + '+' + blueStr;
 }
 
@@ -6598,6 +6621,33 @@ function renderHistTypeInline(){
               +  '<span style="color:#888;">'+g.count+' 行</span>'
               +  '<span style="color:#888;">'+g.bets.toLocaleString()+' 注</span></label>';
     }
+    // 胆拖之后，再单独列出“✖️10 及以上”的高倍数行类型（6+1 ✖️10），可单独勾选
+    var mulMap = new Map();
+    if (rows && rows.length){
+        for (var i=0;i<rows.length;i++){
+            var row=rows[i];
+            var mul = (row.multiple && row.multiple>0) ? row.multiple : 1;
+            if (mul < 10) continue;
+            var baseKey;
+            if (row.isDT) baseKey = 'DT_'+row.dan.length+'_'+row.tuo.length+'_'+(row.blues==='ALL'?'ALL':row.blues.length+'蓝');
+            else baseKey = 'F_'+row.reds.length+'_'+(row.blues==='ALL'?'ALL':row.blues.length+'蓝');
+            var mulKey = 'MUL:'+baseKey+':'+mul;
+            if (!mulMap.has(mulKey)) mulMap.set(mulKey,{key:mulKey,baseKey:baseKey,mul:mul,label:buildRowLabel(row),count:0,bets:0});
+            var mg=mulMap.get(mulKey); mg.count++; mg.bets+=calcRowBetCount(row);
+        }
+    }
+    var mulList = Array.from(mulMap.values());
+    if (mulList.length){
+        mulList.sort(function(a,b){ return typeKeyRedCount(a.baseKey)-typeKeyRedCount(b.baseKey) || b.mul-a.mul || b.bets-a.bets; });
+        html += '<div style="padding:6px 6px 3px;color:#b8860b;font-weight:bold;border-top:1px dashed #e3e6ef;background:#fffdf5;">✖️10 及以上高倍数行（勾选=不参与，可单独勾选）</div>';
+        for (var j=0;j<mulList.length;j++){
+            var mg=mulList[j];
+            html += '<label class="hist-type-typerow"><input type="checkbox" class="hti-type" data-key="'+mg.key+'">'
+                  +  '<span style="font-family:Consolas,monospace;min-width:110px;">'+mg.label+' ✖️'+mg.mul+'</span>'
+                  +  '<span style="color:#888;">'+mg.count+' 行</span>'
+                  +  '<span style="color:#888;">'+mg.bets.toLocaleString()+' 注</span></label>';
+        }
+    }
     document.getElementById('histTypeInlineList').innerHTML = html || '<div class="hint">暂无历史行</div>';
     document.getElementById('histTypeInlineSummary').textContent = '共 '+list.length+' 类，'+(rows&&rows.length?rows.length:HISTORY_LINES.length)+' 行';
     document.getElementById('histTypeInline').style.display='block';
@@ -6614,7 +6664,10 @@ function applyHistTypeInline(action){
             var row=rows[i], key;
             if (row.isDT) key='DT_'+row.dan.length+'_'+row.tuo.length+'_'+(row.blues==='ALL'?'ALL':row.blues.length+'蓝');
             else key='F_'+row.reds.length+'_'+(row.blues==='ALL'?'ALL':row.blues.length+'蓝');
-            if (!skipKeys[key]) useRows.push(row);
+            if (skipKeys[key]) continue;
+            var mul = (row.multiple && row.multiple>0) ? row.multiple : 1;
+            if (mul>=10 && skipKeys['MUL:'+key+':'+mul]) continue;
+            useRows.push(row);
         }
     } else {
         for (var i=0;i<HISTORY_LINES.length;i++){
@@ -6681,16 +6734,19 @@ function trcRowTypeKey(row){
 }
 
 function trcGetRows(){
-    var rows = isFixed ? fixedRows : (currentRows && currentRows.length ? currentRows : historyRows);
-    if (!rows || !rows.length) {
-        // 回退到内置历史（6红单式）
-        rows=[];
-        for (var i=0;i<HISTORY_LINES.length;i++){
-            var a=HISTORY_LINES[i].split(',').map(function(x){return parseInt(x,10);}).filter(function(n){return n>=1&&n<=33;});
-            if (a.length===6) rows.push({isDT:false,reds:a,blues:'ALL',multiple:1});
-        }
+    // 优先固定数据；否则优先当前输入。不要回退到内置 HISTORY_LINES，
+    // 否则用户已输入新数据时，这里仍会显示旧的 3538 行历史。
+    if (isFixed && fixedRows && fixedRows.length) return fixedRows;
+    if (currentRows && currentRows.length) return currentRows;
+    var ta=document.getElementById('inputArea');
+    if (ta && ta.value && ta.value.trim()){
+        try {
+            var parsed=parseAllLines(ta.value);
+            if (parsed && parsed.length){ currentRows=parsed; return parsed; }
+        } catch(e) {}
     }
-    return rows;
+    if (historyRows && historyRows.length) return historyRows;
+    return [];
 }
 
 function renderTrcTypeList(){
@@ -6708,6 +6764,27 @@ function renderTrcTypeList(){
         html += '<label class="trc-type-row"><input type="checkbox" class="trc-type-cb" data-key="'+g.key+'">'
               +  '<span style="font-family:Consolas,monospace;min-width:110px;">'+g.label+'</span>'
               +  '<span style="color:#888;">'+g.count+' 行</span><span style="color:#888;">'+g.bets.toLocaleString()+' 注</span></label>';
+    }
+    // 胆拖之后，单独列出“✖️10 及以上”的高倍数行类型，带勾选框（与统计全部历史面板一致）
+    var mulMap=new Map();
+    for (var i=0;i<rows.length;i++){
+        var row=rows[i];
+        var mul=(row.multiple && row.multiple>0)?row.multiple:1;
+        if (mul<10) continue;
+        var baseKey=trcRowTypeKey(row), mulKey='MUL:'+baseKey+':'+mul;
+        if (!mulMap.has(mulKey)) mulMap.set(mulKey,{key:mulKey,baseKey:baseKey,mul:mul,label:buildRowLabel(row),count:0,bets:0});
+        var mg=mulMap.get(mulKey); mg.count++; mg.bets+=calcRowBetCount(row);
+    }
+    var mulList=Array.from(mulMap.values());
+    if (mulList.length){
+        mulList.sort(function(a,b){return typeKeyRedCount(a.baseKey)-typeKeyRedCount(b.baseKey) || b.mul-a.mul || b.bets-a.bets;});
+        html += '<div style="padding:6px 6px 3px;color:#b8860b;font-weight:bold;border-top:1px dashed #e3e6ef;background:#fffdf5;">✖️10 及以上高倍数行（勾选=不参与，可单独勾选）</div>';
+        for (var j=0;j<mulList.length;j++){
+            var mg=mulList[j];
+            html += '<label class="trc-type-row"><input type="checkbox" class="trc-type-cb" data-key="'+mg.key+'">'
+                  +  '<span style="font-family:Consolas,monospace;min-width:110px;">'+mg.label+' ✖️'+mg.mul+'</span>'
+                  +  '<span style="color:#888;">'+mg.count+' 行</span><span style="color:#888;">'+mg.bets.toLocaleString()+' 注</span></label>';
+        }
     }
     document.getElementById('trcTypeList').innerHTML = html || '<div class="hint">暂无行</div>';
 }
@@ -6762,8 +6839,11 @@ function applyTrcKeep(){
     var rows=trcGetRows();
     var useRows=[];
     for (var i=0;i<rows.length;i++){
-        var key=trcRowTypeKey(rows[i]);
-        if (!skip.has(key)) useRows.push(rows[i]);
+        var row=rows[i], key=trcRowTypeKey(row);
+        if (skip.has(key)) continue;
+        var mul=(row.multiple && row.multiple>0)?row.multiple:1;
+        if (mul>=10 && skip.has('MUL:'+key+':'+mul)) continue;
+        useRows.push(row);
     }
     if (!useRows.length) return alert('参与的行数为 0（检查行类型勾选）');
 
@@ -8838,6 +8918,111 @@ function applyStartKindCnt1(action){
     closeStartKindCntModal();
 }
 
+/* ===== 开头组合筛选（多组精确匹配） ===== */
+var startSetGroups = [];
+var startSetEditing = true;
+function openStartSetModal(){
+    startSetGroups = [];
+    startSetEditing = true;
+    document.getElementById('startSetInput').value = '';
+    renderStartSetChips();
+    updateStartSetEditor();
+    document.getElementById('startSetModalOverlay').style.display = 'flex';
+    setTimeout(function(){ document.getElementById('startSetInput').focus(); }, 50);
+}
+function closeStartSetModal(){ document.getElementById('startSetModalOverlay').style.display = 'none'; }
+function renderStartSetChips(){
+    var box = document.getElementById('startSetChips');
+    if (!box) return;
+    if (!startSetGroups.length){ box.innerHTML = '<span class="hint">尚未添加开头组合</span>'; return; }
+    var html = '';
+    for (var i=0;i<startSetGroups.length;i++){
+        html += '<span class="chip" style="display:inline-flex;align-items:center;gap:4px;">第'+(i+1)+'组：'+startSetGroups[i].join(',')
+              + ' <button type="button" data-start-set-remove="'+i+'" style="border:none;background:transparent;color:#c0392b;cursor:pointer;font-size:16px;line-height:1;" title="删除这一组">×</button></span>';
+    }
+    box.innerHTML = html;
+}
+function updateStartSetEditor(){
+    var input=document.getElementById('startSetInput');
+    var add=document.getElementById('btnStartSetAdd');
+    var done=document.getElementById('btnStartSetDone');
+    var edit=document.getElementById('btnStartSetEdit');
+    input.disabled = !startSetEditing;
+    add.style.display = startSetEditing ? 'inline-block' : 'none';
+    done.style.display = startSetEditing ? 'inline-block' : 'none';
+    edit.style.display = startSetEditing ? 'none' : 'inline-block';
+}
+function parseStartSetGroup(raw){
+    raw = String(raw||'').trim();
+    if (!raw) return null;
+    var parts = raw.split(/[,，\s]+/).filter(Boolean);
+    var set = [];
+    for (var i=0;i<parts.length;i++){
+        var n = Number(parts[i]);
+        if (!Number.isInteger(n) || n<0 || n>3) throw new Error('开头只能输入 0、1、2、3');
+        if (set.indexOf(n)<0) set.push(n);
+    }
+    set.sort(function(a,b){return a-b;});
+    return set;
+}
+function addStartSetGroup(){
+    try {
+        var g = parseStartSetGroup(document.getElementById('startSetInput').value);
+        if (!g) return alert('请先输入一组开头，如 0,1,2');
+        var key = g.join(',');
+        for (var i=0;i<startSetGroups.length;i++) if (startSetGroups[i].join(',')===key) return alert('这组开头已经添加过了');
+        startSetGroups.push(g);
+        document.getElementById('startSetInput').value = '';
+        renderStartSetChips();
+        document.getElementById('startSetInput').focus();
+    } catch(e){ alert(e.message); }
+}
+function finishStartSetInput(){
+    var raw = document.getElementById('startSetInput').value.trim();
+    if (raw){
+        try {
+            var g = parseStartSetGroup(raw);
+            var key = g.join(','), dup = false;
+            for (var i=0;i<startSetGroups.length;i++) if (startSetGroups[i].join(',')===key) dup = true;
+            if (!dup) startSetGroups.push(g);
+            document.getElementById('startSetInput').value = '';
+        } catch(e){ return alert(e.message); }
+    }
+    if (!startSetGroups.length) return alert('请至少输入一组开头');
+    startSetEditing = false;
+    renderStartSetChips();
+    updateStartSetEditor();
+}
+function editStartSetInput(){
+    startSetEditing = true;
+    updateStartSetEditor();
+    document.getElementById('startSetInput').focus();
+}
+function startSetKeyOfCombo(arr){
+    var set = [];
+    for (var i=0;i<arr.length;i++){
+        var h = Math.floor(arr[i]/10);
+        if (set.indexOf(h)<0) set.push(h);
+    }
+    set.sort(function(a,b){return a-b;});
+    return set.join(',');
+}
+function applyStartSet1(action){
+    if (!startSetGroups.length) return alert('请至少输入一组开头');
+    var keys = {};
+    for (var i=0;i<startSetGroups.length;i++) keys[startSetGroups[i].join(',')] = true;
+    var desc = startSetGroups.map(function(g){return g.join(',');}).join(' 或 ');
+    var fn = function(arr){ return !!keys[startSetKeyOfCombo(arr)]; };
+    if (action==='keep'){
+        if (!confirm('只保留开头集合精确匹配 ['+desc+'] 的组合？')) return;
+        applyKeepFilter1('保留开头组合['+desc+']', fn);
+    } else {
+        if (!confirm('删除开头集合精确匹配 ['+desc+'] 的组合？')) return;
+        applyCustomFilter1('删除开头组合['+desc+']', fn);
+    }
+    closeStartSetModal();
+}
+
 function openTailSameModal() { document.getElementById('tailSameModalOverlay').style.display = 'flex'; }
 function closeTailSameModal() { document.getElementById('tailSameModalOverlay').style.display = 'none'; }
 function applyTailSame1(action) {
@@ -9347,6 +9532,20 @@ function init() {
         document.getElementById('btnStartKindCntCancel').addEventListener('click', closeStartKindCntModal);
         document.getElementById('btnStartKindCntKeep').addEventListener('click', function(){ applyStartKindCnt1('keep'); });
         document.getElementById('btnStartKindCntDelete').addEventListener('click', function(){ applyStartKindCnt1('delete'); });
+        document.getElementById('btnStartSet').addEventListener('click', openStartSetModal);
+        document.getElementById('btnStartSetCancel').addEventListener('click', closeStartSetModal);
+        document.getElementById('btnStartSetAdd').addEventListener('click', addStartSetGroup);
+        document.getElementById('btnStartSetDone').addEventListener('click', finishStartSetInput);
+        document.getElementById('btnStartSetEdit').addEventListener('click', editStartSetInput);
+        document.getElementById('btnStartSetKeep').addEventListener('click', function(){ applyStartSet1('keep'); });
+        document.getElementById('btnStartSetDelete').addEventListener('click', function(){ applyStartSet1('delete'); });
+        document.getElementById('startSetInput').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); addStartSetGroup(); } });
+        document.getElementById('startSetChips').addEventListener('click', function(e){
+            var btn=e.target && e.target.closest ? e.target.closest('[data-start-set-remove]') : null;
+            if(!btn) return;
+            startSetGroups.splice(parseInt(btn.getAttribute('data-start-set-remove'),10),1);
+            renderStartSetChips();
+        });
         document.getElementById('btnKeepTailSameCount').addEventListener('click', openTailSameModal);
         document.getElementById('btnPairRankExclude').addEventListener('click', function(){
             var input = prompt('请输入排名区间（如 20-50）：', '20-50');
@@ -10321,6 +10520,102 @@ function makeStepExclude(WL, K1, K0) {
   };
 }
 
+/* 智能重复排除加速：固定 6 红组 S，与它命中 k 个的 6 红候选数量。
+   直接枚举这些候选并累加要删除的蓝球掩码，避免“110万候选 × 上千组 S”的笛卡尔积。
+   仅在高档位（枚举成本低）时启用；低档位仍走 walkPool，防止枚举量反而更大。 */
+const REPEAT_ENUM_COST = [296010, 484380, 263250, 58500, 5265, 162, 1]; // 下标=命中k个：C(6,k)*C(27,6-k)
+function repeatEnumCost(tiers) {
+  let sum = 0;
+  for (const t of tiers) {
+    const ks = t.ks || [t.k];
+    for (const k of ks) sum += REPEAT_ENUM_COST[k] || 0;
+  }
+  return sum;
+}
+/* A / masksLow / masksHigh 按字典序嵌套循环排列，不能用组合数排名 redRankOf。
+   前缀和把字典序排名优化到 O(6)，供海量枚举使用。 */
+let LEX_PREFIX = null;
+function ensureLexPrefix() {
+  if (LEX_PREFIX) return;
+  LEX_PREFIX = [];
+  for (let i = 0; i < 6; i++) {
+    const arr = new Int32Array(34);
+    for (let v = 1; v <= 33; v++) arr[v] = arr[v - 1] + C[33 - v][5 - i];
+    LEX_PREFIX.push(arr);
+  }
+}
+function lexRankOf(reds) {
+  ensureLexPrefix();
+  let rank = 0, prev = 0;
+  for (let i = 0; i < 6; i++) {
+    rank += LEX_PREFIX[i][reds[i] - 1] - LEX_PREFIX[i][prev];
+    prev = reds[i];
+  }
+  return rank;
+}
+/* 合并两个升序数组（用下标数组表示）并直接算 6 元组字典序排名，避免 concat/sort */
+function rankMergedByIdx(a, ai, b, bi, na, nb) {
+  ensureLexPrefix();
+  let i = 0, j = 0, prev = 0, rank = 0, pos = 0;
+  while (pos < 6) {
+    let v;
+    if (j >= nb || (i < na && a[ai[i]] < b[bi[j]])) v = a[ai[i++]];
+    else v = b[bi[j++]];
+    rank += LEX_PREFIX[pos][v - 1] - LEX_PREFIX[pos][prev];
+    prev = v; pos++;
+  }
+  return rank;
+}
+/* 迭代生成 k 元下标组合，避免递归回调与大量临时数组 */
+function forEachCombinationIdx(n, k, cb) {
+  const idx = new Int32Array(k);
+  for (let i = 0; i < k; i++) idx[i] = i;
+  while (true) {
+    cb(idx);
+    let i = k - 1;
+    while (i >= 0 && idx[i] === n - k + i) i--;
+    if (i < 0) break;
+    idx[i]++;
+    for (let j = i + 1; j < k; j++) idx[j] = idx[j - 1] + 1;
+  }
+}
+async function repeatExcludeEnum(WL, tiers, redOnly, onProgress) {
+  const kill = new Uint16Array(N_RED);
+  for (let li = 0; li < WL.length; li++) {
+    if (TASK.cancel) return false;
+    const L = WL[li];
+    const S = unrankRed(L.rank);
+    const inS = new Uint8Array(34);
+    for (let si = 0; si < 6; si++) inS[S[si]] = 1;
+    const rest = [];
+    for (let r = 1; r <= 33; r++) if (!inS[r]) rest.push(r);
+    for (const t of tiers) {
+      const ks = t.ks || [t.k];
+      const baseKill = redOnly ? 0xFFFF : (t.hit ? L.bluesMask : ((~L.bluesMask) & 0xFFFF));
+      if (!baseKill) continue;
+      for (const k of ks) {
+        if (k < 0 || k > 6) continue;
+        forEachCombinationIdx(S.length, k, function (pa) {
+          forEachCombinationIdx(rest.length, 6 - k, function (pb) {
+            const rk = rankMergedByIdx(S, pa, rest, pb, k, 6 - k);
+            kill[rk] |= baseKill;
+          });
+        });
+      }
+    }
+    if (onProgress) onProgress(0.1 + 0.9 * (li + 1) / WL.length);
+    if ((li & 7) === 7) await new Promise(r => setTimeout(r, 0));
+  }
+  for (let idx = 0; idx < N_RED; idx++) {
+    const mask = A[idx];
+    if (mask) {
+      const nm = mask & ~kill[idx] & 0xFFFF;
+      if (nm !== mask) { A[idx] = nm; aliveCount += PC16[nm] - PC16[mask]; }
+    }
+  }
+  return true;
+}
+
 /* ---- B：奖金比例 ---- */
 const scratchB = new Float64Array(17);
 function makeStepPrize(WL, loV, hiV) {
@@ -11148,7 +11443,7 @@ async function opRepeatExclude() {
         blues.sort((a, b) => a - b);
       }
       WL.push({
-        Dlo: dlo, Dhi: dhi, Plo: 0, Phi: 0,
+        rank: rank, Dlo: dlo, Dhi: dhi, Plo: 0, Phi: 0,
         bluesMask, bluesN: 16, blues,
         choose: 0, poolSize: 0, danSize: 6, mult: 1,
         bets: 1, cache: new Array(49)
@@ -11158,6 +11453,17 @@ async function opRepeatExclude() {
     logLine(`重复 ${lo}-${hi} 次共 ${fmt(WL.length)} 组不同红球`, 'sys');
     setTask(0.1, `共 ${fmt(WL.length)} 组开奖号码，开始排除…`);
     await new Promise(r => setTimeout(r, 10));
+
+    /* 高档位用“枚举命中候选”加速；低档位枚举量可能比遍历还大，自动回退原算法 */
+    const enumCost = repeatEnumCost(tiers);
+    const useEnum = enumCost > 0 && enumCost < N_RED * 0.08 && WL.length <= 50000;
+    if (useEnum) {
+      logLine(`已启用快速排除：${fmt(WL.length)} 组号码按命中档位直接枚举`, 'sys');
+      await repeatExcludeEnum(WL, tiers, redOnly, p =>
+        setTask(p, `智能重复排除（快速）… 剩余 ${fmt(aliveCount)}`)
+      );
+      return;
+    }
 
     if (redOnly) {
       /* 只按红球：所有勾选档位都生效（伪行蓝球全包，K0 不额外删） */
